@@ -2545,7 +2545,9 @@ var KN={p1:["Prise en charge","pin","#45d08f","#163a28"],p2:["Transport programm
    À chaque mise à jour : ajouter une entrée EN TÊTE de NEWS et changer APP_V.
    2.x = depuis l'arrivée du GPS ; nouvelle fonction -> 2e chiffre +1 ; petite correction -> 3e chiffre (2.7.1).
    Retouches mineures de l'interface (taille, place, icône, texte, transition) : ni entrée ni changement de version. */
-var APP_V="2.19",NEWSKEY="ambumaps-vu",NEWS=[
+var APP_V="2.20",NEWSKEY="ambumaps-vu",NEWS=[
+ {v:"2.20",d:"28 nov. 2026",t:"La carte interactive dans le GPS",l:["Le GPS affiche ce que l'équipe a mis sur la carte interactive : travaux, routes fermées ou impraticables, dos-d'âne."],
+  x:["Travaux en orange avec un cône : touche-le pour voir le détail (et s'il ne touche qu'un sens).","Si le trajet doit quand même passer par des travaux, le GPS l'annonce.","Les travaux marqués dans un seul sens sont de nouveau évités."]},
  {v:"2.19",d:"28 nov. 2026",t:"Voies de bus et « pourquoi » des trajets",l:["En urgence vitale et en trauma rachis, le GPS peut passer par les voies de bus (couloir Fébus…) et te les annonce."],
   x:["En urgence vitale, il prend le couloir de bus quand c'est plus rapide.","En trauma rachis, un trajet par la voie de bus est proposé, avec ses kilomètres en voie de bus ; les feux sont comptés passés au ralenti.","Pendant le guidage : « Voie de bus dans 350 m », puis la distance qui reste dans le couloir.","Jamais en VSL.","Trajets confort : touche un trajet pour voir ce qui le rend conseillé (grands axes, feux, ralentisseurs, ronds-points…).","Les péages sont évités et signalés."]},
  {v:"2.18",d:"28 nov. 2026",t:"Trajets confort plus malins",l:["Le calcul confort simule maintenant la conduite sur chaque itinéraire : feux, stops, ronds-points, virages, ralentisseurs, type de route…"],
@@ -2895,7 +2897,7 @@ function clearDest(){ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=fals
 function clearEtat(){ui.etat=null;ui.route=null;}
 function resetMission(){ui.mid=null;ui.edit=null;ui.editFrom=null;ui.etat=ui.mode==="programme"?"programme":null;ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=false;ui.filtre="";ui.pecFiltre="";ui.pec={q:"",etab:""};ui.leg=1;ui.dep=null;ui.depEdit=false;ui.route=null;keepUi();}
 /* ===== GPS intégré (module gps.js chargé à la demande) ===== */
-var GPS_V="42",gpsP=null;
+var GPS_V="43",gpsP=null;
 function loadGps(){if(window.AmbuGPS)return Promise.resolve();if(gpsP)return gpsP;
  gpsP=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="gps.js?v="+GPS_V;
   sc.onload=function(){if(window.AmbuGPS)res();else{gpsP=null;rej(new Error("GPS indisponible."));}};
