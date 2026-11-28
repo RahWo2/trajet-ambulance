@@ -686,8 +686,9 @@ function routeFrom(start,ref){
  return tryAt(tries,0).then(function(o){
   /* le trajet prend une rue en travaux dans le sens concerné : on en cherche un autre (sinon on garde celui-ci) */
   var dz=(G._dirZ||[]).filter(function(z){return A.zoneDir(z,o.R.pts)===A.zSens(z);});if(!dz.length)return o;
-  var pol=[];dz.forEach(function(z){pol=pol.concat(A.linePolys(A.zGeom(z).c,10));});
-  var b2=Object.assign({},o.b,{exclude_polygons:(o.b.exclude_polygons||[]).concat(pol).slice(0,70)});
+  /* le serveur refuse plus de 100 sommets : petits carrés sur la rue en travaux d'abord, puis les autres zones dans la limite */
+  var pol=[];dz.forEach(function(z){var c=A.zGeom(z).c;pol=pol.concat(A.lineEx?A.lineEx(c):A.linePolys(c,10));});
+  var ex2=exFit(pol,o.b.exclude_polygons||[]),b2=Object.assign({},o.b,{exclude_polygons:ex2});
   return A.valhalla("route",b2).then(function(j){var R2=tripToRoute(j);return(G._dirZ||[]).some(function(z){return A.zoneDir(z,R2.pts)===A.zSens(z);})?o:{R:R2,b:b2};},function(){return o;});
  }).then(function(o){
   /* demi-tour seulement s'il n'y a pas le choix : le trajet sans demi-tour rallonge de plus de 10 min et le demi-tour fait gagner plus de 5 min */
@@ -697,6 +698,9 @@ function routeFrom(start,ref){
   var cx=o.b.costing_options&&o.b.costing_options[o.b.costing||"auto"];if(G&&G._vehH&&!(cx&&cx.height))toast("Aucun trajet ne respecte la hauteur du véhicule ("+G._vehH.toFixed(2).replace(".",",")+" m) : attention aux passages bas.");
   return avoidChemins(o.R,o.b,0);});}
 /* même règle pour les chemins (pistes, accès privés, ruelles, allées de parking) : évités au milieu du trajet, sauf s'il n'y a aucun autre choix */
+/* exclusions dans la limite du serveur : routes fermées (en tête de la liste existante) d'abord, puis les nouvelles, puis le reste */
+function exFit(add,cur){var n=Math.min(G&&G._hardN||0,cur.length),all=cur.slice(0,n).concat(add,cur.slice(n));return A.fitPolys?A.fitPolys(all):all.slice(0,20);}
+function triP(lat,lon,s){var k=111320*Math.cos(lat*Math.PI/180);function P(dx,dy){return[+(lon+dx/k).toFixed(6),+(lat+dy/110540).toFixed(6)];}return[P(0,s),P(s,-s),P(-s,-s),P(0,s)];}
 function edgeAttrs(R){if(!R._attrP){var at=["edge.speed_limit","edge.names","edge.begin_shape_index","edge.end_shape_index","edge.use","edge.length","edge.road_class","edge.way_id","edge.forward","shape"];
  R._attrP=A.traceAttrs?A.traceAttrs(R.shape,gCo(),at):A.valhalla("trace_attributes",{encoded_polyline:R.shape,shape_match:"edge_walk",costing:gCo(),filters:{attributes:at,action:"include"}});}return R._attrP;}
 function avoidChemins(R,body,depth){
@@ -705,8 +709,8 @@ function avoidChemins(R,body,depth){
   var mc=A.midChemins(t);R._chem=mc.reduce(function(s,e){return s+(e.length||0)*1000;},0);
   if(!mc.length||depth>=2)return R;
   var sp=A.decode6(t.shape||"");if(!sp.length)sp=R.pts;
-  var polys=(body.exclude_polygons||[]).concat(mc.map(function(e){return A.edgeMid(sp,e);}).filter(Boolean).slice(0,60).map(function(q){return A.circlePoly(q[0],q[1],4);}));
-  var b2=Object.assign({},body,{exclude_polygons:polys});
+  var ch=mc.map(function(e){return A.edgeMid(sp,e);}).filter(Boolean).slice(0,24).map(function(q){return triP(q[0],q[1],4);});
+  var b2=Object.assign({},body,{exclude_polygons:exFit(ch,body.exclude_polygons||[])});
   return A.valhalla("route",b2).then(tripToRoute).then(function(R2){return avoidChemins(R2,b2,depth+1).then(function(R3){return(R3._chem||0)<R._chem?R3:R;});},function(){return R;});
  },function(){return R;});}
 /* tracé déjà calculé (trajet confort) : un point répété aux points de passage fait échouer « edge_walk », on réessaie sans */
