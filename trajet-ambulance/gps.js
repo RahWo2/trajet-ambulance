@@ -8,15 +8,15 @@ var ML_JS="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js",ML_CSS="http
 var STYLE_URL="https://tiles.openfreemap.org/styles/dark",STYLE_URL_L="https://tiles.openfreemap.org/styles/positron";
 function LT(){return !!(G&&G.light);}
 function C(d,l){return LT()?l:d;}
-var ICONS={"GLY": {"bump": "<path d=\"M2 18.6h2.6c2.6 0 3.4-7.1 7.4-7.1s4.8 7.1 7.4 7.1H22a.9.9 0 0 1 .9.9v.9a.9.9 0 0 1-.9.9H2a.9.9 0 0 1-.9-.9v-.9a.9.9 0 0 1 .9-.9z\" fill=\"{fg}\"></path><path d=\"M8.1 18.6v-2.4a.7.7 0 0 1 .7-.7h.6a.7.7 0 0 1 .7.7v2.4z M11.1 18.6v-4.6a.7.7 0 0 1 .7-.7h.4a.7.7 0 0 1 .7.7v4.6z M13.9 18.6v-2.4a.7.7 0 0 1 .7-.7h.6a.7.7 0 0 1 .7.7v2.4z\" fill=\"{bg}\"></path><path d=\"M12 2.6v5.2 M9.6 5.2L12 2.6l2.4 2.6\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "pothole": "<path d=\"M2.5 9.5h7.8l-1.6 3.2 2.2 2.4-1.5 3.9H2.5a1 1 0 0 1-1-1V10.5a1 1 0 0 1 1-1z\" fill=\"{fg}\"></path><g transform=\"translate(0.8 1.2) rotate(5 17 14)\"><path d=\"M13 9.5h8.5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-9.7l1.5-3.9-2.2-2.4z\" fill=\"{fg}\"></path><path d=\"M16.2 14h3.4\" stroke=\"{bg}\" stroke-width=\"1.2\" stroke-linecap=\"round\"></path></g><path d=\"M4 14h3.4\" stroke=\"{bg}\" stroke-width=\"1.2\" stroke-linecap=\"round\"></path><path d=\"M11 6.2l.8-1.6 M13.6 6.6l1.2-1.2 M9 6.8l-.6-1.4\" stroke=\"{fg}\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path>", "slow": "<g transform=\"translate(5.2 -3.2) rotate(0 12 13) scale(0.72)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g><g transform=\"translate(-1.2 1.6) rotate(0 12 13) scale(0.9)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\" stroke=\"{bg}\" stroke-width=\"2.2\" paint-order=\"stroke\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g>", "jam": "<g transform=\"translate(5.2 -3.2) rotate(0 12 13) scale(0.72)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g><g transform=\"translate(-1.2 1.6) rotate(0 12 13) scale(0.9)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\" stroke=\"{bg}\" stroke-width=\"2.2\" paint-order=\"stroke\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g>", "crash": "<g transform=\"translate(-1.6 2.2) rotate(-14 12 13) scale(0.86)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g><path d=\"M18.4 1.6l.9 2.6 2.6-.9-1.3 2.4 2.5 1.2-2.7.6.3 2.7-2-1.8-1.9 2-.1-2.7-2.7.1 2.1-1.7-1.5-2.3 2.7.6z\" fill=\"{fg}\"></path>", "cone": "<path d=\"M10.2 3h3.6l4.6 15.4H5.6z\" fill=\"{fg}\" stroke=\"{fg}\" stroke-width=\"1.2\" stroke-linejoin=\"round\"></path><path d=\"M8.75 8h6.5l.62 2.2H8.13z M7.25 13h9.5l.6 2.2H6.65z\" fill=\"{bg}\"></path><rect x=\"3\" y=\"18.6\" width=\"18\" height=\"2.6\" rx=\"1.2\" fill=\"{fg}\"></rect>", "danger": "<path d=\"M10.3 3.9a2 2 0 0 1 3.4 0l8.2 14.2a2 2 0 0 1-1.7 3H3.8a2 2 0 0 1-1.7-3z\" fill=\"{fg}\"></path><rect x=\"10.9\" y=\"8.4\" width=\"2.2\" height=\"6.8\" rx=\"1.1\" fill=\"{bg}\"></rect><circle cx=\"12\" cy=\"17.8\" r=\"1.3\" fill=\"{bg}\"></circle>"}, "COL": {"bump": ["#f59f00", "#ffffff"], "pothole": ["#f2c200", "#2b2300"], "slow": ["#f76707", "#ffffff"], "jam": ["#e03131", "#ffffff"], "crash": ["#a61e4d", "#ffffff"], "cone": ["#5c6370", "#ffffff"], "danger": ["#7048e8", "#ffffff"]}};
+var ICONS={"GLY": {"bump": "<path d=\"M2 18.6h2.6c2.6 0 3.4-7.1 7.4-7.1s4.8 7.1 7.4 7.1H22a.9.9 0 0 1 .9.9v.9a.9.9 0 0 1-.9.9H2a.9.9 0 0 1-.9-.9v-.9a.9.9 0 0 1 .9-.9z\" fill=\"{fg}\"></path><path d=\"M8.1 18.6v-2.4a.7.7 0 0 1 .7-.7h.6a.7.7 0 0 1 .7.7v2.4z M11.1 18.6v-4.6a.7.7 0 0 1 .7-.7h.4a.7.7 0 0 1 .7.7v4.6z M13.9 18.6v-2.4a.7.7 0 0 1 .7-.7h.6a.7.7 0 0 1 .7.7v2.4z\" fill=\"{bg}\"></path><path d=\"M12 2.6v5.2 M9.6 5.2L12 2.6l2.4 2.6\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>", "pothole": "<path d=\"M2.5 9.5h7.8l-1.6 3.2 2.2 2.4-1.5 3.9H2.5a1 1 0 0 1-1-1V10.5a1 1 0 0 1 1-1z\" fill=\"{fg}\"></path><g transform=\"translate(0.8 1.2) rotate(5 17 14)\"><path d=\"M13 9.5h8.5a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-9.7l1.5-3.9-2.2-2.4z\" fill=\"{fg}\"></path><path d=\"M16.2 14h3.4\" stroke=\"{bg}\" stroke-width=\"1.2\" stroke-linecap=\"round\"></path></g><path d=\"M4 14h3.4\" stroke=\"{bg}\" stroke-width=\"1.2\" stroke-linecap=\"round\"></path><path d=\"M11 6.2l.8-1.6 M13.6 6.6l1.2-1.2 M9 6.8l-.6-1.4\" stroke=\"{fg}\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path>", "slow": "<g transform=\"translate(5.2 -3.2) rotate(0 12 13) scale(0.72)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g><g transform=\"translate(-1.2 1.6) rotate(0 12 13) scale(0.9)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\" stroke=\"{bg}\" stroke-width=\"2.2\" paint-order=\"stroke\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g>", "jam": "<g transform=\"translate(5.2 -3.2) rotate(0 12 13) scale(0.72)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g><g transform=\"translate(-1.2 1.6) rotate(0 12 13) scale(0.9)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\" stroke=\"{bg}\" stroke-width=\"2.2\" paint-order=\"stroke\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g>", "crash": "<g transform=\"translate(-1.6 2.2) rotate(-14 12 13) scale(0.86)\"><path d=\"M6.2 11L7.6 6.9A2 2 0 0 1 9.5 5.5h5a2 2 0 0 1 1.9 1.4L17.8 11h.7a2 2 0 0 1 2 2v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-4a2 2 0 0 1 2-2z\" fill=\"{fg}\"></path><path d=\"M5 18.4h3v1.9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z M16 18.4h3v1.9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z\" fill=\"{fg}\"></path><path d=\"M8.5 10.6l.9-2.7a.8.8 0 0 1 .8-.6h3.6a.8.8 0 0 1 .8.6l.9 2.7z\" fill=\"{bg}\"></path><circle cx=\"7.3\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><circle cx=\"16.7\" cy=\"14.4\" r=\"1.35\" fill=\"{bg}\"></circle><path d=\"M10.3 15.6h3.4\" stroke=\"{bg}\" stroke-width=\"1.3\" stroke-linecap=\"round\"></path></g><path d=\"M18.4 1.6l.9 2.6 2.6-.9-1.3 2.4 2.5 1.2-2.7.6.3 2.7-2-1.8-1.9 2-.1-2.7-2.7.1 2.1-1.7-1.5-2.3 2.7.6z\" fill=\"{fg}\"></path>", "cone": "<path d=\"M10.2 3h3.6l4.6 15.4H5.6z\" fill=\"{fg}\" stroke=\"{fg}\" stroke-width=\"1.2\" stroke-linejoin=\"round\"></path><path d=\"M8.75 8h6.5l.62 2.2H8.13z M7.25 13h9.5l.6 2.2H6.65z\" fill=\"{bg}\"></path><rect x=\"3\" y=\"18.6\" width=\"18\" height=\"2.6\" rx=\"1.2\" fill=\"{fg}\"></rect>", "danger": "<path d=\"M10.3 3.9a2 2 0 0 1 3.4 0l8.2 14.2a2 2 0 0 1-1.7 3H3.8a2 2 0 0 1-1.7-3z\" fill=\"{fg}\"></path><rect x=\"10.9\" y=\"8.4\" width=\"2.2\" height=\"6.8\" rx=\"1.1\" fill=\"{bg}\"></rect><circle cx=\"12\" cy=\"17.8\" r=\"1.3\" fill=\"{bg}\"></circle>", "bus": "<rect x=\"5\" y=\"2.8\" width=\"14\" height=\"15.6\" rx=\"2.6\" fill=\"{fg}\"></rect><rect x=\"7\" y=\"5.3\" width=\"10\" height=\"6.2\" rx=\"1\" fill=\"{bg}\"></rect><circle cx=\"8.7\" cy=\"14.9\" r=\"1.3\" fill=\"{bg}\"></circle><circle cx=\"15.3\" cy=\"14.9\" r=\"1.3\" fill=\"{bg}\"></circle><rect x=\"6.2\" y=\"17.6\" width=\"2.8\" height=\"3.6\" rx=\".9\" fill=\"{fg}\"></rect><rect x=\"15\" y=\"17.6\" width=\"2.8\" height=\"3.6\" rx=\".9\" fill=\"{fg}\"></rect>"}, "COL": {"bump": ["#f59f00", "#ffffff"], "pothole": ["#f2c200", "#2b2300"], "slow": ["#f76707", "#ffffff"], "jam": ["#e03131", "#ffffff"], "crash": ["#a61e4d", "#ffffff"], "cone": ["#5c6370", "#ffffff"], "danger": ["#7048e8", "#ffffff"], "bus": ["#1971c2", "#ffffff"]}};
 var GLY=ICONS.GLY,COL=ICONS.COL;
 /* bulle d'arrivée : drapeau à damier */
 COL.dest=["#00387B","#ffffff"];GLY.dest='<rect x="3.6" y="2.6" width="2.6" height="19" rx="1.3" fill="{fg}"></rect><path d="M6.9 3.6h13.8v10.2H6.9z" fill="none" stroke="{fg}" stroke-width="1.2" stroke-linejoin="round"></path><rect x="6.90" y="3.60" width="3.45" height="3.4" fill="{fg}"></rect><rect x="13.80" y="3.60" width="3.45" height="3.4" fill="{fg}"></rect><rect x="10.35" y="7.00" width="3.45" height="3.4" fill="{fg}"></rect><rect x="17.25" y="7.00" width="3.45" height="3.4" fill="{fg}"></rect><rect x="6.90" y="10.40" width="3.45" height="3.4" fill="{fg}"></rect><rect x="13.80" y="10.40" width="3.45" height="3.4" fill="{fg}"></rect>';
 /* police : casquette à visière et écusson, sur fond bleu */
 COL.police=["#1864ab","#ffffff"];GLY.police='<path d="M3.4 9.5C3.4 6.8 7.4 4.8 12 4.8s8.6 2 8.6 4.7l-2.1 3.7H5.5z" fill="{fg}"></path><rect x="5.5" y="14" width="13" height="2.3" rx=".4" fill="{fg}"></rect><path d="M5 17.1c2.6 2.1 11.4 2.1 14 0l-.7-.8H5.7z" fill="{fg}"></path><path d="M12 6.4l2.1.9v1.7c0 1.3-.9 2.3-2.1 2.7-1.2-.4-2.1-1.4-2.1-2.7V7.3z" fill="{bg}"></path>';
-var KIND={ralentisseur:"bump",degradee:"pothole",ralentissement:"slow",arret:"jam",accident:"crash",travaux:"cone",danger:"danger",police:"police"};
-var NOM={ralentisseur:"Ralentisseur",degradee:"Route dégradée",ralentissement:"Ralentissement",arret:"Circulation à l'arrêt",accident:"Accident",travaux:"Travaux",danger:"Danger",police:"Police"};
-var DIT={ralentisseur:"Ralentisseur",degradee:"Route dégradée",ralentissement:"Ralentissement signalé",arret:"Circulation à l'arrêt signalée",accident:"Accident signalé",travaux:"Travaux signalés",danger:"Danger signalé",police:"Police signalée"};
+var KIND={bus:"bus",ralentisseur:"bump",degradee:"pothole",ralentissement:"slow",arret:"jam",accident:"crash",travaux:"cone",danger:"danger",police:"police"};
+var NOM={bus:"Voie de bus",ralentisseur:"Ralentisseur",degradee:"Route dégradée",ralentissement:"Ralentissement",arret:"Circulation à l'arrêt",accident:"Accident",travaux:"Travaux",danger:"Danger",police:"Police"};
+var DIT={bus:"Voie de bus",ralentisseur:"Ralentisseur",degradee:"Route dégradée",ralentissement:"Ralentissement signalé",arret:"Circulation à l'arrêt signalée",accident:"Accident signalé",travaux:"Travaux signalés",danger:"Danger signalé",police:"Police signalée"};
 var TEMP={ralentissement:1,arret:1,accident:1,travaux:1,danger:1,police:1};
 var G=null;
 
@@ -135,7 +135,7 @@ function prepStyle(s){
  return s;}
 
 /* ---------- interface ---------- */
-var CSSL='#gps.light{background:#e5e8ec;color:#1b2330}#gps.light .gban,#gps.light .gfh{color:#fff}#gps.light .gwz{background:rgba(255,255,255,.95);border-color:rgba(11,132,198,.45);box-shadow:0 6px 18px rgba(20,30,50,.18)}#gps.light .gwz small{color:#0b7fc0}#gps.light .gchip>div{background:rgba(255,255,255,.95);border-color:rgba(20,30,50,.12);box-shadow:0 6px 18px rgba(20,30,50,.18)}#gps.light .gchip small{color:#5d6777}#gps.light .gspd,#gps.light .gpill,#gps.light .grnd button{background:rgba(255,255,255,.96);border-color:#dde2e9;box-shadow:0 4px 14px rgba(20,30,50,.18)}#gps.light .gspd small,#gps.light .gpill small{color:#5d6777}#gps.light .gspd.dim b{color:#a3abb8}#gps.light .gspd.over{background:#fde8e8;border-color:#e5484d}#gps.light .gspd.over b{color:#e0262c}#gps.light .grnd button.on{border-color:#4f8cff;background:#e7efff}#gps.light .gv3{color:#1b2330}#gps.light .gpan{background:rgba(255,255,255,.96);border-top-color:#dde2e9;box-shadow:0 -6px 18px rgba(20,30,50,.08)}#gps.light .geta .m{color:#5d6777}#gps.light .gprof{background:#e4f6ec;color:#11633a;border-color:#bfe6cf}#gps.light .galtbtn{background:#e7efff;border-color:#b9cff7;color:#1d4bb0}#gps.light .gstop{background:#fdeeee;border-color:#f2c4c6;color:#c4262c}#gps.light .galt,#gps.light .gsheet{background:#fff;border-top-color:#dde2e9;box-shadow:0 -12px 34px rgba(20,30,50,.18)}#gps.light .galtx{background:#eef1f5}#gps.light .galtc{border-color:#dde2e9;background:#f6f7f9;color:#1b2330}#gps.light .galtc.sel{border-color:#4c8dff;background:#e7efff}#gps.light .galtc .ln{background:#b9c1ce}#gps.light .galtc.sel .ln{background:#4c8dff}#gps.light .galtc .via{color:#5d6777}#gps.light .gtag.fast{background:#e4f6ec;color:#11633a}#gps.light .gtag.slow{background:#fff0d4;color:#8f5400}#gps.light .gtag.same{background:#eef1f5;color:#4a5363}#gps.light .gtag.cur{background:#e7efff;color:#1d4bb0}#gps.light .gtag.conf{background:#e3ecff;color:#1d4bb0}#gps.light .galth .sub{color:#5d6777}#gps.light .galtc .cfd{color:#4a5363}#gps.light .galtc .cfd .w{color:#8f5400}#gps.light .galtsec{background:#eef1f5;border-color:#dde2e9;color:#1b2330}#gps.light .galtw,#gps.light .galtn,#gps.light .gsheet p,#gps.light .gtile small,#gps.light .gcard .hd small,#gps.light .gfl h4,#gps.light .growd small,#gps.light .gwait,#gps.light .gerr p{color:#5d6777}#gps.light .galtw i,#gps.light .gload i{border-color:#dde2e9;border-top-color:#4f8cff}#gps.light .galtgo.keep,#gps.light .gsec{background:#eef1f5;border-color:#dde2e9;color:#1b2330}#gps.light .galtb{background:#fff;box-shadow:0 3px 12px rgba(20,30,50,.3)}#gps.light .galtb:after{border-top-color:#fff}#gps.light .galtb.sel{background:#2f6fe4}#gps.light .galtb.sel:after{border-top-color:#2f6fe4}#gps.light .gattr{color:#7b8493}#gps.light .gscrim{background:rgba(20,28,40,.38)}#gps.light .ghandle{background:#cfd5de}#gps.light .gtile,#gps.light .gopt{background:#f3f5f8;border-color:#dde2e9}#gps.light .gopt.pri{background:#00387B;border-color:#00387B}#gps.light .gopt.ok{background:#1f9d5a;border-color:#1f9d5a}#gps.light .gcard{background:rgba(255,255,255,.98);border-top-color:#dde2e9;box-shadow:0 -12px 34px rgba(20,30,50,.18)}#gps.light .gbar{background:#e3e7ec}#gps.light .gbar i{background:#8a93a3}#gps.light .gtoast{background:rgba(255,255,255,.97);border-color:#dde2e9;color:#1b2330;box-shadow:0 8px 24px rgba(20,30,50,.2)}#gps.light .gfull,#gps.light .gerr{background:#f2f4f7}#gps.light .growd{border-bottom-color:#e6e9ee}#gps.light .growd .pi{background:#eef1f5}#gps.light .gerr a,#gps.light .gerr button{background:#fff;border-color:#dde2e9;color:#1b2330}#gps.light .gerr .pri{background:#00387B;border-color:#00387B;color:#fff}#gps.light .gload{background:#e5e8ec;color:#5d6777}';
+var CSSL='#gps.light{background:#e5e8ec;color:#1b2330}#gps.light .gban,#gps.light .gfh{color:#fff}#gps.light .gwz{background:rgba(255,255,255,.95);border-color:rgba(11,132,198,.45);box-shadow:0 6px 18px rgba(20,30,50,.18)}#gps.light .gwz small{color:#0b7fc0}#gps.light .gchip>div{background:rgba(255,255,255,.95);border-color:rgba(20,30,50,.12);box-shadow:0 6px 18px rgba(20,30,50,.18)}#gps.light .gchip small{color:#5d6777}#gps.light .gspd,#gps.light .gpill,#gps.light .grnd button{background:rgba(255,255,255,.96);border-color:#dde2e9;box-shadow:0 4px 14px rgba(20,30,50,.18)}#gps.light .gspd small,#gps.light .gpill small{color:#5d6777}#gps.light .gspd.dim b{color:#a3abb8}#gps.light .gspd.over{background:#fde8e8;border-color:#e5484d}#gps.light .gspd.over b{color:#e0262c}#gps.light .grnd button.on{border-color:#4f8cff;background:#e7efff}#gps.light .gv3{color:#1b2330}#gps.light .gpan{background:rgba(255,255,255,.96);border-top-color:#dde2e9;box-shadow:0 -6px 18px rgba(20,30,50,.08)}#gps.light .geta .m{color:#5d6777}#gps.light .gprof{background:#e4f6ec;color:#11633a;border-color:#bfe6cf}#gps.light .galtbtn{background:#e7efff;border-color:#b9cff7;color:#1d4bb0}#gps.light .gstop{background:#fdeeee;border-color:#f2c4c6;color:#c4262c}#gps.light .galt,#gps.light .gsheet{background:#fff;border-top-color:#dde2e9;box-shadow:0 -12px 34px rgba(20,30,50,.18)}#gps.light .galtx{background:#eef1f5}#gps.light .galtc{border-color:#dde2e9;background:#f6f7f9;color:#1b2330}#gps.light .galtc.sel{border-color:#4c8dff;background:#e7efff}#gps.light .galtc .ln{background:#b9c1ce}#gps.light .galtc.sel .ln{background:#4c8dff}#gps.light .galtc .via{color:#5d6777}#gps.light .gtag.fast{background:#e4f6ec;color:#11633a}#gps.light .gtag.slow{background:#fff0d4;color:#8f5400}#gps.light .gtag.same{background:#eef1f5;color:#4a5363}#gps.light .gtag.cur{background:#e7efff;color:#1d4bb0}#gps.light .gtag.conf{background:#e3ecff;color:#1d4bb0}#gps.light .galth .sub{color:#5d6777}#gps.light .galtc .cfd{color:#4a5363}#gps.light .galtc .cfd .w{color:#8f5400}#gps.light .galtc .km{color:#5d6777}#gps.light .galtc .cfw span{color:#3a4352;background:#e9edf2}#gps.light .galtc .cfw span.ok{color:#11643a;background:#dcf3e6}#gps.light .galtc .cfw span.w{color:#8f5400;background:#fbeed6}#gps.light .galtsec{background:#eef1f5;border-color:#dde2e9;color:#1b2330}#gps.light .galtw,#gps.light .galtn,#gps.light .gsheet p,#gps.light .gtile small,#gps.light .gcard .hd small,#gps.light .gfl h4,#gps.light .growd small,#gps.light .gwait,#gps.light .gerr p{color:#5d6777}#gps.light .galtw i,#gps.light .gload i{border-color:#dde2e9;border-top-color:#4f8cff}#gps.light .galtgo.keep,#gps.light .gsec{background:#eef1f5;border-color:#dde2e9;color:#1b2330}#gps.light .galtb{background:#fff;box-shadow:0 3px 12px rgba(20,30,50,.3)}#gps.light .galtb:after{border-top-color:#fff}#gps.light .galtb.sel{background:#2f6fe4}#gps.light .galtb.sel:after{border-top-color:#2f6fe4}#gps.light .gattr{color:#7b8493}#gps.light .gscrim{background:rgba(20,28,40,.38)}#gps.light .ghandle{background:#cfd5de}#gps.light .gtile,#gps.light .gopt{background:#f3f5f8;border-color:#dde2e9}#gps.light .gopt.pri{background:#00387B;border-color:#00387B}#gps.light .gopt.ok{background:#1f9d5a;border-color:#1f9d5a}#gps.light .gcard{background:rgba(255,255,255,.98);border-top-color:#dde2e9;box-shadow:0 -12px 34px rgba(20,30,50,.18)}#gps.light .gbar{background:#e3e7ec}#gps.light .gbar i{background:#8a93a3}#gps.light .gtoast{background:rgba(255,255,255,.97);border-color:#dde2e9;color:#1b2330;box-shadow:0 8px 24px rgba(20,30,50,.2)}#gps.light .gfull,#gps.light .gerr{background:#f2f4f7}#gps.light .growd{border-bottom-color:#e6e9ee}#gps.light .growd .pi{background:#eef1f5}#gps.light .gerr a,#gps.light .gerr button{background:#fff;border-color:#dde2e9;color:#1b2330}#gps.light .gerr .pri{background:#00387B;border-color:#00387B;color:#fff}#gps.light .gload{background:#e5e8ec;color:#5d6777}';
 var CSS='#gps{position:fixed;inset:0;z-index:3000;background:#1c1f25;color:#f1f3f6;font:16px/1.3 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}'+
 '#gps button{font:inherit;color:inherit;cursor:pointer}#gps .gmap{position:absolute;inset:0}'+
 '#gps .gtop{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;z-index:5;pointer-events:none}#gps .gtop>*{pointer-events:auto}'+
@@ -168,7 +168,7 @@ var CSS='#gps{position:fixed;inset:0;z-index:3000;background:#1c1f25;color:#f1f3
 '#gps .galt{position:absolute;left:0;right:0;bottom:0;z-index:16;background:#181b22;border-top:1px solid #2c313c;border-radius:22px 22px 0 0;padding:10px 14px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -12px 34px rgba(0,0,0,.55);max-height:64%;box-sizing:border-box;animation:gup .52s cubic-bezier(.32,.72,0,1)}#gps .galt.gout{animation:gdown .34s cubic-bezier(.32,.72,0,1) forwards}'+
 '#gps .galth{display:flex;align-items:center;justify-content:space-between;gap:10px}#gps .galth h3{margin:0;font-size:22px;font-weight:900}#gps .galtx{width:40px;height:40px;border-radius:50%;border:0;background:#262a33;display:flex;align-items:center;justify-content:center;flex:0 0 auto}'+
 '#gps .galtl{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0;-webkit-overflow-scrolling:touch}'+
-'#gps .galth .sub{display:block;font-size:13.5px;font-weight:600;color:#9aa3b2;margin-top:2px}#gps .gtag.conf{background:#1b2c4d;color:#a9c8ff;display:inline-flex;align-items:center;gap:4px}#gps .galtc .cfd{display:block;font-size:13.5px;color:#c4cbd6;margin-top:3px;white-space:normal;line-height:1.3}#gps .galtc .cfd .w{color:#ffc061}#gps .galtgo:disabled{opacity:.55}#gps .galtgo[hidden],#gps .galtsec[hidden]{display:none}#gps .galtsec{min-height:50px;border-radius:14px;border:1px solid #2c313c;background:#20242d;color:#f1f3f6;font-size:15.5px;font-weight:700}#gps .galtb .st{display:inline-block;vertical-align:-2px;margin-right:3px}#gps .gb1 .cfi{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:0 0 auto}'+
+'#gps .galth .sub{display:block;font-size:13.5px;font-weight:600;color:#9aa3b2;margin-top:2px}#gps .gtag.conf{background:#1b2c4d;color:#a9c8ff;display:inline-flex;align-items:center;gap:4px}#gps .galtc .cfd{display:block;font-size:13.5px;color:#c4cbd6;margin-top:3px;white-space:normal;line-height:1.3}#gps .galtc .cfd .w{color:#ffc061}#gps .galtgo:disabled{opacity:.55}#gps .galtc .tt{display:flex;align-items:baseline;gap:8px;min-width:0}#gps .galtc .tt b{display:inline}#gps .galtc .km{font-size:14px;font-weight:700;color:#9aa3b2;white-space:nowrap}#gps .galtc .cfw{display:flex;flex-wrap:wrap;gap:4px 5px;margin-top:6px}#gps .galtc:not(.sel) .cfw{display:none}#gps .galtc .cfw span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#c9d0db;background:#2a303b;border-radius:8px;padding:2px 7px 2px 6px;white-space:nowrap}#gps .galtc .cfw span.ok{color:#7ee2a8;background:#15302a}#gps .galtc .cfw span.w{color:#ffc061;background:#3a2c14}#gps .galtgo[hidden],#gps .galtsec[hidden]{display:none}#gps .galtsec{min-height:50px;border-radius:14px;border:1px solid #2c313c;background:#20242d;color:#f1f3f6;font-size:15.5px;font-weight:700}#gps .galtb .st{display:inline-block;vertical-align:-2px;margin-right:3px}#gps .gb1 .cfi{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:0 0 auto}'+
 '#gps .galtc{display:flex;align-items:center;gap:12px;padding:9px 13px 10px;border-radius:16px;border:1.5px solid #2c313c;background:#20242d;text-align:left;color:#f1f3f6;flex:0 0 auto;transition:transform .5s cubic-bezier(.32,.72,0,1),border-color .25s ease,background-color .25s ease}#gps .galtc.sel{border-color:#4c8dff;background:#172540}'+
 '#gps .galtc .ln{width:6px;align-self:stretch;border-radius:3px;background:#5b6474;flex:0 0 auto;transition:background-color .25s ease}#gps .galtc.sel .ln{background:#4c8dff}#gps .galtc .mid{flex:1;min-width:0}#gps .galtc .r1{display:flex;align-items:center;justify-content:space-between;gap:8px}#gps .galtc b{display:block;font-size:22px;font-weight:900;line-height:1.15;white-space:nowrap}'+
 '#gps .galtc .via{display:block;font-size:14px;color:#aeb6c3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}#gps .galtc .tg{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;min-width:0}#gps.galton .gchip{display:none}'+
@@ -301,7 +301,7 @@ function paintChip(){
  var set=function(key,k,t1,t2,border){if(c._k===key){var sm=c.querySelector("small");if(sm&&sm.textContent!==t2)sm.textContent=t2;return;}c._k=key;c.innerHTML=chipHtml(k,t1,t2,border);};
  if(G.rec){set("rec","pothole","Enregistrement en cours","Route dégradée · "+fmtDist(lenM(G.rec.pts)),"rgba(242,194,0,.55)");return;}
  var hz=upcoming();if(!hz){if(c._k){c._k="";c.innerHTML="";}return;}
- var d=hz.along-G.along;set(hz.t+"|"+Math.round(hz.along/25),KIND[hz.t],NOM[hz.t],(d<15?"maintenant":"dans "+fmtDist(d))+(hz.t==="ralentisseur"?" · ralentis":""),"rgba(255,255,255,.28)");
+ var d=hz.along-G.along;set(hz.t+"|"+Math.round(hz.along/25),KIND[hz.t],NOM[hz.t],(d<15?(hz.t==="bus"?"encore "+fmtDist(hz.end-G.along):"maintenant"):"dans "+fmtDist(d))+(hz.t==="ralentisseur"?" · ralentis":""),"rgba(255,255,255,.28)");
 }
 /* limitation : celle de la carte si elle est connue ; sinon 50 km/h en agglomération et 80 km/h hors agglomération
    (zone urbaine ou non d'après la BD TOPO de l'IGN), 130 sur autoroute */
@@ -330,7 +330,7 @@ function paintSpeed(){
 function paintPill(){
  var p=$("#gPill");if(!p)return;var html;
  if(G.addr&&now()-G.addr.t<9000)html='<b>'+esc(G.addr.l1)+'</b>'+(G.addr.l2?'<small>'+esc(G.addr.l2)+'</small>':'');
- else{G.addr=null;var n=roadName(G.along)||"Route sans nom",w=n.lastIndexOf(" ");
+ else{G.addr=null;var n=roadName(G.along)||(onBusB(G.along)?"Voie de bus":"Route sans nom"),w=n.lastIndexOf(" ");
  html='<b>'+(w>0?esc(n.slice(0,w))+' <span style="white-space:nowrap">'+esc(n.slice(w+1))+' '+svgI(IC.chev,15,C("#9aa3b2","#6b7484"),2.6).replace('<svg ','<svg style="vertical-align:-2px" ')+'</span>':esc(n)+' '+svgI(IC.chev,15,C("#9aa3b2","#6b7484"),2.6).replace('<svg ','<svg style="vertical-align:-2px" '))+'</b>';}
  if(html!==G._pill){G._pill=html;p.innerHTML=html;}
 }
@@ -383,17 +383,21 @@ function voice(){
 }
 
 /* ---------- dangers sur le trajet ---------- */
-function upcoming(f){var L=G.haz||[],v=Math.max(G.speed||0,30)/3.6,win=v>19?700:400;
- for(var i=0;i<L.length;i++){var d=L[i].along-G.along;if(d<-8)continue;if(d>win)return null;if(L[i].t==="degradee"&&L[i].end<G.along)continue;if(f&&!f(L[i]))continue;return L[i];}return null;}
+function upcoming(f){var L=G.haz||[],v=Math.max(G.speed||0,30)/3.6,win=v>19?700:400,bus=null;
+ for(var i=0;i<L.length;i++){var d=L[i].along-G.along;
+  /* sur une voie de bus : rappelée (« encore … ») s'il n'y a rien d'autre à annoncer */
+  if(L[i].t==="bus"&&d<-8&&L[i].end>G.along+30&&(!f||f(L[i]))){if(!bus)bus=L[i];continue;}
+  if(d<-8)continue;if(d>win)return bus;if((L[i].t==="degradee"||L[i].t==="bus")&&L[i].end<G.along)continue;if(f&&!f(L[i]))continue;return L[i];}return bus;}
 function teamZones(){return(A.state.zones||[]).filter(function(z){return z.type==="ralentisseurs"||z.type==="degradee";});}
 function computeHazards(){
  var R=G.R;if(!R)return;var H=[],seen={};
  function onR(p,tol){var pr=project(R,p,null);return pr.off<=(tol||14)?pr:null;}
- (G.bumps||[]).forEach(function(q){var pr=onR(q,12);if(pr)H.push({t:"ralentisseur",along:pr.along,p:q,id:"b"+q[0]+"_"+q[1]});});
+ (G.bumps||[]).forEach(function(q){var pr=onR(q,12);if(pr&&!onBusB(pr.along))H.push({t:"ralentisseur",along:pr.along,p:q,id:"b"+q[0]+"_"+q[1]});});
  teamZones().forEach(function(z){var g=A.zGeom(z);if(!g)return;
-  if(g.k==="pts")g.c.forEach(function(q,ix){if((G.bumps||[]).some(function(o){return A.distM(o,q)<8;}))return;var pr=onR(q,14);if(pr)H.push({t:"ralentisseur",along:pr.along,p:q,id:"z"+z.id+"_"+ix,z:z});});
+  if(g.k==="pts")g.c.forEach(function(q,ix){if((G.bumps||[]).some(function(o){return A.distM(o,q)<8;}))return;var pr=onR(q,14);if(pr&&!onBusB(pr.along))H.push({t:"ralentisseur",along:pr.along,p:q,id:"z"+z.id+"_"+ix,z:z});});
   else if(g.k==="line"&&g.c.length>1){var a=onR(g.c[0],20),b=onR(g.c[g.c.length-1],20);if(a&&b){var s=Math.min(a.along,b.along),e=Math.max(a.along,b.along);if(e-s>8)H.push({t:"degradee",along:s,end:e,id:"z"+z.id,z:z});}}});
  (G.alerts||[]).forEach(function(al){var p=al.trace&&al.trace.length?al.trace[0]:[al.lat,al.lon],pr=onR(p,al.trace?20:25);if(pr)H.push({t:al.type,along:pr.along,id:"a"+al.id,al:al});});
+ if(G._busR===R)(G._busSeg||[]).forEach(function(x){H.push({t:"bus",along:x.s,end:x.e,id:"bus"+Math.round(x.s)});});
  H.sort(function(x,y){return x.along-y.along;});
  var old={};(G.haz||[]).forEach(function(h){if(h.said)old[h.id]=1;});H.forEach(function(h){if(old[h.id])h.said=1;});
  G.haz=H;
@@ -517,7 +521,7 @@ function refreshMarkers(){
  if(!G.mapReady)return;var F=[],D=[];G.pinData={};
  function add(id,k,p,x){G.pinData[id]=x;F.push({type:"Feature",properties:{id:id,img:"pin-"+k},geometry:{type:"Point",coordinates:[p[1],p[0]]}});}
  var dp=destPin();if(dp)add("dest","dest",dp,null);
- (G.haz||[]).forEach(function(h){if(h.t==="degradee"||h.al)return;G.pinData[h.id]={k:"bump",h:h,z:h.z};D.push({type:"Feature",properties:{id:h.id},geometry:{type:"Point",coordinates:[h.p[1],h.p[0]]}});});
+ (G.haz||[]).forEach(function(h){if(h.t==="degradee"||h.t==="bus"||h.al)return;G.pinData[h.id]={k:"bump",h:h,z:h.z};D.push({type:"Feature",properties:{id:h.id},geometry:{type:"Point",coordinates:[h.p[1],h.p[0]]}});});
  src("gDots",fc(D));
  teamZones().forEach(function(z){var g=A.zGeom(z);if(g&&g.k==="line"&&g.c.length>1)add("zl"+z.id,"pothole",g.c[Math.floor(g.c.length/2)],{k:"pothole",z:z});});
  (G.alerts||[]).forEach(function(al){var p=al.trace&&al.trace.length>1?al.trace[Math.floor(al.trace.length/2)]:[al.lat,al.lon];add("a"+al.id,KIND[al.type],p,{k:KIND[al.type],al:al});});
@@ -623,7 +627,7 @@ function patientAbord(){
  if(G.opts.urg){stop();A.onEnd("abord");return;}
  if(!G.opts.pickup)return;if(G.alt)closeAlt();
  var b=$("#gAbord");if(b){b.disabled=true;b.querySelector("span").textContent="Calcul du trajet…";}else toast("Calcul du trajet vers le rendez-vous…");
- A.nextLeg().then(function(t){if(!G)return;G.dest={lat:t.lat,lon:t.lon,nom:t.nom,addr:t.addr};G.opts.pickup=false;G.opts.destEtab=t.id;G.opts.label=t.label;G.opts.links=t.links;G.arrived=false;G.panMode=null;
+ A.nextLeg().then(function(t){if(!G)return;G.dest={lat:t.lat,lon:t.lon,nom:t.nom,addr:t.addr};G.opts.pickup=false;G.opts.bus=!!t.bus;G.opts.destEtab=t.id;G.opts.label=t.label;G.opts.links=t.links;G.arrived=false;G.panMode=null;
   say("Patient à bord. En route vers "+t.nom+".",true);paintPanel(true);if(G.st){statSave();statOpen("p2",t.id||"");}
   if(t.confort&&G.pos){G.R=null;G.next=-1;src("gRoute",fc());src("gRouteN",fc());cfChoose(t.confort,G.pos).then(function(R){if(!G)return;setRoute(R);say("Guidage démarré.",true);voice();},function(){});return;}
   if(G.rerouting)G._redo=true;else reroute("leg2");},
@@ -633,8 +637,10 @@ function patientAbord(){
 /* ---------- itinéraires ---------- */
 var NOUNPAVED={auto:{exclude_unpaved:true,use_tracks:0}};
 /* hauteur du véhicule choisi sur l'accueil (Ambulance 2,12 m, ASSU 2,60 m) : le calcul évite les passages plus bas */
-function vehOpts(o){var r=Object.assign({},o||{}),h=A.vehH?A.vehH():0;if(h)r.height=h;return{auto:r};}
-function vBody(x){return Object.assign({costing:"auto",language:"fr-FR",units:"kilometers",directions_options:{language:"fr-FR",units:"kilometers"}},x);}
+/* urgence vitale et trauma rachis (gyrophares) : calcul « bus », qui peut passer par les voies réservées aux bus */
+function gCo(){return G&&G.opts&&G.opts.bus?"bus":"auto";}
+function vehOpts(o){var r=Object.assign({},o||{}),h=A.vehH?A.vehH():0,c={};if(h)r.height=h;c[gCo()]=r;return c;}
+function vBody(x){return Object.assign({costing:gCo(),language:"fr-FR",units:"kilometers",directions_options:{language:"fr-FR",units:"kilometers"}},x);}
 function tripToRoute(j){var leg=j&&j.trip&&j.trip.legs&&j.trip.legs[0];if(!leg||!leg.shape)throw new Error("Aucun itinéraire trouvé.");var pts=A.decode6(leg.shape);if(pts.length<2)throw new Error("Itinéraire vide.");return buildRoute(pts,leg.maneuvers||[],leg.summary||j.trip.summary,leg.shape);}
 function exclusions(){var polys=[],o=G.opts;G._dirZ=[];
  (A.state.zones||[]).forEach(function(z){var g=A.zGeom(z);if(!g||g.k==="pts"||(o.zoneTypes||[]).indexOf(z.type)<0)return;if(z.etab&&z.etab!==o.destEtab)return;
@@ -688,10 +694,11 @@ function routeFrom(start,ref){
   if(o.b.locations[0].heading==null||ref==null||!(o.R.time>ref+Math.max(600,ref*0.5)))return o;
   var nb=noHead(o.b);return A.valhalla("route",nb).then(function(j){var R2=tripToRoute(j);return R2.time+300<o.R.time?{R:R2,b:nb}:o;},function(){return o;});
  }).then(function(o){if(G&&G._hardN&&!o.b.exclude_polygons)toast("Aucun trajet n'évite les routes signalées fermées : passage par l'une d'elles.");
-  if(G&&G._vehH&&!(o.b.costing_options&&o.b.costing_options.auto&&o.b.costing_options.auto.height))toast("Aucun trajet ne respecte la hauteur du véhicule ("+G._vehH.toFixed(2).replace(".",",")+" m) : attention aux passages bas.");
+  var cx=o.b.costing_options&&o.b.costing_options[o.b.costing||"auto"];if(G&&G._vehH&&!(cx&&cx.height))toast("Aucun trajet ne respecte la hauteur du véhicule ("+G._vehH.toFixed(2).replace(".",",")+" m) : attention aux passages bas.");
   return avoidChemins(o.R,o.b,0);});}
 /* même règle pour les chemins (pistes, accès privés, ruelles, allées de parking) : évités au milieu du trajet, sauf s'il n'y a aucun autre choix */
-function edgeAttrs(R){if(!R._attrP)R._attrP=A.valhalla("trace_attributes",{encoded_polyline:R.shape,shape_match:"edge_walk",costing:"auto",filters:{attributes:["edge.speed_limit","edge.names","edge.begin_shape_index","edge.end_shape_index","edge.use","edge.length","edge.road_class","shape"],action:"include"}});return R._attrP;}
+function edgeAttrs(R){if(!R._attrP){var at=["edge.speed_limit","edge.names","edge.begin_shape_index","edge.end_shape_index","edge.use","edge.length","edge.road_class","edge.way_id","edge.forward","shape"];
+ R._attrP=A.traceAttrs?A.traceAttrs(R.shape,gCo(),at):A.valhalla("trace_attributes",{encoded_polyline:R.shape,shape_match:"edge_walk",costing:gCo(),filters:{attributes:at,action:"include"}});}return R._attrP;}
 function avoidChemins(R,body,depth){
  if(!A.midChemins)return Promise.resolve(R);
  return edgeAttrs(R).then(function(t){
@@ -702,14 +709,28 @@ function avoidChemins(R,body,depth){
   var b2=Object.assign({},body,{exclude_polygons:polys});
   return A.valhalla("route",b2).then(tripToRoute).then(function(R2){return avoidChemins(R2,b2,depth+1).then(function(R3){return(R3._chem||0)<R._chem?R3:R;});},function(){return R;});
  },function(){return R;});}
-function traceRoute(shape){return A.valhalla("trace_route",vBody({encoded_polyline:shape,shape_match:"edge_walk"})).then(tripToRoute);}
+/* tracé déjà calculé (trajet confort) : un point répété aux points de passage fait échouer « edge_walk », on réessaie sans */
+function traceRoute(shape){return A.valhalla("trace_route",vBody({encoded_polyline:shape,shape_match:"edge_walk"})).catch(function(){
+  var d=[];A.decode6(shape).forEach(function(q){var l=d[d.length-1];if(!l||l.lat!==q[0]||l.lon!==q[1])d.push({lat:q[0],lon:q[1]});});
+  return A.valhalla("trace_route",vBody({shape:d,shape_match:"edge_walk"})).catch(function(){return A.valhalla("trace_route",vBody({shape:d,shape_match:"walk_or_snap"}));});}).then(tripToRoute);}
+/* urgence vitale : itinéraire par le couloir de bus qui va vers la destination, gardé s'il est plus rapide
+   (Valhalla roule les couloirs de bus à 8 km/h : on les compte à 35 km/h) */
+function busBetter(R,pos){if(!G||!G.opts.bus||!A.getBus||!A.busVias||!A.traceAttrs)return Promise.resolve(R);var d=G.dest;
+ return A.getBus(Math.min(pos[0],d.lat)-0.03,Math.min(pos[1],d.lon)-0.03,Math.max(pos[0],d.lat)+0.03,Math.max(pos[1],d.lon)+0.03).then(function(b){
+  var L=(b&&b.pts)||[];if(!G||!L.length)return R;G.busM=A.busMap(L);var vb=A.busVias(L,{lat:pos[0],lon:pos[1]},d);if(!vb)return R;
+  var l0={lat:r6(pos[0]),lon:r6(pos[1])},hd=travelHeading();if(hd!=null){l0.heading=Math.round((hd+360)%360);l0.heading_tolerance=50;}
+  var body=vBody({locations:[l0].concat(vb,[{lat:d.lat,lon:d.lon}]),costing_options:vehOpts(NOUNPAVED.auto)}),ex=A.fitPolys?A.fitPolys(hardEx().concat(exclusions())):[];if(ex.length)body.exclude_polygons=ex;
+  return A.valhalla("route",body).then(tripToRoute).then(function(R2){return A.traceAttrs(R2.shape,gCo(),["edge.way_id","edge.length","edge.speed"]).then(function(t){
+   var fix=0,bm=G.busM||{};(t.edges||[]).forEach(function(e){var w=bm[e.way_id];if(w&&w[1]==="b"&&e.speed>0&&e.speed<35)fix+=(e.length||0)*3600*(1/e.speed-1/35);});
+   var t2=R2.time-fix;if(!(fix>0)||!(t2+20<R.time))return R;var f=t2/R2.time;R2.man.forEach(function(m){m.time=(m.time||0)*f;});R2.time=t2;return R2;});});
+ }).catch(function(){return R;});}
 function setRoute(R){
  if(G.alt)closeAlt();
  G.R=R;G.prj=null;G.next=-1;G.dev=null;G._farA=null;G._cut=null;G._onC=null;
  if(G.pos){var pr=project(R,G.pos,null);G.prj=pr;G.along=pr.along;}else G.along=0;
  G.dispAlong=G.along;G._onRt=false;if(G.anim){G.anim.af=G.anim.at=G.anim.alEnd=null;}
  if(G.sim)G.simAlong=G.along;
- computeHazards();computeFeux();refreshFeatures();setRouteData(true);paintFeux(cutAt(),true);update();vehMode();loadEdges(R);loadBumps(R);
+ G._busSeg=null;G._busB=null;computeHazards();computeFeux();refreshFeatures();setRouteData(true);paintFeux(cutAt(),true);update();vehMode();loadEdges(R);loadBumps(R);loadBus(R);
  if(G.view==="nord"&&G.follow)fitNord();
 }
 function reroute(why){
@@ -723,10 +744,19 @@ function loadEdges(R){
   if(!G||G.R!==R)return;var sp=A.decode6(t.shape||""),out=[],hint=null;if(!sp.length)sp=R.pts;
   (t.edges||[]).forEach(function(e){var pa=sp[e.begin_shape_index],pb=sp[e.end_shape_index];if(!pa||!pb)return;var a=project(R,pa,hint);hint=a.i;var b=project(R,pb,hint);hint=b.i;
    var l=(typeof e.speed_limit==="number"&&e.speed_limit>=5&&e.speed_limit<=150)?Math.round(e.speed_limit):null;
-   out.push({a:a.along,b:Math.max(b.along,a.along+0.1),lim:l,rc:e.road_class||"",mid:pointAt(R,(a.along+Math.max(b.along,a.along+0.1))/2),name:(e.names&&e.names[0])||""});});
-  R.edges=out;paintSpeed();paintPill();
+   out.push({a:a.along,b:Math.max(b.along,a.along+0.1),lim:l,rc:e.road_class||"",mid:pointAt(R,(a.along+Math.max(b.along,a.along+0.1))/2),name:(e.names&&e.names[0])||"",wid:e.way_id,fw:e.forward!==false});});
+  R.edges=out;paintSpeed();paintPill();computeBus(R);
  }).catch(function(){});
 }
+/* voies de bus le long du trajet (urgence vitale, trauma rachis) : annoncées comme un repère, avec la longueur restante */
+function loadBus(R){if(!G.opts.bus||!A.getBus)return;var so=90,we=180,no=-90,ea=-180;R.pts.forEach(function(q){if(q[0]<so)so=q[0];if(q[0]>no)no=q[0];if(q[1]<we)we=q[1];if(q[1]>ea)ea=q[1];});
+ A.getBus(so-0.002,we-0.002,no+0.002,ea+0.002).then(function(b){if(!G||G.R!==R)return;G.busM=A.busMap((b&&b.pts)||[]);computeBus(R);}).catch(function(){});}
+function computeBus(R){if(!G||G.R!==R||!R.edges||!G.busM)return;var S=[],bm=G.busM;
+ R.edges.forEach(function(e){var w=bm[e.wid];if(!w||!(w[1]==="b"||w[2]===0||(e.fw?w[2]===1:w[2]===-1)))return;var l=S[S.length-1];
+  if(w[1]==="b")(G._busB=G._busB||[]).push([e.a,e.b]);if(l&&e.a-l.e<120)l.e=Math.max(l.e,e.b);else S.push({s:e.a,e:e.b});});
+ G._busR=R;G._busSeg=S.filter(function(x){return x.e-x.s>=150;});computeHazards();refreshMarkers();paintChip();}
+/* sur un couloir réservé, les ralentisseurs sont ceux de la chaussée d'à côté */
+function onBusB(a){return G._busR===G.R&&(G._busB||[]).some(function(x){return a>=x[0]-5&&a<=x[1]+5;});}
 function computeFeux(){
  var R=G.R;G._feux=[];G._feuxN=-1;if(!R||!G.feux||!G.feux.length)return;var L=[];
  G.feux.forEach(function(q){var pr=project(R,q,null);if(pr&&pr.off<=15)L.push(pr.along);});
@@ -1000,7 +1030,7 @@ function cfChoose(fn,pos){
   Promise.resolve().then(function(){return fn({lat:pos[0],lon:pos[1],pos:true},function(t){if(!live())return;a.step=t;var s=$("#gCfStep");if(s)s.textContent=t;});}).then(function(RC){
    if(!live())return;var C=(RC&&RC.cands)||[];if(!C.length)throw new Error("Aucun itinéraire trouvé.");
    var fast=null;a.list=C.map(function(c){var R=buildRoute(c.pts,[],{time:c.time},c.shape),x={R:R,a0:0,a1:R.total,time:c.eta||c.time,total:R.total,c:c};if(!fast||x.time<fast.time)fast=x;return x;});
-   a.fast=fast;a.bumpsOk=!!RC.bumpsOk;a.zones=(RC.zones||[]).length;a.noH=RC.noH||0;
+   a.fast=fast;a.veh=RC.veh||"amb";a.bumpsOk=!!RC.bumpsOk;a.zones=(RC.zones||[]).length;a.noH=RC.noH||0;
    a.bumps=(RC.bumpPts||[]).filter(function(q){return a.list.some(function(x){return project(x.R,q,null).off<14;});}).slice(0,300);
    a.loading=false;a.sel=0;paintAltList(true);paintAltMap();fitAlt();
   }).catch(function(e){if(!live())return;a.loading=false;a.list=[];a.err=(A.netErr&&A.netErr(e))?"Pas de connexion : calcul des trajets confort impossible.":"Calcul des trajets confort impossible pour l'instant.";paintAltList();});
@@ -1011,6 +1041,46 @@ function cfDetails(x,a){var c=x.c||{},p=[fmtDist(x.total)];
  p.push(c.rough==null?"revêtement : ?":(c.rough<20?"pas de pavés":'<span class="w">'+Math.round(c.rough)+" m pavés / dégradé</span>"));
  if(a.zones)p.push(c.zoneHits?'<span class="w">traverse '+c.zoneHits+" zone"+(c.zoneHits>1?"s":"")+"</span>":"évite tes zones");
  return p.join(" · ");}
+/* « pourquoi » : ce que la simulation de conduite a compté sur chaque trajet */
+var WHY={feu:'<rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7.2" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="16.8" r="1.4"/>',
+ gir:'<circle cx="12" cy="12" r="4.6"/><path d="M12 2.5v4.9 M12 16.6v4.9 M2.5 12h4.9 M16.6 12h4.9"/>',
+ bump:'<path d="M2.5 17.5h4.5c2 0 3-6.5 5-6.5s3 6.5 5 6.5h4.5"/>',
+ stop:'<path d="M8.5 3h7l5.5 5.5v7L15.5 21h-7L3 15.5v-7z"/>',
+ vir:'<path d="M7 21v-4c0-4 10-3 10-8V3 M13.5 6.5L17 3l3.5 3.5"/>',
+ pn:'<path d="M5 5l14 14 M19 5L5 19"/>',
+ ecole:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z M6.5 11.5v4.5c3.5 2.5 7.5 2.5 11 0v-4.5"/>',
+ pente:'<path d="M3 19h18V7z"/>',
+ axe:'<path d="M7.5 21L10.5 3 M16.5 21L13.5 3 M12 7v2 M12 12v2 M12 17v2"/>',
+ rue:'<path d="M4 20V9l8-5 8 5v11 M9 20v-6h6v6"/>',
+ paves:'<path d="M4 4h16v16H4z M4 12h16 M12 4v8 M8 12v8 M16 12v8"/>',
+ zone:'<path d="M12 3.5l9.5 16.5h-19z M12 10v4.5 M12 17.4v.1"/>',
+ peage:'<path d="M3 9h18v5H3z M7 9l4 5 M13 9l4 5 M5 14v6 M19 14v6"/>',
+ bus:'<path d="M6.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v11H4V6a2.5 2.5 0 0 1 2.5-2.5z M4 11h16 M7.5 14.2h.1 M16.5 14.2h.1 M6.5 17v2.5 M17.5 17v2.5"/>'};
+function whyI(k){return'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+WHY[k]+'</svg>';}
+function cfFacts(c,veh){var s=c&&c.sim;if(!s)return null;var N=s.N||{},km=s.km||{};
+ return{axe:(km.motorway||0)+(km.trunk||0)+(km.primary||0),rue:(km.residential||0)+(km.service_other||0)+(km.living_street||0)+(km.unclassified||0),
+  feux:N.feux|0,gir:(N.gir|0)+(N.mini|0),bump:(N.h|0)+(N.t|0)+(N.k|0)+(veh!=="assu"?(N.c|0):0),stop:(N.stop|0)+(N.cedez|0)+(N.tg|0),vir:N.serre|0,pn:N.pn|0,ecole:N.ecole|0,pente:s.steep||0,paves:s.rough||0,zones:c.zoneHits|0,peage:N.peage|0,bus:s.busKm||0};}
+function plur(n,a,b){return n+" "+(n>1?b:a);}
+function kmTxt(v){return(v<10?String(Math.round(v*10)/10).replace(".",","):String(Math.round(v)))+" km";}
+/* pastilles, montrées sur le trajet sélectionné */
+function whyChips(f){var o=[],ch=function(k,t,cl){o.push('<span'+(cl?' class="'+cl+'"':'')+'>'+whyI(k)+t+'</span>');};
+ if(f.bus>=0.2)ch("bus",kmTxt(f.bus)+" en voie de bus","ok");
+ if(f.axe>=1)ch("axe",kmTxt(f.axe)+" grands axes");
+ ch("bump",f.bump?plur(f.bump,"ralentisseur","ralentisseurs"):"aucun ralentisseur",f.bump?"":"ok");
+ ch("feu",f.feux?plur(f.feux,"feu","feux"):"aucun feu",f.feux?"":"ok");
+ if(f.gir)ch("gir",plur(f.gir,"rond-point","ronds-points"));
+ if(f.vir>=3)ch("vir",plur(f.vir,"virage serré","virages serrés"));
+ if(f.stop>=3)ch("stop",plur(f.stop,"stop / cédez","stops / cédez"));
+ if(f.rue>=1.5)ch("rue",kmTxt(f.rue)+" petites rues");
+ if(f.pn)ch("pn",plur(f.pn,"passage à niveau","passages à niveau"),"w");
+ if(f.ecole)ch("ecole",plur(f.ecole,"école (sortie)","écoles (sortie)"),"w");
+ if(f.pente>=200)ch("pente","forte pente sur "+kmTxt(f.pente/1000),"w");
+ if(f.paves>=50)ch("paves",Math.round(f.paves)+" m pavés","w");
+ if(f.zones)ch("zone",plur(f.zones,"zone","zones"),"w");
+ if(f.peage)ch("peage","péage","w");
+ return'<span class="cfw">'+o.join("")+'</span>';}
+function cfWhyHtml(x,a,i){var f=cfFacts(x.c,a.veh);if(!f)return'<span class="cfd">'+cfDetails(x,a)+'</span>';
+ return whyChips(f);}
 function paintCfList(fresh){
  var a=G.alt,box=$("#gAltL");if(!a||!box)return;var L=a.list,h="";
  if(a.loading)h='<div class="galtw"><i></i><span id="gCfStep">'+esc(a.step)+'</span></div><div class="galtn" style="text-align:left">Compare les ralentisseurs, les pavés et tes zones sur chaque itinéraire. Compte 5 à 30 secondes.</div>';
@@ -1019,8 +1089,8 @@ function paintCfList(fresh){
   L.forEach(function(x,i){var d=Math.max(1,Math.round(x.time/60))-bm,tg="";
    if(i===0&&L.length>1)tg+='<span class="gtag conf">'+STAR+'Le plus confortable</span>';
    if(x===a.fast&&L.length>1)tg+='<span class="gtag fast">Le plus rapide</span>';else if(L.length>1)tg+=d<1?'<span class="gtag same">Même durée</span>':'<span class="gtag slow">+'+d+' min</span>';
-   h+='<button type="button" class="galtc'+(i===a.sel?" sel":"")+'" data-g="altPick" data-i="'+i+'"><span class="ln"></span><span class="mid"><span class="r1"><b>'+fmtDur(x.time)+'</b><span class="tg">'+tg+'</span></span>'+
-    '<span class="cfd">'+cfDetails(x,a)+'</span></span></button>';});
+   h+='<button type="button" class="galtc'+(i===a.sel?" sel":"")+'" data-g="altPick" data-i="'+i+'"><span class="ln"></span><span class="mid"><span class="r1"><span class="tt"><b>'+fmtDur(x.time)+'</b>'+(x.c&&x.c.sim?'<span class="km">'+fmtDist(x.total)+'</span>':'')+'</span><span class="tg">'+tg+'</span></span>'+
+    cfWhyHtml(x,a,i)+'</span></button>';});
   if(L.length<2)h+='<div class="galtn">Un seul itinéraire possible.</div>';
   if(a.noH)h+='<div class="galtn" style="color:#ffc061">Aucun trajet ne respecte la hauteur du véhicule : vérifie les passages bas.</div>';}
  box.innerHTML=h;var sb=$("#gCfSub");if(sb)sb.textContent=a.loading?"Calcul en cours…":(a.err?"Le guidage peut partir sur l'itinéraire rapide":"Touche un trajet pour le voir sur la carte");
@@ -1116,7 +1186,7 @@ function boot(){
     vehMode();loadPins().then(function(){if(G)refreshMarkers();});refreshFeatures();setRouteData();if(G.R)paintFeux(cutAt(),true);G._manKey=null;manArrow();if(G.alt){paintAltMap();fitAlt();}});
   }
   setLoad("Calcul de l'itinéraire…");
-  var p=G.opts.confort?waitPos(12000).then(function(pos){return cfChoose(G.opts.confort,pos);}):G.opts.shape?traceRoute(G.opts.shape).catch(function(){return waitPos(12000).then(routeFrom);}):waitPos(12000).then(routeFrom);
+  var p=G.opts.confort?waitPos(12000).then(function(pos){return cfChoose(G.opts.confort,pos);}):G.opts.shape?traceRoute(G.opts.shape).catch(function(){return waitPos(12000).then(routeFrom);}):waitPos(12000).then(function(pos){return routeFrom(pos).then(function(R){return busBetter(R,pos);});});
   return p.then(function(R){if(!G)return;setLoad(null);
    if(G.sim&&!G.pos){G.pos=R.pts[0];}
    G.quiet=true;setRoute(R);G.quiet=false;camOnUser();var m0=R.man.filter(function(m){return m.type<1||m.type>3;})[0];
