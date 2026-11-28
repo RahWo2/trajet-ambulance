@@ -1088,6 +1088,17 @@ function bumpMarker(L,q){return L.circleMarker(q,{radius:7,color:"#fff",weight:2
 var CHEMIN={track:1,driveway:1,alley:1,parking_aisle:1,drive_through:1};
 function midChemins(t){var E=(t&&t.edges)||[],i0=0,i1=E.length-1;while(i0<=i1&&CHEMIN[E[i0].use])i0++;while(i1>=i0&&CHEMIN[E[i1].use])i1--;var out=[];for(var i=i0;i<=i1;i++)if(CHEMIN[E[i].use])out.push(E[i]);return out;}
 function edgeMid(sp,e){var a=e.begin_shape_index,b=e.end_shape_index;if(!sp[a]||!sp[b])return null;var L=0,i;for(i=a;i<b;i++)L+=distM(sp[i],sp[i+1]);var h=L/2;for(i=a;i<b;i++){var d=distM(sp[i],sp[i+1]);if(h<=d){var t=d?h/d:0;return[sp[i][0]+(sp[i+1][0]-sp[i][0])*t,sp[i][1]+(sp[i+1][1]-sp[i][1])*t];}h-=d;}return sp[a];}
+/* Le serveur Valhalla public refuse plus de 100 sommets et 10 km de contour au total pour exclude_polygons.
+   Un petit carré posé sur une route suffit à écarter tout le tronçon (entre deux carrefours) : on marque chaque zone par
+   quelques petits carrés le long de son tracé, et on garde les plus utiles dans la limite. */
+function polyPerim(p){var t=0;for(var i=1;i<p.length;i++)t+=distM([p[i-1][1],p[i-1][0]],[p[i][1],p[i][0]]);return t;}
+function fitPolys(list,maxV,maxC){maxV=maxV||100;maxC=maxC||9500;var out=[],v=0,c=0;(list||[]).forEach(function(p){var q=polyPerim(p);if(v+p.length>maxV||c+q>maxC)return;v+=p.length;c+=q;out.push(p);});return out;}
+function sqPoly(lat,lon,s){var k=111320*Math.cos(lat*Math.PI/180);function P(dx,dy){return[+(lon+dx/k).toFixed(6),+(lat+dy/110540).toFixed(6)];}return[P(-s,-s),P(s,-s),P(s,s),P(-s,s),P(-s,-s)];}
+function triPoly(lat,lon,s){var k=111320*Math.cos(lat*Math.PI/180);function P(dx,dy){return[+(lon+dx/k).toFixed(6),+(lat+dy/110540).toFixed(6)];}return[P(0,s),P(s,-s),P(-s,-s),P(0,s)];}
+function ptAt(c,d){for(var i=1;i<c.length;i++){var l=distM(c[i-1],c[i]);if(d<=l){var t=l?d/l:0;return[c[i-1][0]+(c[i][0]-c[i-1][0])*t,c[i-1][1]+(c[i][1]-c[i-1][1])*t];}d-=l;}return c[c.length-1];}
+function lineEx(c){if(!c||!c.length)return[];if(c.length<2)return[sqPoly(c[0][0],c[0][1],3)];var L=lenM(c),m=Math.max(1,Math.min(4,Math.round(L/70))),out=[];for(var i=0;i<m;i++){var q=ptAt(c,L*(i+0.5)/m);out.push(sqPoly(q[0],q[1],3));}return out;}
+function zoneEx(z){var g=zGeom(z);if(!g||g.k==="pts")return[];if(g.k==="line")return lineEx(g.c);return[sqPoly(g.lat,g.lon,Math.max(4,Math.min(40,g.r*0.8)))];}
+function polyNearFirst(list,a,b){var P=projFn(a[0]),A=P(a),B=P(b);return(list||[]).map(function(p){return[segDist(P([p[0][1],p[0][0]]),A,B),p];}).sort(function(x,y){return x[0]-y[0];}).map(function(x){return x[1];});}
 function circlePoly(lat,lon,r){var out=[],k=111320*Math.cos(lat*Math.PI/180);for(var i=0;i<=8;i++){var a=(i%8)*Math.PI/4;out.push([+(lon+r*Math.cos(a)/k).toFixed(6),+(lat+r*Math.sin(a)/110540).toFixed(6)]);}return out;}
 /* ===== Coordonnées GPS tapées ou collées : 43.327712,-0.349641 · 43,327712 ; -0,349641 · 43°19'39.8"N 0°20'58.7"W · lien Google Maps / Waze / OSM ===== */
 function parseLL(q){
@@ -1152,7 +1163,14 @@ var CELL=0.05,BUMPKEY="ambumaps-ralentisseurs",BUMP_TTL=60*864e5;
 function cellKey(lat,lon){return Math.floor(lat/CELL)+"_"+Math.floor(lon/CELL);}
 function cellsFor(so,we,no,ea){var out=[];for(var a=Math.floor(so/CELL);a<=Math.floor(no/CELL);a++)for(var o=Math.floor(we/CELL);o<=Math.floor(ea/CELL);o++)out.push(a+"_"+o);return out;}
 var OSMK={bump:{key:BUMPKEY,pre:"",q:'(node["traffic_calming"~"^(bump|hump|table|cushion|yes|dip|double_dip|mini_bumps)$"];way["traffic_calming"~"^(bump|hump|table|cushion|yes)$"];);out center;'},
- feu:{key:"ambumaps-feux",pre:"f",q:'node["highway"="traffic_signals"];out;'}};
+ feu:{key:"ambumaps-feux",pre:"f",q:'node["highway"="traffic_signals"];out;'},
+ obst:{key:"ambumaps-obstacles",pre:"ob",typed:true,q:'(node["highway"~"^(stop|give_way|mini_roundabout)$"];node["railway"="level_crossing"];node["traffic_calming"];way["traffic_calming"];nwr["amenity"~"^(school|kindergarten)$"];);out center tags;'}};
+/* obstacles : s stop, g cédez-le-passage, m mini-giratoire, x passage à niveau, e école,
+   h dos-d'âne, t plateau, c coussin berlinois, k chicane / rétrécissement, r bande rugueuse */
+function obstCode(t){if(!t)return"";if(t.highway==="stop")return"s";if(t.highway==="give_way")return"g";if(t.highway==="mini_roundabout")return"m";if(t.railway==="level_crossing")return"x";
+ if(t.amenity==="school"||t.amenity==="kindergarten")return"e";var c=t.traffic_calming;if(!c||c==="no")return"";
+ if(c==="table")return"t";if(c==="cushion")return"c";if(/^(chicane|choker|island|narrowing|painted_island)$/.test(c))return"k";if(c==="rumble_strip")return"r";return"h";}
+function cleanTyped(a){var o=[];if(!Array.isArray(a))return o;a.forEach(function(p){if(Array.isArray(p)&&typeof p[0]==="number"&&typeof p[1]==="number"&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180&&typeof p[2]==="string"&&/^[sgmxehtckr]$/.test(p[2]))o.push([p[0],p[1],p[2]]);});return o;}
 function osmCache(K){try{return JSON.parse(localStorage.getItem(K.key)||"{}");}catch(e){return{};}}
 function saveOsmCache(K,c){var n=Date.now();Object.keys(c).forEach(function(k){if(!c[k]||!(n-c[k].t<BUMP_TTL))delete c[k];});try{localStorage.setItem(K.key,JSON.stringify(c));}catch(e){}}
 function bumpCache(){return osmCache(OSMK.bump);}
@@ -1162,7 +1180,7 @@ function getOsmPts(K,so,we,no,ea){
  function fresh(k){return cache[k]&&now-cache[k].t<BUMP_TTL;}
  var missing=cells.filter(function(k){return !fresh(k);}),pr=Promise.resolve();
  if(missing.length&&isCloud())pr=api("GET","osm_cache?select=cellule,donnees,maj_le&cellule=in.("+missing.map(function(k){return K.pre+k;}).join(",")+")").then(function(rows){
-  (rows||[]).forEach(function(r){var t=Date.parse(r.maj_le),c=String(r.cellule);if(now-t<BUMP_TTL&&re.test(c))cache[c.slice(K.pre.length)]={t:t,p:cleanPts(r.donnees)};});saveOsmCache(K,cache);
+  (rows||[]).forEach(function(r){var t=Date.parse(r.maj_le),c=String(r.cellule);if(now-t<BUMP_TTL&&re.test(c))cache[c.slice(K.pre.length)]={t:t,p:K.typed?cleanTyped(r.donnees):cleanPts(r.donnees)};});saveOsmCache(K,cache);
  }).catch(function(){});
  return pr.then(function(){
   missing=cells.filter(function(k){return !fresh(k);});
@@ -1172,29 +1190,134 @@ function getOsmPts(K,so,we,no,ea){
   var q='[out:json][timeout:25][bbox:'+bb+'];'+K.q;
   return fetchFirst(q,20000).then(function(j){
    var by={},rows=[],iso=new Date().toISOString();missing.forEach(function(k){by[k]=[];});
-   j.elements.forEach(function(el){var a=el.lat!=null?el.lat:(el.center&&el.center.lat),o=el.lon!=null?el.lon:(el.center&&el.center.lon);if(a==null)return;var k=cellKey(a,o);if(by[k])by[k].push([+a.toFixed(5),+o.toFixed(5)]);});
+   j.elements.forEach(function(el){var a=el.lat!=null?el.lat:(el.center&&el.center.lat),o=el.lon!=null?el.lon:(el.center&&el.center.lon);if(a==null)return;var k=cellKey(a,o),cd=K.typed?obstCode(el.tags):"";if(K.typed&&!cd)return;if(by[k])by[k].push(K.typed?[+a.toFixed(5),+o.toFixed(5),cd]:[+a.toFixed(5),+o.toFixed(5)]);});
    missing.forEach(function(k){cache[k]={t:now,p:by[k]};rows.push({cellule:K.pre+k,donnees:by[k],maj_le:iso});});
    saveOsmCache(K,cache);
    if(isCloud())api("POST","osm_cache",rows,"resolution=merge-duplicates,return=minimal").catch(function(){});
   },function(){});
  }).then(function(){
-  var pts=[],ok=true;cells.forEach(function(k){if(cache[k])pts=pts.concat(cleanPts(cache[k].p));else ok=false;});
+  var pts=[],ok=true;cells.forEach(function(k){if(cache[k])pts=pts.concat(K.typed?cleanTyped(cache[k].p):cleanPts(cache[k].p));else ok=false;});
   return{pts:pts,ok:ok};
  });
 }
 function getBumps(so,we,no,ea){return getOsmPts(OSMK.bump,so,we,no,ea);}
 function getFeux(so,we,no,ea){return getOsmPts(OSMK.feu,so,we,no,ea);}
+function getObst(so,we,no,ea){return getOsmPts(OSMK.obst,so,we,no,ea);}
+/* météo du moment (Open-Meteo, position arrondie à ~10 km, gardée 20 min) : pluie ou gel rendent pavés, pentes et virages plus pénibles */
+var WXK="ambumaps-meteo";
+function getMeteo(lat,lon){
+ var la=Math.round(lat*10)/10,lo=Math.round(lon*10)/10,k=la+","+lo;
+ try{var c=JSON.parse(sessionStorage.getItem(WXK)||"null");if(c&&c.k===k&&Date.now()-c.t<20*60000)return Promise.resolve(c.w);}catch(e){}
+ var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort();},5000);
+ return fetch("https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+"&current=temperature_2m,precipitation,snowfall,weather_code",{signal:ac?ac.signal:undefined}).then(function(r){return r.json();}).then(function(j){clearTimeout(to);
+  var c=j&&j.current||{},wc=c.weather_code|0,t=typeof c.temperature_2m==="number"?c.temperature_2m:10;
+  var wet=(c.precipitation||0)>0.1||(wc>=51&&wc<=67)||(wc>=80&&wc<=82)||wc>=95,snow=(c.snowfall||0)>0||(wc>=71&&wc<=77)||wc===85||wc===86;
+  var w={wet:!!(wet||snow),ice:!!(snow||wc===56||wc===57||wc===66||wc===67||(t<=1&&wet))};
+  try{sessionStorage.setItem(WXK,JSON.stringify({k:k,t:Date.now(),w:w}));}catch(e){}return w;
+ }).catch(function(){clearTimeout(to);return{wet:false,ice:false};});
+}
+/* ===== Simulation de conduite douce : temps réaliste + gêne pour le patient =====
+   Chaque itinéraire est « roulé » tous les 10 m : vitesse visée (limite, sinon type de route en ville ou hors agglomération),
+   ralentissements (virages selon leur rayon, carrefours où l'on tourne, ronds-points, feux, stops, cédez-le-passage,
+   priorité à droite, ralentisseurs selon leur type et le véhicule, passages à niveau, écoles aux heures d'entrée et de sortie,
+   tourne-à-gauche sans feu sur un grand axe), accélérations et freinages doux selon l'état du patient.
+   La gêne (à-coups, virages, secousses, pentes, type de route…) est convertie en secondes : note = temps + gêne. */
+var SIMP={
+ standard:{acc:1.2,dec:1.3,alat:2.2,vmax:110,dv:0.15,lat:0.3,h:15,t:10,c:3,cv:10,k:5,x:30,r:4,rough:8,pente:0.02,tg:5,ecole:20,
+  cls:{motorway:0,trunk:0,primary:2,secondary:3,tertiary:5,unclassified:10,residential:12,service_other:15,living_street:15}},
+ regulier:{acc:0.9,dec:1.0,alat:1.6,vmax:90,dv:0.4,lat:1.0,h:45,t:30,c:7,cv:30,k:15,x:60,r:10,rough:20,pente:0.08,tg:15,ecole:40,
+  cls:{motorway:0,trunk:0,primary:4,secondary:7,tertiary:10,unclassified:20,residential:25,service_other:30,living_street:35}},
+ confort:{acc:0.8,dec:0.9,alat:1.4,vmax:90,dv:0.5,lat:1.2,h:120,t:80,c:15,cv:80,k:30,x:150,r:20,rough:60,pente:0.1,tg:20,ecole:40,
+  cls:{motorway:0,trunk:0,primary:5,secondary:8,tertiary:12,unclassified:25,residential:30,service_other:35,living_street:40}}
+};
+var SIMV={motorway:130,trunk:110,primary:80,secondary:80,tertiary:80,unclassified:70,residential:40,service_other:20,living_street:20};
+var SIMVU={motorway:110,trunk:90,primary:50,secondary:50,tertiary:50,unclassified:50,residential:30,service_other:20,living_street:20};
+var SICAP=[999,999,999,999,40,30,25,20];        /* vitesse au carrefour selon l'indice Valhalla (0-7) : seulement les carrefours vraiment marqués */
+var CALM={h:10,t:20,c:35,cv:15,k:25,r:40};      /* vitesse de passage (km/h) ; coussin berlinois : à cheval en ambulance, pas en VSL */
+var SIM_ATTR=["edge.surface","edge.length","edge.use","edge.begin_shape_index","edge.end_shape_index","edge.road_class","edge.speed_limit","edge.roundabout","edge.density","edge.begin_heading","edge.end_heading","edge.mean_elevation","edge.bridge","edge.tunnel","node.traffic_signal","node.stop_impact","node.intersecting_edge.road_class","shape"];
+/* écoles : entrées et sorties (lundi, mardi, jeudi, vendredi ; mercredi matin) */
+function ecoleNow(d){d=d||new Date();var j=d.getDay(),m=d.getHours()*60+d.getMinutes();if(j===0||j===6)return false;
+ var W=j===3?[[475,530],[685,740]]:[[475,530],[685,740],[790,835],[955,1010]];return W.some(function(w){return m>=w[0]&&m<=w[1];});}
+function simRoute(c,prof,veh,ctx){
+ var P=SIMP[prof]||SIMP.standard,wx=ctx.wx||{},t=c.tr;if(!t||!t.edges||!t.edges.length)return null;
+ var sp=decode6(t.shape||"");if(sp.length<2)sp=c.pts;var E=t.edges,pj=projFn(sp[0][0]),xy=sp.map(pj),cum=[0],i,k;
+ for(i=1;i<xy.length;i++)cum.push(cum[i-1]+Math.sqrt(Math.pow(xy[i][0]-xy[i-1][0],2)+Math.pow(xy[i][1]-xy[i-1][1],2)));
+ var L=cum[cum.length-1],ds=10,n=Math.max(2,Math.ceil(L/ds)),S=[],si=1;if(!(L>20))return null;
+ for(k=0;k<=n;k++){var s0=Math.min(L,k*ds);while(si<cum.length-1&&cum[si]<s0)si++;var f=(s0-cum[si-1])/Math.max(1e-6,cum[si]-cum[si-1]);
+  S.push({x:xy[si-1][0]+(xy[si][0]-xy[si-1][0])*f,y:xy[si-1][1]+(xy[si][1]-xy[si-1][1])*f,i:si-1});}
+ var ei=0;function edgeOf(ix){while(ei<E.length-1&&ix>=(E[ei].end_shape_index==null?1e9:E[ei].end_shape_index))ei++;return E[ei];}
+ var alat=P.alat*(wx.ice?0.7:wx.wet?0.85:1),acc=P.acc,dec=P.dec*(wx.ice?0.6:wx.wet?0.85:1);
+ var vl=[],cap=[],wait=[],cls={},rough=0,N={feux:0,stop:0,cedez:0,gir:0,mini:0,tourn:0,tg:0,virages:0,pn:0,ecole:0,h:0,t:0,c:0,k:0,r:0};
+ for(k=0;k<=n;k++){var e=edgeOf(S[k].i),urb=(e.density||0)>=6,v=e.speed_limit>0?e.speed_limit:((urb?SIMVU:SIMV)[e.road_class]||50);
+  if(e.use==="ramp"||e.use==="turn_channel")v=Math.min(v,urb?50:70);
+  vl.push(Math.min(v,P.vmax)/3.6);cap.push(1e9);wait.push(0);
+  if(k<n){cls[e.road_class]=(cls[e.road_class]||0)+ds/1000;if(ROUGH[e.surface])rough+=ds;}
+  if(e.roundabout)cap[k]=Math.min(cap[k],(urb?25:30)/3.6);}
+ /* virages : rayon du tracé sur 40 m -> vitesse confortable */
+ var RR=[],inC=false;for(k=0;k<=n;k++)RR.push(0);
+ for(k=2;k<=n-2;k++){var a=S[k-2],b=S[k],cc=S[k+2],ab=Math.hypot(b.x-a.x,b.y-a.y),bc=Math.hypot(cc.x-b.x,cc.y-b.y),ac=Math.hypot(cc.x-a.x,cc.y-a.y),ar=Math.abs((b.x-a.x)*(cc.y-a.y)-(b.y-a.y)*(cc.x-a.x))/2;
+  if(ar<1||ab<5||bc<5){inC=false;continue;}var R=ab*bc*ac/(4*ar),vc=Math.sqrt(alat*R);RR[k]=R;cap[k]=Math.min(cap[k],vc);
+  var cv=vc<vl[k]*0.85;if(cv&&!inC)N.virages++;inC=cv;}
+ /* carrefours : angle entre tronçons, priorité, tourne-à-gauche sans feu sur un grand axe */
+ var big=/^(trunk|primary|secondary)$/,J=[];
+ for(i=1;i<E.length;i++){var e0=E[i-1],e1=E[i],nd=e0.end_node||{},sj=cum[Math.min(cum.length-1,e1.begin_shape_index||0)],kk=Math.max(0,Math.min(n,Math.round(sj/ds)));
+  var d=(e0.end_heading==null||e1.begin_heading==null)?0:((e1.begin_heading-e0.end_heading+540)%360)-180,sm=nd.stop_impact|0;
+  J.push({s:sj,si:sm,turn:Math.abs(d)>50,rb:!!(e1.roundabout&&!e0.roundabout)});
+  if(e1.roundabout&&!e0.roundabout)N.gir++;
+  if(e0.roundabout||e1.roundabout||e0.end_heading==null||e1.begin_heading==null)continue;
+  if(Math.abs(d)>50){N.tourn++;cap[kk]=Math.min(cap[kk],(Math.abs(d)>110?12:20)/3.6);}
+  if(sm>=4)cap[kk]=Math.min(cap[kk],SICAP[Math.min(7,sm)]/3.6);
+  if(d<-50&&!nd.traffic_signal&&e0.use!=="ramp"&&e1.use!=="ramp"&&(big.test(e0.road_class)||big.test(e1.road_class)||(nd.intersecting_edges||[]).some(function(x){return big.test(x.road_class);}))){N.tg++;cap[kk]=Math.min(cap[kk],0.1);wait[kk]+=6;}}
+ /* points OpenStreetMap et de l'équipe, rapportés au trajet */
+ var bx=[1e12,1e12,-1e12,-1e12];xy.forEach(function(q){bx[0]=Math.min(bx[0],q[0]);bx[1]=Math.min(bx[1],q[1]);bx[2]=Math.max(bx[2],q[0]);bx[3]=Math.max(bx[3],q[1]);});
+ function along(q,mx){var p=pj(q);if(p[0]<bx[0]-mx||p[0]>bx[2]+mx||p[1]<bx[1]-mx||p[1]>bx[3]+mx)return null;var best=mx+1,at=0;
+  for(var j=1;j<xy.length;j++){var a1=xy[j-1],b1=xy[j];if(p[0]<Math.min(a1[0],b1[0])-mx||p[0]>Math.max(a1[0],b1[0])+mx||p[1]<Math.min(a1[1],b1[1])-mx||p[1]>Math.max(a1[1],b1[1])+mx)continue;
+   var dx=b1[0]-a1[0],dy=b1[1]-a1[1],l=dx*dx+dy*dy,u=l?((p[0]-a1[0])*dx+(p[1]-a1[1])*dy)/l:0;u=Math.max(0,Math.min(1,u));var x=a1[0]+u*dx-p[0],y=a1[1]+u*dy-p[1],dd=Math.sqrt(x*x+y*y);if(dd<best){best=dd;at=cum[j-1]+u*(cum[j]-cum[j-1]);}}
+  return best<=mx?at:null;}
+ function K(s){return Math.max(0,Math.min(n,Math.round(s/ds)));}
+ var fk=[];(ctx.feux||[]).forEach(function(q){var s=along(q,12);if(s==null||s<20||s>L-20)return;var k2=K(s);if(fk.some(function(x){return Math.abs(x-k2)<5;}))return;fk.push(k2);N.feux++;cap[k2]=Math.min(cap[k2],0.1);wait[k2]+=12;});
+ var ec=ecoleNow(ctx.now),ek=[];
+ (ctx.obst||[]).forEach(function(o){var c0=o[2],s,k2,j;
+  if(c0==="s"||c0==="g"){s=along(o,4);if(s==null)return;
+   /* panneau posé au carrefour : il ne s'applique à nous que si on y tourne, entre dans un giratoire ou arrive d'une route secondaire */
+   var jn=J.filter(function(x){return Math.abs(x.s-s)<=25;})[0];if(jn&&!(jn.turn||jn.rb||jn.si>=4))return;k2=K(s);if(c0==="s"){N.stop++;cap[k2]=Math.min(cap[k2],0.1);wait[k2]+=2;}else{N.cedez++;cap[k2]=Math.min(cap[k2],12/3.6);wait[k2]+=3;}}
+  else if(c0==="m"){s=along(o,10);if(s==null)return;N.mini++;cap[K(s)]=Math.min(cap[K(s)],20/3.6);}
+  else if(c0==="x"){s=along(o,10);if(s==null)return;N.pn++;cap[K(s)]=Math.min(cap[K(s)],20/3.6);}
+  else if(c0==="e"){if(!ec)return;s=along(o,90);if(s==null)return;k2=K(s);if(ek.some(function(x){return Math.abs(x-k2)<20;}))return;ek.push(k2);N.ecole++;for(j=Math.max(0,k2-10);j<=Math.min(n,k2+10);j++)cap[j]=Math.min(cap[j],30/3.6);}
+  else if(CALM[c0]){s=along(o,8);if(s==null)return;N[c0]++;cap[K(s)]=Math.min(cap[K(s)],(c0==="c"&&veh==="vsl"?CALM.cv:CALM[c0])/3.6);}});
+ (ctx.userBumps||[]).forEach(function(q){var s=along(q,8);if(s==null)return;N.h++;cap[K(s)]=Math.min(cap[K(s)],CALM.h/3.6);});
+ /* profil de vitesse : on ne dépasse ni la vitesse visée, ni ce que permettent accélération et freinage doux */
+ var V=[];for(k=0;k<=n;k++)V.push(Math.min(vl[k],cap[k]));V[0]=0;V[n]=0;
+ for(k=1;k<=n;k++)V[k]=Math.min(V[k],Math.sqrt(V[k-1]*V[k-1]+2*acc*ds));
+ for(k=n-1;k>=0;k--)V[k]=Math.min(V[k],Math.sqrt(V[k+1]*V[k+1]+2*dec*ds));
+ var T=0,tc=[0],dv=0,lat=0,stops=0;
+ for(k=1;k<=n;k++){var dk=Math.max(0.1,Math.min(ds,L-(k-1)*ds)),vm=Math.max(1,(V[k]+V[k-1])/2);T+=dk/vm+wait[k];tc.push(Math.round(T*10)/10);
+  if(V[k]<V[k-1])dv+=(V[k-1]-V[k])*3.6;if(V[k]<0.5&&V[k-1]>=0.5)stops++;
+  if(RR[k]>0){var al=V[k]*V[k]/RR[k];if(al>0.6)lat+=(al-0.6)*(al-0.6)*dk/vm;}}
+ /* pentes : altitude moyenne des tronçons (sans ponts ni tunnels), lissée sur 100 m */
+ var EM=[];E.forEach(function(ed){if(ed.bridge||ed.tunnel||typeof ed.mean_elevation!=="number"||ed.mean_elevation>9000)return;var b0=cum[Math.min(cum.length-1,ed.begin_shape_index||0)],b9=cum[Math.min(cum.length-1,ed.end_shape_index==null?cum.length-1:ed.end_shape_index)];if(b9-b0<15)return;EM.push([(b0+b9)/2,ed.mean_elevation]);});
+ function hAt(s){if(EM.length<2)return null;if(s<=EM[0][0])return EM[0][1];for(var j=1;j<EM.length;j++)if(EM[j][0]>=s){var a2=EM[j-1],b2=EM[j];return a2[1]+(b2[1]-a2[1])*(s-a2[0])/Math.max(1,b2[0]-a2[0]);}return EM[EM.length-1][1];}
+ var steep=0;for(var s3=50;s3<=L-50;s3+=ds){var h1=hAt(s3-50),h2=hAt(s3+50);if(h1!=null&&h2!=null&&Math.abs(h2-h1)>6)steep+=ds;}
+ /* gêne convertie en secondes */
+ var cush=veh==="vsl"?P.cv:P.c,wr=wx.ice?2:wx.wet?1.5:1,wp=wx.ice?3:wx.wet?1.5:1,gc=0;
+ Object.keys(cls).forEach(function(k3){gc+=(P.cls[k3]==null?15:P.cls[k3])*cls[k3];});
+ var G={acoups:P.dv*dv,virages:P.lat*lat,secousses:N.h*P.h+N.t*P.t+N.c*cush+N.k*P.k+N.r*P.r+N.pn*P.x+rough/100*P.rough*wr,pente:P.pente*steep*wp,routes:gc,tourneGauche:P.tg*N.tg,ecoles:P.ecole*N.ecole},gene=0;
+ Object.keys(G).forEach(function(k3){G[k3]=Math.round(G[k3]);gene+=G[k3];});
+ return{T:T,tc:tc,ds:ds,L:L,dv:Math.round(dv),lat:Math.round(lat*10)/10,steep:steep,rough:rough,stops:stops,N:N,km:cls,gene:gene,G:G,wx:wx};
+}
 function computeRoute(e,dest,dep,step){
  var prof=e.p,W=POIDS[prof]||POIDS.standard,PR=PROFILS[prof];
  var mine=state.zones.filter(function(z){return zGeom(z)&&(!z.etab||z.etab===dest.id);}),userBumps=[];
  mine.forEach(function(z){var g=zGeom(z);if(g.k==="pts")userBumps=userBumps.concat(g.c);});
  var zs=mine.filter(function(z){return zGeom(z).k!=="pts"&&PR.zones.indexOf(z.type)>=0;});
- var zonePolys=[];zs.forEach(function(z){var g=zGeom(z);if(g.k==="line")zonePolys=zonePolys.concat(linePolys(g.c,10));else zonePolys.push(circlePoly(g.lat,g.lon,g.r));});
+ var zonePolys=[];zs.forEach(function(z){zonePolys=zonePolys.concat(zoneEx(z));});
  var P=projFn(dep.lat);
  /* jamais de chemins non goudronnés, sauf s'il n'existe vraiment aucun autre trajet */
- var hard=hardPolys([[dep.lat,dep.lon],[dest.lat,dest.lon]]);zonePolys=zonePolys.concat(hard);
+ var hard=hardPolys([[dep.lat,dep.lon],[dest.lat,dest.lon]]),zoneOnly=polyNearFirst(zonePolys,[dep.lat,dep.lon],[dest.lat,dest.lon]);zonePolys=fitPolys(hard.concat(zoneOnly));
+ /* zones de l'équipe proches des trajets trouvés, puis points à éviter, dans la limite du serveur */
+ function exNear(pts){var nz=zoneOnly.filter(function(pg){return pg.some(function(v){var q=P([v[1],v[0]]);return cands.some(function(c){return nearLine(q,c.proj,40);});});});return fitPolys(hard.concat(nz).concat(pts||[]));}
  var base={locations:[{lat:dep.lat,lon:dep.lon},{lat:dest.lat,lon:dest.lon}],costing:"auto",costing_options:{auto:vehOpt({exclude_unpaved:true,use_tracks:0})},alternates:2,directions_type:"none"};
- var noH=false;
+ var noH=false,ctx={now:new Date(),obst:[],feux:[],userBumps:[],wx:{}};
  if(hard.length)base.exclude_polygons=hard;
  var cands=[],bumps={pts:[],ok:false};
  function add(j,tag){
@@ -1206,31 +1329,44 @@ function computeRoute(e,dest,dep,step){
  }
  step("Calcul des itinéraires possibles…");
  return valhalla("route",base).catch(function(){base.costing_options={auto:vehOpt()};return valhalla("route",base);}).catch(function(e){if(!base.exclude_polygons)throw e;delete base.exclude_polygons;zonePolys=zonePolys.filter(function(p){return hard.indexOf(p)<0;});return valhalla("route",base);}).catch(function(e){if(!vehH())throw e;noH=true;delete base.costing_options;return valhalla("route",base);}).then(function(j){add(j,"base");
-  if(zonePolys.length)return valhalla("route",Object.assign({},base,{exclude_polygons:zonePolys})).then(function(j2){add(j2,"zones");},function(){});
+  if(zonePolys.length)return valhalla("route",Object.assign({},base,{exclude_polygons:exNear([])})).then(function(j2){add(j2,"zones");},function(){});
  }).then(function(){
-  step("Recherche des ralentisseurs sur le secteur…");
+  /* variante « grands axes » : préfère rocades et voies rapides, peu de changements de route, pas de petites rues */
+  step("Recherche d'un itinéraire par les grands axes…");
+  var ax={auto:vehOpt({exclude_unpaved:true,use_tracks:0,use_highways:1,maneuver_penalty:45,use_living_streets:0,service_penalty:60})};if(noH)ax={auto:{use_highways:1,maneuver_penalty:45,use_living_streets:0,service_penalty:60}};
+  var ex5=exNear([]);return valhalla("route",Object.assign({},base,{alternates:1,costing_options:ax},ex5.length?{exclude_polygons:ex5}:{})).then(function(j5){add(j5,"axes");},function(){});
+ }).then(function(){
+  step("Recherche des ralentisseurs, stops et feux sur le secteur…");
   var so=90,we=180,no=-90,ea=-180;
   cands.forEach(function(c){c.pts.forEach(function(q){if(q[0]<so)so=q[0];if(q[0]>no)no=q[0];if(q[1]<we)we=q[1];if(q[1]>ea)ea=q[1];});});
-  return getBumps(so-0.002,we-0.002,no+0.002,ea+0.002);
+  so-=0.006;we-=0.006;no+=0.006;ea+=0.006;
+  return Promise.all([getBumps(so,we,no,ea),getObst(so,we,no,ea).catch(function(){return{pts:[],ok:false};}),getFeux(so,we,no,ea).catch(function(){return{pts:[],ok:false};}),getMeteo(dep.lat,dep.lon)]).then(function(r){ctx.obst=r[1].pts;ctx.feux=r[2].pts;ctx.wx=r[3];ctx.ok=r[1].ok&&r[2].ok;return r[0];});
  }).then(function(b0){
   var extra=userBumps.filter(function(q){return !b0.pts.some(function(o){return distM(o,q)<8;});});
-  var b={pts:b0.pts.concat(extra),ok:b0.ok};bumps=b;
-  if(!b.pts.length||prof==="standard")return;
-  var near=b.pts.filter(function(q){
+  var b={pts:b0.pts.concat(extra),ok:b0.ok};bumps=b;ctx.userBumps=extra;
+  if(prof==="standard")return;
+  var hardO=(ctx.obst||[]).filter(function(o){return o[2]==="x"||o[2]==="s"||o[2]==="m"||o[2]==="k"||(o[2]==="c"&&vehId==="vsl");});
+  var near=b.pts.concat(hardO).filter(function(q){
    if(distM(q,[dep.lat,dep.lon])<150||distM(q,[dest.lat,dest.lon])<150)return false;
-   var pp=P(q);return cands.some(function(c){return nearLine(pp,c.proj,12);});
+   var pp=P(q);return cands.some(function(c){return nearLine(pp,c.proj,q[2]==="s"?4:12);});
   }).slice(0,80);
   if(!near.length)return;
-  step("Recherche d'un itinéraire sans ralentisseurs…");
-  return valhalla("route",Object.assign({},base,{alternates:1,exclude_polygons:zonePolys.concat(near.map(function(q){return circlePoly(q[0],q[1],10);}))})).then(function(j3){add(j3,"bumps");},function(){});
+  step("Recherche d'un itinéraire sans ralentisseurs ni obstacles…");
+  return valhalla("route",Object.assign({},base,{alternates:1,exclude_polygons:exNear(near.map(function(q){return triPoly(q[0],q[1],4);}))})).then(function(j3){add(j3,"bumps");},function(){});
  }).then(function(){
-  step("Analyse du revêtement (pavés, routes dégradées)…");
+  step("Analyse des itinéraires (virages, carrefours, revêtement)…");
+  /* itinéraires presque identiques : on n'en garde qu'un ; au plus 8 analysés (les plus courts en temps d'abord) */
+  function overlap(a,b){var n=24,k=0;for(var j=0;j<=n;j++){var q=a.proj[Math.round(j*(a.proj.length-1)/n)];if(nearLine(q,b.proj,15))k++;}return k/(n+1);}
+  /* trop d'itinéraires : on retire d'abord ceux qui ressemblent le plus à un autre (pas les plus lents : Valhalla sous-estime les détours par la rocade) */
+  var kept=[];cands.slice().sort(function(a,b){return a.time-b.time;}).forEach(function(c){if(kept.some(function(k){return Math.abs(k.km-c.km)<0.03*Math.max(k.km,c.km)&&overlap(c,k)>0.95&&overlap(k,c)>0.95;}))return;kept.push(c);});
+  while(kept.length>9){var wi=-1,wv=-1;kept.forEach(function(c,ix){if(!ix)return;var v=0;kept.forEach(function(k,jx){if(jx!==ix)v=Math.max(v,overlap(c,k));});if(v>wv){wv=v;wi=ix;}});kept.splice(wi,1);}
+  cands=cands.filter(function(c){return kept.indexOf(c)>=0;});
   var i=0;
   function nextTrace(){
    if(i>=cands.length)return Promise.resolve();var c=cands[i++];
    if(c.rough!==undefined)return nextTrace();
-   return valhalla("trace_attributes",{encoded_polyline:c.shape,shape_match:"edge_walk",costing:"auto",filters:{attributes:["edge.surface","edge.length","edge.use","edge.begin_shape_index","edge.end_shape_index","shape"],action:"include"}}).then(function(t){
-    c.rough=0;(t.edges||[]).forEach(function(ed){if(ROUGH[ed.surface])c.rough+=(ed.length||0)*1000;});
+   return valhalla("trace_attributes",{encoded_polyline:c.shape,shape_match:"edge_walk",costing:"auto",filters:{attributes:SIM_ATTR,action:"include"}}).then(function(t){
+    c.tr=t;c.rough=0;(t.edges||[]).forEach(function(ed){if(ROUGH[ed.surface])c.rough+=(ed.length||0)*1000;});
     var mc=midChemins(t),sp=decode6(t.shape||"");if(!sp.length)sp=c.pts;
     c.chem=mc.reduce(function(s,e){return s+(e.length||0)*1000;},0);c.chemPts=mc.map(function(e){return edgeMid(sp,e);}).filter(Boolean);
    },function(){c.rough=null;c.chem=0;c.chemPts=[];}).then(nextTrace);
@@ -1240,7 +1376,7 @@ function computeRoute(e,dest,dep,step){
    if(!cands.length||cands.some(function(c){return !c.chem;}))return;
    step("Recherche d'un itinéraire sans chemin…");
    var pts=[];cands.forEach(function(c){pts=pts.concat(c.chemPts||[]);});
-   return valhalla("route",Object.assign({},base,{alternates:1,exclude_polygons:zonePolys.concat(pts.slice(0,80).map(function(q){return circlePoly(q[0],q[1],4);}))})).then(function(j4){add(j4,"chemins");},function(){}).then(nextTrace);
+   return valhalla("route",Object.assign({},base,{alternates:1,exclude_polygons:exNear(pts.slice(0,80).map(function(q){return triPoly(q[0],q[1],3);}))})).then(function(j4){add(j4,"chemins");},function(){}).then(nextTrace);
   });
  }).then(function(){
   // un trajet sans chemin existe : on écarte ceux qui en prennent
@@ -1250,11 +1386,13 @@ function computeRoute(e,dest,dep,step){
    c.zoneHits=zs.filter(function(z){var g=zGeom(z);
     if(g.k==="line"){var tp=g.c.map(P),sn=zSens(z);if(tp.filter(function(q){return nearLine(q,c.proj,15);}).length<2)return false;return !sn||lineDir(tp,c.proj,15)===sn;}
     return c.pts.some(function(q){return distM(q,[g.lat,g.lon])<=g.r+10;});}).length;
-   c.score=c.time+W.b*c.bumps+W.r*(c.rough||0)+W.z*c.zoneHits+30*(c.chem||0);
+   var sm=null;try{sm=simRoute(c,prof,vehId||"amb",ctx);}catch(x){sm=null;}c.sim=sm;c.tr=null;
+   if(sm){c.eta=sm.T*etaLearned(false);c.tc=sm.tc;c.tds=sm.ds;c.score=sm.T+sm.gene+W.z*c.zoneHits+30*(c.chem||0);}
+   else{c.eta=etaOf(c.time,c.km,false);c.score=c.eta+W.b*c.bumps+W.r*(c.rough||0)+W.z*c.zoneHits+30*(c.chem||0);}
   });
-  var baseline=cands.filter(function(c){return c.baseline;})[0]||cands.slice().sort(function(a,b){return a.time-b.time;})[0];
+  var baseline=cands.slice().sort(function(a,b){return a.eta-b.eta;})[0];
   cands.sort(function(a,b){return a.score-b.score;});
-  return{cands:cands.slice(0,4),baseline:baseline,noH:noH?vehH():0,bumpsOk:bumps.ok,bumpPts:bumps.pts,userBumps:userBumps,zones:zs,dest:dest,dep:dep};
+  return{cands:cands.slice(0,4),all:cands,baseline:baseline,noH:noH?vehH():0,bumpsOk:bumps.ok,bumpPts:bumps.pts,userBumps:userBumps,zones:zs,dest:dest,dep:dep,wx:ctx.wx,dataOk:!!ctx.ok};
  });
 }
 function routeWaypoints(ch,baseline){
@@ -2345,7 +2483,9 @@ var KN={p1:["Prise en charge","pin","#45d08f","#163a28"],p2:["Transport programm
    À chaque mise à jour : ajouter une entrée EN TÊTE de NEWS et changer APP_V.
    2.x = depuis l'arrivée du GPS ; nouvelle fonction -> 2e chiffre +1 ; petite correction -> 3e chiffre (2.7.1).
    Retouches mineures de l'interface (taille, place, icône, texte, transition) : ni entrée ni changement de version. */
-var APP_V="2.17",NEWSKEY="ambumaps-vu",NEWS=[
+var APP_V="2.18",NEWSKEY="ambumaps-vu",NEWS=[
+ {v:"2.18",d:"28 nov. 2026",t:"Trajets confort plus malins",l:["Le calcul confort simule maintenant la conduite sur chaque itinéraire : feux, stops, ronds-points, virages, ralentisseurs, type de route…"],
+  x:["Les voies rapides et les grands axes passent devant les petites rues et les routes de campagne.","Plus d'itinéraires comparés : par les grands axes, sans ralentisseurs ni passages à niveau…","Coussins berlinois : ils comptent peu en ambulance (on passe à cheval), davantage en VSL.","Pentes, passages à niveau, écoles aux heures d'entrée et de sortie, tourne-à-gauche sans feu sur un grand axe : pris en compte.","Par pluie ou gel, pavés, pentes et virages pèsent plus lourd.","L'heure d'arrivée des trajets confort vient de cette simulation.","Les zones de l'équipe sont de nouveau bien évitées, même quand il y en a beaucoup."]},
  {v:"2.17",d:"28 nov. 2026",t:"Trajets confort dans le GPS",l:["Pour un trajet confort, « Démarrer le guidage » calcule les itinéraires et te laisse choisir dans le GPS."],
   x:["Tous les trajets s'affichent sur la carte, avec leur durée, leurs ralentisseurs et leurs pavés.","L'étoile marque le plus confortable ; touche un trajet pour le voir en bleu.","« Partir tout de suite » lance l'itinéraire rapide sans attendre le calcul.","En transport programmé, le choix s'ouvre au moment de « Patient à bord »."]},
  {v:"2.16",d:"24 nov. 2026",t:"Feux tricolores sur le GPS",l:["Le GPS montre les feux tricolores de ton trajet."],
@@ -2691,14 +2831,14 @@ function clearDest(){ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=fals
 function clearEtat(){ui.etat=null;ui.route=null;}
 function resetMission(){ui.mid=null;ui.edit=null;ui.editFrom=null;ui.etat=ui.mode==="programme"?"programme":null;ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=false;ui.filtre="";ui.pecFiltre="";ui.pec={q:"",etab:""};ui.leg=1;ui.dep=null;ui.depEdit=false;ui.route=null;keepUi();}
 /* ===== GPS intégré (module gps.js chargé à la demande) ===== */
-var GPS_V="39",gpsP=null;
+var GPS_V="40",gpsP=null;
 function loadGps(){if(window.AmbuGPS)return Promise.resolve();if(gpsP)return gpsP;
  gpsP=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="gps.js?v="+GPS_V;
   sc.onload=function(){if(window.AmbuGPS)res();else{gpsP=null;rej(new Error("GPS indisponible."));}};
   sc.onerror=function(){gpsP=null;sc.remove();rej(new Error("GPS indisponible : pas de connexion internet ?"));};document.head.appendChild(sc);});
  return gpsP;}
 /* trajets confort : calculés par le GPS au démarrage, depuis la position du moment */
-function cfFn(e,t){return function(dep,step){return computeRoute(e,{id:t.id||"",lat:t.lat,lon:t.lon,nom:t.nom},dep,step).then(function(res){res.cands.forEach(function(c){c.eta=etaOf(c.time,c.km,false);});return res;});};}
+function cfFn(e,t){return function(dep,step){return computeRoute(e,{id:t.id||"",lat:t.lat,lon:t.lon,nom:t.nom},dep,step);};}
 function startGps(leg){
  try{if(window.speechSynthesis){var su=new SpeechSynthesisUtterance(" ");su.volume=0;speechSynthesis.speak(su);}}catch(e){}
  var ug=u1()&&leg===1,e=ug?null:curEtat();if(!e&&!ug)return;var prog=ui.etat==="programme",pickup=ug||(prog&&leg===1);
@@ -2714,8 +2854,8 @@ function startGps(leg){
    label:(ug?"Urgence · aller au patient":pickup?"Prise en charge":({vitale:"Urgence vitale",rachis:"Trauma immobilisé",enceinte:"Femme enceinte",fragile:"Patient fragile",peu:"Peu urgent",programme:"Transport programmé"}[e.id]||e.label)),links:links(t.addr,"",t.lat,t.lon),sim:/[?&]sim\b/.test(location.search),stat:{k:sk,m:ui.mid,e:t.id||"",cf:false}});
  },function(err){if(btn){btn.disabled=false;btn.innerHTML=ico("play")+"<span>Démarrer le guidage</span>";}if(msg)msg.textContent=netErr(err)?"Pas de connexion internet : utilise Waze ou Google Maps en secours.":err.message;});
 }
-window.AMB={get state(){return state;},zSens:zSens,zoneDir:zoneDir,vehH:vehH,posSvg:function(v){return posSvg(null,null,v);},posKind:function(){return posKind();},ui:ui,api:api,isCloud:isCloud,netErr:netErr,valhalla:valhalla,decode6:decode6,distM:distM,linePolys:linePolys,circlePoly:circlePoly,midChemins:midChemins,edgeMid:edgeMid,
- statTrip:statTrip,statSig:statSig,getFeux:getFeux,etaFac:etaFac,etaLearned:etaLearned,etaLearn:etaLearn,zGeom:zGeom,zoneRow:zoneRow,enqueue:enqueue,save:save,uid:uid,esc:esc,nameOf:nameOf,me:function(){return sess?sess.email:"";},getBumps:getBumps,acFetch:acFetch,
+window.AMB={get state(){return state;},zSens:zSens,zoneDir:zoneDir,vehH:vehH,posSvg:function(v){return posSvg(null,null,v);},posKind:function(){return posKind();},ui:ui,api:api,isCloud:isCloud,netErr:netErr,valhalla:valhalla,decode6:decode6,distM:distM,linePolys:linePolys,circlePoly:circlePoly,fitPolys:fitPolys,polyNearFirst:polyNearFirst,zoneEx:zoneEx,lineEx:lineEx,midChemins:midChemins,edgeMid:edgeMid,
+ statTrip:statTrip,statSig:statSig,getFeux:getFeux,etaFac:etaFac,etaLearned:etaLearned,etaLearn:etaLearn,zGeom:zGeom,zoneRow:zoneRow,enqueue:enqueue,save:save,uid:uid,esc:esc,nameOf:nameOf,me:function(){return sess?sess.email:"";},getBumps:getBumps,getObst:getObst,acFetch:acFetch,computeRoute:computeRoute,simRoute:simRoute,
  matchEtabs:matchEtabs,isFav:isFav,etab:etab,geocode:geocode,GEO:GEO,cleanPts:cleanPts,ZHARD:ZHARD,blockPolys:blockPolys,
  setDest:function(x,pickup){
   if(pickup){if(x.etab)ui.pec={q:"",etab:x.etab};else ui.pec={q:x.q||x.label,etab:"",gq:x.q||x.label,glat:x.lat,glon:x.lon,glabel:x.label,ok:true};}
