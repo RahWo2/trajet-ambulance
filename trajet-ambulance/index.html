@@ -1363,6 +1363,10 @@ function computeRoute(e,dest,dep,step){
  var zs=mine.filter(function(z){return zGeom(z).k!=="pts"&&PR.zones.indexOf(z.type)>=0;});
  var zonePolys=[];zs.forEach(function(z){zonePolys=zonePolys.concat(zoneEx(z));});
  var P=projFn(dep.lat);
+ /* travaux dans un seul sens : la rue est fermée dans ce sens ; aucun trajet ne la prend dans ce sens, sauf s'il n'y a pas d'autre choix
+    (pas si le départ ou l'arrivée est dans la rue) */
+ var dirZ=mine.filter(function(z){var g=zGeom(z);if(z.type!=="travaux"||!zSens(z)||g.k!=="line"||g.c.length<2)return false;var tp=g.c.map(P);return !nearLine(P([dep.lat,dep.lon]),tp,40)&&!nearLine(P([dest.lat,dest.lon]),tp,40);});
+ function dirBlk(c){return dirZ.some(function(z){return zoneDir(z,c.pts)===zSens(z);});}
  /* jamais de chemins non goudronnés, sauf s'il n'existe vraiment aucun autre trajet */
  var hard=hardPolys([[dep.lat,dep.lon],[dest.lat,dest.lon]]),zoneOnly=polyNearFirst(zonePolys,[dep.lat,dep.lon],[dest.lat,dest.lon]);zonePolys=fitPolys(hard.concat(zoneOnly));
  /* zones de l'équipe proches des trajets trouvés, puis points à éviter, dans la limite du serveur */
@@ -1413,6 +1417,14 @@ function computeRoute(e,dest,dep,step){
   var bb=Object.assign({},base,{alternates:0,locations:[base.locations[0]].concat(vb,[base.locations[1]])}),ex6=exNear([]);if(ex6.length)bb.exclude_polygons=ex6;else delete bb.exclude_polygons;
   return valhalla("route",bb).then(function(j6){add(j6,"bus");},function(){});
  }).then(function(){
+  /* un trajet prend une rue en travaux dans le sens fermé : on en cherche qui passent ailleurs */
+  var bz=dirZ.filter(function(z){return cands.some(function(c){return zoneDir(z,c.pts)===zSens(z);});});if(!bz.length)return;
+  step("Recherche d'un itinéraire qui évite les travaux…");
+  var pol=[];bz.forEach(function(z){pol=pol.concat(lineEx(zGeom(z).c));});
+  return valhalla("route",Object.assign({},base,{exclude_polygons:fitPolys(hard.concat(pol))})).then(function(j7){add(j7,"travaux");},function(){});
+ }).then(function(){
+  /* trajets par la rue fermée : écartés dès qu'il en existe un autre */
+  if(dirZ.length&&cands.some(function(c){return !dirBlk(c);}))cands=cands.filter(function(c){return !dirBlk(c);});
   step("Analyse des itinéraires (virages, carrefours, revêtement)…");
   /* itinéraires presque identiques : on n'en garde qu'un ; au plus 8 analysés (les plus courts en temps d'abord) */
   function overlap(a,b){var n=24,k=0;for(var j=0;j<=n;j++){var q=a.proj[Math.round(j*(a.proj.length-1)/n)];if(nearLine(q,b.proj,15))k++;}return k/(n+1);}
@@ -1438,7 +1450,8 @@ function computeRoute(e,dest,dep,step){
    return valhalla("route",Object.assign({},base,{alternates:1,exclude_polygons:exNear(pts.slice(0,80).map(function(q){return triPoly(q[0],q[1],3);}))})).then(function(j4){add(j4,"chemins");},function(){}).then(nextTrace);
   });
  }).then(function(){
-  // un trajet sans chemin existe : on écarte ceux qui en prennent
+  // la rue en travaux reste fermée dans son sens, même pour les trajets trouvés ensuite ; puis, s'il existe un trajet sans chemin, on écarte ceux qui en prennent
+  if(dirZ.length&&cands.some(function(c){return !dirBlk(c);}))cands=cands.filter(function(c){return !dirBlk(c);});
   if(cands.some(function(c){return !c.chem;}))cands=cands.filter(function(c){return !c.chem;});
   cands.forEach(function(c){
    c.bumps=bumps.pts.filter(function(q){return nearLine(P(q),c.proj,12);}).length;
