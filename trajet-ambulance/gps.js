@@ -387,7 +387,7 @@ function upcoming(f){var L=G.haz||[],v=Math.max(G.speed||0,30)/3.6,win=v>19?700:
  for(var i=0;i<L.length;i++){var d=L[i].along-G.along;
   /* sur une voie de bus : rappelée (« encore … ») s'il n'y a rien d'autre à annoncer */
   if(L[i].t==="bus"&&d<-8&&L[i].end>G.along+30&&(!f||f(L[i]))){if(!bus)bus=L[i];continue;}
-  if(d<-8)continue;if(d>win)return bus;if((L[i].t==="degradee"||L[i].t==="bus")&&L[i].end<G.along)continue;if(f&&!f(L[i]))continue;return L[i];}return bus;}
+  if(d<-8)continue;if(d>win)return bus;if((L[i].t==="degradee"||L[i].t==="bus"||L[i].zl)&&L[i].end<G.along)continue;if(f&&!f(L[i]))continue;return L[i];}return bus;}
 function teamZones(){return(A.state.zones||[]).filter(function(z){return z.type==="ralentisseurs"||z.type==="degradee";});}
 function computeHazards(){
  var R=G.R;if(!R)return;var H=[],seen={};
@@ -396,6 +396,11 @@ function computeHazards(){
  teamZones().forEach(function(z){var g=A.zGeom(z);if(!g)return;
   if(g.k==="pts")g.c.forEach(function(q,ix){if((G.bumps||[]).some(function(o){return A.distM(o,q)<8;}))return;var pr=onR(q,14);if(pr&&!onBusB(pr.along))H.push({t:"ralentisseur",along:pr.along,p:q,id:"z"+z.id+"_"+ix,z:z});});
   else if(g.k==="line"&&g.c.length>1){var a=onR(g.c[0],20),b=onR(g.c[g.c.length-1],20);if(a&&b){var s=Math.min(a.along,b.along),e=Math.max(a.along,b.along);if(e-s>8)H.push({t:"degradee",along:s,end:e,id:"z"+z.id,z:z});}}});
+ /* travaux de l'équipe sur le trajet (dans le sens touché) : annoncés comme un signalement */
+ (A.state.zones||[]).forEach(function(z){if(z.type!=="travaux")return;var g=A.zGeom(z);if(!g)return;
+  if(g.k==="line"&&g.c.length>1){var a=onR(g.c[0],20),b=onR(g.c[g.c.length-1],20);if(!a||!b||Math.abs(b.along-a.along)<8)return;var sn=A.zSens?A.zSens(z):0;if(sn&&(b.along>a.along?1:-1)!==sn)return;
+   H.push({t:"travaux",along:Math.min(a.along,b.along),end:Math.max(a.along,b.along),id:"zt"+z.id,z:z,zl:1});}
+  else if(g.k==="circle"){var pr=onR([g.lat,g.lon],Math.max(20,g.r||60));if(pr)H.push({t:"travaux",along:Math.max(0,pr.along-(g.r||60)),end:pr.along+(g.r||60),id:"zt"+z.id,z:z,zl:1});}});
  (G.alerts||[]).forEach(function(al){var p=al.trace&&al.trace.length?al.trace[0]:[al.lat,al.lon],pr=onR(p,al.trace?20:25);if(pr)H.push({t:al.type,along:pr.along,id:"a"+al.id,al:al});});
  if(G._busR===R)(G._busSeg||[]).forEach(function(x){H.push({t:"bus",along:x.s,end:x.e,id:"bus"+Math.round(x.s)});});
  H.sort(function(x,y){return x.along-y.along;});
@@ -438,9 +443,15 @@ function line(c,props){return{type:"Feature",properties:props||{},geometry:{type
 function addLayers(){
  var m=G.map,ly=m.getStyle().layers||[],before,last=-1;ly.forEach(function(l,i){if(l.type!=="symbol")last=i;});
  for(var i=last+1;i<ly.length;i++){if(ly[i].type==="symbol"){before=ly[i].id;break;}}
- ["gRoute","gRouteN","gOnA","gOffA","gOnD","gOffD","gRecD","gManL","gManH"].forEach(function(id){m.addSource(id,{type:"geojson",data:fc()});});
+ ["gRoute","gRouteN","gOnA","gOffA","gOnD","gOffD","gRecD","gManL","gManH","gZl"].forEach(function(id){m.addSource(id,{type:"geojson",data:fc()});});
  function L(o){m.addLayer(o,before);}
  var round={"line-cap":"round","line-join":"round"};
+ /* zones de la carte interactive : travaux (orange en tirets), route fermée (rouge et blanc), impraticable (gris en pointillés) */
+ L({id:"gZlc",type:"line",source:"gZl",layout:round,paint:{"line-color":C("#121418","#ffffff"),"line-width":W_OC}});
+ L({id:"gZlt",type:"line",source:"gZl",filter:["==",["get","t"],"travaux"],layout:{"line-cap":"butt","line-join":"round"},paint:{"line-color":"#f59f00","line-width":W_OF,"line-dasharray":[1.4,0.9]}});
+ L({id:"gZlf",type:"line",source:"gZl",filter:["==",["get","t"],"fermee"],layout:round,paint:{"line-color":"#c4142b","line-width":W_OF}});
+ L({id:"gZlfw",type:"line",source:"gZl",filter:["==",["get","t"],"fermee"],layout:{"line-cap":"butt","line-join":"round"},paint:{"line-color":"#ffffff","line-width":W_ODOT,"line-dasharray":[1.2,2.2]}});
+ L({id:"gZli",type:"line",source:"gZl",filter:["==",["get","t"],"impraticable"],layout:round,paint:{"line-color":"#8a929e","line-width":W_ODOT,"line-dasharray":[0,2]}});
  L({id:"gOffAc",type:"line",source:"gOffA",layout:round,paint:{"line-color":C("#121418","#ffffff"),"line-width":W_OC}});
  L({id:"gOffDc",type:"line",source:"gOffD",layout:round,paint:{"line-color":C("#121418","#ffffff"),"line-width":W_OC}});
  L({id:"gOffAf",type:"line",source:"gOffA",layout:round,paint:{"line-color":KCOL,"line-width":W_OF}});
@@ -468,6 +479,8 @@ function addLayers(){
  m.addLayer({id:"gPinsL",type:"symbol",source:"gPins",layout:{"icon-image":["get","img"],"icon-anchor":"bottom","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-pitch-alignment":"viewport","icon-rotation-alignment":"viewport","icon-size":["interpolate",["linear"],["zoom"],13,0.7,16,0.9,18,1]}});
  m.on("click","gPinsL",function(e){var f=e.features&&e.features[0],x=f&&G.pinData&&G.pinData[f.properties.id];if(x)infoCard(x);});
  m.on("mouseenter","gPinsL",function(){m.getCanvas().style.cursor="pointer";});m.on("mouseleave","gPinsL",function(){m.getCanvas().style.cursor="";});
+ m.addSource("gZp",{type:"geojson",data:fc()});
+ m.addLayer({id:"gZpL",type:"symbol",source:"gZp",minzoom:13,layout:{"icon-image":"dot-bump","icon-anchor":"center","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-pitch-alignment":"viewport","icon-rotation-alignment":"viewport","icon-size":["interpolate",["linear"],["zoom"],13,0.45,16,0.7,18,0.85]}});
  m.addSource("gDots",{type:"geojson",data:fc()});
  m.addLayer({id:"gDotsHit",type:"circle",source:"gDots",paint:{"circle-radius":18,"circle-opacity":0,"circle-stroke-opacity":0}});
  m.addLayer({id:"gDotsL",type:"symbol",source:"gDots",layout:{"icon-image":"dot-bump","icon-anchor":"center","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-pitch-alignment":"viewport","icon-rotation-alignment":"viewport","icon-size":["interpolate",["linear"],["zoom"],13,0.8,16,1.1,18,1.25]}});
@@ -491,6 +504,7 @@ function paintOn(c,force){
  src("gOnA",fc((G._onA||[]).filter(function(x){return x.b>c+0.5;}).map(function(x){return line(slice(R,Math.max(x.a,c),x.b),{k:x.k});})));
  src("gOnD",fc((G._onD||[]).filter(function(x){return x.b>c+0.5;}).map(function(x){return line(slice(R,Math.max(x.a,c),x.b));})));
 }
+var ZLINE={travaux:1,fermee:1,impraticable:1};
 function refreshFeatures(){
  if(!G.mapReady)return;var R=G.R,onA=[],offA=[],onD=[],offD=[];
  (G.alerts||[]).forEach(function(al){if(!al.trace||al.trace.length<2||(al.type!=="arret"&&al.type!=="ralentissement"))return;
@@ -500,6 +514,7 @@ function refreshFeatures(){
   var a=R&&project(R,g.c[0],null),b=R&&project(R,g.c[g.c.length-1],null);
   if(a&&b&&a.off<20&&b.off<20&&Math.abs(b.along-a.along)>5)onD.push({a:Math.min(a.along,b.along),b:Math.max(a.along,b.along)});else offD.push(line(g.c));});
  G._onA=onA;G._onD=onD;if(R)paintOn(cutAt(),true);else{src("gOnA",fc());src("gOnD",fc());}src("gOffA",fc(offA));src("gOffD",fc(offD));
+ var zl=[];(A.state.zones||[]).forEach(function(z){if(!ZLINE[z.type])return;var g=A.zGeom(z);if(g&&g.k==="line"&&g.c.length>1)zl.push(line(g.c,{t:z.type}));});src("gZl",fc(zl));
  refreshMarkers();
 }
 /* feu tricolore debout (posé au bord droit de la route) et pastille de ralentisseur (posée sur le trajet) */
@@ -521,9 +536,16 @@ function refreshMarkers(){
  if(!G.mapReady)return;var F=[],D=[];G.pinData={};
  function add(id,k,p,x){G.pinData[id]=x;F.push({type:"Feature",properties:{id:id,img:"pin-"+k},geometry:{type:"Point",coordinates:[p[1],p[0]]}});}
  var dp=destPin();if(dp)add("dest","dest",dp,null);
- (G.haz||[]).forEach(function(h){if(h.t==="degradee"||h.t==="bus"||h.al)return;G.pinData[h.id]={k:"bump",h:h,z:h.z};D.push({type:"Feature",properties:{id:h.id},geometry:{type:"Point",coordinates:[h.p[1],h.p[0]]}});});
+ (G.haz||[]).forEach(function(h){if(h.t==="degradee"||h.t==="bus"||h.al||h.zl)return;G.pinData[h.id]={k:"bump",h:h,z:h.z};D.push({type:"Feature",properties:{id:h.id},geometry:{type:"Point",coordinates:[h.p[1],h.p[0]]}});});
  src("gDots",fc(D));
  teamZones().forEach(function(z){var g=A.zGeom(z);if(g&&g.k==="line"&&g.c.length>1)add("zl"+z.id,"pothole",g.c[Math.floor(g.c.length/2)],{k:"pothole",z:z});});
+ /* le reste de la carte interactive : travaux, dos-d'âne hors du trajet */
+ var on={},P2=[];(G.haz||[]).forEach(function(h){if(h.id)on[h.id]=1;});
+ (A.state.zones||[]).forEach(function(z){var g=A.zGeom(z);if(!g)return;
+  if(z.type==="travaux"&&g.k==="line"&&g.c.length>1)add("zt"+z.id,"cone",g.c[Math.floor(g.c.length/2)],{k:"cone",z:z});
+  else if(z.type==="travaux"&&g.k==="circle")add("zt"+z.id,"cone",[g.lat,g.lon],{k:"cone",z:z});
+  else if(z.type==="ralentisseurs"&&g.k==="pts")g.c.forEach(function(q,ix){if(!on["z"+z.id+"_"+ix])P2.push({type:"Feature",properties:{},geometry:{type:"Point",coordinates:[q[1],q[0]]}});});});
+ src("gZp",fc(P2));
  (G.alerts||[]).forEach(function(al){var p=al.trace&&al.trace.length>1?al.trace[Math.floor(al.trace.length/2)]:[al.lat,al.lon];add("a"+al.id,KIND[al.type],p,{k:KIND[al.type],al:al});});
  src("gPins",fc(F));
 }
@@ -844,7 +866,8 @@ function confirmCard(al,d,tap){
 function infoCard(x){
  closeCard();var h,al=x.al;
  if(al){confirmCard(al,0,true);return;}
- {var z=x.z||(x.h&&x.h.z);h=cardHead(x.k,x.k==="bump"?"Ralentisseur":"Route dégradée",z?(z.nom+(z.majPar?" · enregistré par "+A.nameOf(z.majPar):"")):"Données OpenStreetMap")+'<button type="button" class="gsec" data-g="cClose">Fermer</button>';}
+ {var z=x.z||(x.h&&x.h.z),tt={bump:"Ralentisseur",pothole:"Route dégradée",cone:"Travaux"}[x.k]||"Route dégradée";if(x.k==="cone"&&z&&A.zSens&&A.zSens(z))tt+=" · un seul sens";
+  h=cardHead(x.k,tt,z?(z.nom+(z.note?" · "+z.note:"")+(z.majPar?" · enregistré par "+A.nameOf(z.majPar):"")):"Données OpenStreetMap")+'<button type="button" class="gsec" data-g="cClose">Fermer</button>';}
  var c=el('<div class="gcard" role="dialog">'+h+'</div>');G.root.appendChild(c);G.card={al:al};
 }
 function closeScrim(){fadeOut($(".gscrim:not(.gout)"));}
