@@ -1163,7 +1163,8 @@ var CELL=0.05,BUMPKEY="ambumaps-ralentisseurs",BUMP_TTL=60*864e5;
 function cellKey(lat,lon){return Math.floor(lat/CELL)+"_"+Math.floor(lon/CELL);}
 function cellsFor(so,we,no,ea){var out=[];for(var a=Math.floor(so/CELL);a<=Math.floor(no/CELL);a++)for(var o=Math.floor(we/CELL);o<=Math.floor(ea/CELL);o++)out.push(a+"_"+o);return out;}
 var OSMK={bump:{key:BUMPKEY,pre:"",q:'(node["traffic_calming"~"^(bump|hump|table|cushion|yes|dip|double_dip|mini_bumps)$"];way["traffic_calming"~"^(bump|hump|table|cushion|yes)$"];);out center;'},
- feu:{key:"ambumaps-feux",pre:"f",q:'node["highway"="traffic_signals"];out;'},
+ /* feux : avec le sens où ils s'appliquent (cap en degrés, -1 si tous les sens), d'après la rue qui les porte */
+ feu:{key:"ambumaps-feux2",pre:"f2",parseAll:feuxParse,clean:cleanFeux,q:'node["highway"="traffic_signals"]->.s;.s out body;way(bn.s)["highway"];out skel geom;'},
  obst:{key:"ambumaps-obstacles",pre:"ob",typed:true,q:'(node["highway"~"^(stop|give_way|mini_roundabout)$"];node["railway"="level_crossing"];node["traffic_calming"];way["traffic_calming"];nwr["amenity"~"^(school|kindergarten)$"];);out center tags;'},
  /* voies de bus : couloirs réservés (b) et voies de bus le long d'une route (l) */
  bus:{key:"ambumaps-bus",pre:"bu",parse:busParse,clean:cleanBus,q:'(way["highway"="busway"];way["highway"~"^(primary|secondary|tertiary|unclassified|residential|service|living_street|pedestrian|road)$"]["access"~"^(no|private)$"]["bus"~"^(yes|designated)$"];way["highway"~"^(primary|secondary|tertiary|unclassified|residential|service|living_street|pedestrian|road)$"]["access"~"^(no|private)$"]["psv"~"^(yes|designated)$"];way["highway"]["motor_vehicle"="no"]["bus"~"^(yes|designated)$"];way["highway"]["motor_vehicle"="no"]["psv"~"^(yes|designated)$"];way["highway"]["busway"~"^(lane|opposite_lane)$"];way["highway"]["busway:right"="lane"];way["highway"]["busway:left"="lane"];way["highway"]["busway:both"="lane"];way["highway"]["lanes:bus"];way["highway"]["lanes:psv"];);out tags geom;'}};
@@ -1179,6 +1180,17 @@ function busParse(el){var t=el.tags||{},g=el.geometry;if(el.type!=="way"||!g||g.
 function cleanBus(a){var o=[];if(!Array.isArray(a))return o;a.forEach(function(p){if(Array.isArray(p)&&p.length>=7&&typeof p[0]==="number"&&isFinite(p[0])&&(p[1]==="b"||p[1]==="l")&&(p[2]===0||p[2]===1||p[2]===-1)&&typeof p[3]==="number"&&isFinite(p[3])&&Math.abs(p[3])<=90&&typeof p[4]==="number"&&isFinite(p[4])&&Math.abs(p[4])<=180&&typeof p[5]==="number"&&p[5]>=-1&&p[5]<360&&typeof p[6]==="number"&&p[6]>=0&&p[6]<1e5)o.push(p.slice(0,7));});return o;}
 /* obstacles : s stop, g cédez-le-passage, m mini-giratoire, x passage à niveau, e école,
    h dos-d'âne, t plateau, c coussin berlinois, k chicane / rétrécissement, r bande rugueuse */
+/* feu = [lat, lon, cap] : traffic_signals:direction=forward / backward rapporté au sens de la rue (OSM) ; -1 = tous les sens ou inconnu */
+function feuxParse(E){var W={},out=[];
+ E.forEach(function(e){if(e.type==="way"&&e.nodes&&e.geometry&&e.nodes.length===e.geometry.length)e.nodes.forEach(function(id,i){(W[id]=W[id]||[]).push([e.geometry,i]);});});
+ function cap(g,i){var a=g[Math.max(0,i-1)],b=g[Math.min(g.length-1,i+1)];if(a===b)return null;var dx=(b.lon-a.lon)*Math.cos(a.lat*Math.PI/180),dy=b.lat-a.lat;return(Math.atan2(dx,dy)*180/Math.PI+360)%360;}
+ E.forEach(function(e){if(e.type!=="node"||e.lat==null)return;var t=e.tags||{},d=t["traffic_signals:direction"]||t.direction||"",br=-1;
+  if(d==="forward"||d==="backward"){var cs=(W[e.id]||[]).map(function(w){return cap(w[0],w[1]);}).filter(function(c){return c!=null;});
+   if(cs.length&&cs.every(function(c){return Math.abs(((c-cs[0])%360+540)%360-180)<45;}))br=Math.round(d==="backward"?(cs[0]+180)%360:cs[0])%360;}
+  out.push([+e.lat.toFixed(5),+e.lon.toFixed(5),br]);});
+ return out;}
+function cleanFeux(a){var o=[];if(!Array.isArray(a))return o;a.forEach(function(p){if(Array.isArray(p)&&typeof p[0]==="number"&&typeof p[1]==="number"&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180){var b=typeof p[2]==="number"&&p[2]>=0&&p[2]<360?Math.round(p[2]):-1;o.push([p[0],p[1],b]);}});return o;}
+try{localStorage.removeItem("ambumaps-feux");}catch(e){}
 function obstCode(t){if(!t)return"";if(t.highway==="stop")return"s";if(t.highway==="give_way")return"g";if(t.highway==="mini_roundabout")return"m";if(t.railway==="level_crossing")return"x";
  if(t.amenity==="school"||t.amenity==="kindergarten")return"e";var c=t.traffic_calming;if(!c||c==="no")return"";
  if(c==="table")return"t";if(c==="cushion")return"c";if(/^(chicane|choker|island|narrowing|painted_island)$/.test(c))return"k";if(c==="rumble_strip")return"r";return"h";}
@@ -1202,7 +1214,8 @@ function getOsmPts(K,so,we,no,ea){
   var q='[out:json][timeout:25][bbox:'+bb+'];'+K.q;
   return fetchFirst(q,20000).then(function(j){
    var by={},rows=[],iso=new Date().toISOString();missing.forEach(function(k){by[k]=[];});
-   j.elements.forEach(function(el){if(K.parse){var it=K.parse(el);if(it){var kb=cellKey(it[3],it[4]);if(by[kb])by[kb].push(it);}return;}var a=el.lat!=null?el.lat:(el.center&&el.center.lat),o=el.lon!=null?el.lon:(el.center&&el.center.lon);if(a==null)return;var k=cellKey(a,o),cd=K.typed?obstCode(el.tags):"";if(K.typed&&!cd)return;if(by[k])by[k].push(K.typed?[+a.toFixed(5),+o.toFixed(5),cd]:[+a.toFixed(5),+o.toFixed(5)]);});
+   if(K.parseAll)K.parseAll(j.elements).forEach(function(it){var kb=cellKey(it[0],it[1]);if(by[kb])by[kb].push(it);});
+   else j.elements.forEach(function(el){if(K.parse){var it=K.parse(el);if(it){var kb=cellKey(it[3],it[4]);if(by[kb])by[kb].push(it);}return;}var a=el.lat!=null?el.lat:(el.center&&el.center.lat),o=el.lon!=null?el.lon:(el.center&&el.center.lon);if(a==null)return;var k=cellKey(a,o),cd=K.typed?obstCode(el.tags):"";if(K.typed&&!cd)return;if(by[k])by[k].push(K.typed?[+a.toFixed(5),+o.toFixed(5),cd]:[+a.toFixed(5),+o.toFixed(5)]);});
    missing.forEach(function(k){cache[k]={t:now,p:by[k]};rows.push({cellule:K.pre+k,donnees:by[k],maj_le:iso});});
    saveOsmCache(K,cache);
    if(isCloud())api("POST","osm_cache",rows,"resolution=merge-duplicates,return=minimal").catch(function(){});
@@ -2910,7 +2923,7 @@ function clearDest(){ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=fals
 function clearEtat(){ui.etat=null;ui.route=null;}
 function resetMission(){ui.mid=null;ui.edit=null;ui.editFrom=null;ui.etat=ui.mode==="programme"?"programme":null;ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=false;ui.filtre="";ui.pecFiltre="";ui.pec={q:"",etab:""};ui.leg=1;ui.dep=null;ui.depEdit=false;ui.route=null;keepUi();}
 /* ===== GPS intégré (module gps.js chargé à la demande) ===== */
-var GPS_V="44",gpsP=null;
+var GPS_V="45",gpsP=null;
 function loadGps(){if(window.AmbuGPS)return Promise.resolve();if(gpsP)return gpsP;
  gpsP=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="gps.js?v="+GPS_V;
   sc.onload=function(){if(window.AmbuGPS)res();else{gpsP=null;rej(new Error("GPS indisponible."));}};
