@@ -1313,7 +1313,10 @@ function simRoute(c,prof,veh,ctx){
    var dx=b1[0]-a1[0],dy=b1[1]-a1[1],l=dx*dx+dy*dy,u=l?((p[0]-a1[0])*dx+(p[1]-a1[1])*dy)/l:0;u=Math.max(0,Math.min(1,u));var x=a1[0]+u*dx-p[0],y=a1[1]+u*dy-p[1],dd=Math.sqrt(x*x+y*y);if(dd<best){best=dd;at=cum[j-1]+u*(cum[j]-cum[j-1]);}}
   return best<=mx?at:null;}
  function K(s){return Math.max(0,Math.min(n,Math.round(s/ds)));}
- var fk=[];(ctx.feux||[]).forEach(function(q){var s=along(q,12);if(s==null||s<20||s>L-20)return;var k2=K(s);if(fk.some(function(x){return Math.abs(x-k2)<5;}))return;fk.push(k2);
+ /* cap du trajet à s mètres (0 = nord) : pour ne compter que les feux de notre sens */
+ function capAt(s){for(var j=1;j<xy.length;j++)if(cum[j]>=s||j===xy.length-1){var a1=xy[j-1],b1=xy[j];if(a1[0]===b1[0]&&a1[1]===b1[1])continue;return(Math.atan2(b1[0]-a1[0],b1[1]-a1[1])*180/Math.PI+360)%360;}return null;}
+ function feuNotre(q,s){if(!(q[2]>=0))return true;return[s,Math.max(0,s-10)].some(function(d){var c=capAt(d);return c==null||Math.abs(((c-q[2])%360+540)%360-180)<=50;});}
+ var fk=[];(ctx.feux||[]).forEach(function(q){var s=along(q,12);if(s==null||s<20||s>L-20||!feuNotre(q,s))return;var k2=K(s);if(fk.some(function(x){return Math.abs(x-k2)<5;}))return;fk.push(k2);
   /* feu sur une voie de bus : priorité bus et gyrophares, on passe au ralenti */
   if(busOn[k2]){N.fbus=(N.fbus||0)+1;cap[k2]=Math.min(cap[k2],30/3.6);return;}N.feux++;
   /* gyrophares (trauma rachis) : on franchit le feu au ralenti au lieu d'attendre le vert */
