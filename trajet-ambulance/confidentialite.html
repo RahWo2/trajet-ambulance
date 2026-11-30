@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambumaps — Politique de confidentialité</title>
+<meta name="robots" content="index,follow">
+<style>
+:root{color-scheme:light dark;--fg:#1d2430;--mut:#5b6472;--bg:#ffffff;--card:#f4f6f9;--acc:#0b5bd3;--line:#e3e7ee}
+@media (prefers-color-scheme:dark){:root{--fg:#e8ecf2;--mut:#a3adbb;--bg:#101317;--card:#181c22;--acc:#6fa8ff;--line:#262c35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}
+h2{font-size:19px;margin:30px 0 8px}
+p,li{margin:6px 0}
+ul{padding-left:22px}
+.mut{color:var(--mut);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Politique de confidentialité d'Ambumaps</h1>
+<p class="mut">Dernière mise à jour : 30 novembre 2026</p>
+
+<div class="box">
+<p><strong>En bref :</strong> Ambumaps est un GPS pour les équipes d'ambulance. L'adresse et l'état du patient restent sur ton téléphone. Seules les informations utiles à l'équipe (ton compte, les signalements de route, les zones et les établissements) sont partagées avec les autres membres de ton équipe. Pas de publicité, pas de revente de données, pas de pistage.</p>
+</div>
+
+<h2>1. Qui est responsable</h2>
+<p>Ambumaps est développée et publiée par le développeur indiqué sur la fiche Google Play de l'application. Pour toute question sur tes données, écris à l'adresse e-mail de contact indiquée sur cette fiche.</p>
+
+<h2>2. Ce qui reste uniquement sur ton téléphone</h2>
+<ul>
+<li>L'adresse du patient et l'état du patient choisi pour un trajet ;</li>
+<li>l'historique et les statistiques de tes trajets ;</li>
+<li>tes favoris, tes réglages et les données de carte gardées en cache.</li>
+</ul>
+<p>Ces informations ne sont jamais envoyées au serveur de l'équipe. Elles sont effacées si tu désinstalles l'application ou si tu effaces ses données.</p>
+
+<h2>3. Ce qui est partagé avec ton équipe</h2>
+<p>Si tu utilises un compte d'équipe (sur invitation), ces informations sont enregistrées sur le serveur de l'équipe (service Supabase) et visibles par les membres de ton équipe :</p>
+<table>
+<tr><th>Donnée</th><th>Pourquoi</th><th>Durée</th></tr>
+<tr><td>Ton adresse e-mail, ton nom affiché et ton rôle dans l'équipe</td><td>Te connecter et savoir qui fait partie de l'équipe</td><td>Tant que tu fais partie de l'équipe</td></tr>
+<tr><td>Tes signalements pendant le guidage (bouchon, accident, danger…) : type, position, portion de route, heure et auteur</td><td>Prévenir les collègues et adapter leurs itinéraires</td><td>Supprimés automatiquement à leur expiration (en général 1 heure)</td></tr>
+<tr><td>Les zones de la carte interactive (travaux, routes fermées, ralentisseurs…) et les établissements, avec la date et l'auteur de la modification</td><td>Partager la connaissance du terrain avec l'équipe</td><td>Jusqu'à leur suppression par l'équipe</td></tr>
+</table>
+<p>Sans compte d'équipe, l'application fonctionne seule sur le téléphone et rien n'est envoyé au serveur de l'équipe.</p>
+
+<h2>4. Ta position</h2>
+<p>Ambumaps utilise la position du téléphone pour le guidage, seulement quand l'application est ouverte. Elle n'enregistre pas l'historique de tes déplacements et ne suit pas ta position en arrière-plan. Ta position sort du téléphone seulement :</p>
+<ul>
+<li>vers le service de calcul d'itinéraire, pour calculer le trajet (point de départ et d'arrivée) ;</li>
+<li>dans un signalement que tu fais toi-même, pour l'équipe ;</li>
+<li>sous forme d'une zone approximative autour du trajet, pour récupérer les données de la route (ralentisseurs, feux, météo, type de route).</li>
+</ul>
+
+<h2>5. Services extérieurs utilisés</h2>
+<p>Pour fonctionner, l'application interroge des services cartographiques publics. Comme pour tout site web, ces services reçoivent l'adresse IP de ton téléphone. Ambumaps ne leur envoie ni ton nom, ni ton e-mail.</p>
+<table>
+<tr><th>Service</th><th>Utilisé pour</th></tr>
+<tr><td>Valhalla (FOSSGIS, openstreetmap.de)</td><td>Calcul des itinéraires</td></tr>
+<tr><td>Géoplateforme de l'IGN (data.geopf.fr) et Photon (Komoot)</td><td>Recherche d'adresse (l'adresse que tu tapes est envoyée pour trouver sa position, sans être enregistrée par Ambumaps) et données sur les routes</td></tr>
+<tr><td>Overpass API (OpenStreetMap)</td><td>Ralentisseurs, feux, stops, voies de bus</td></tr>
+<tr><td>OpenFreeMap et OpenStreetMap</td><td>Fonds de carte</td></tr>
+<tr><td>Open-Meteo</td><td>Météo au départ du trajet</td></tr>
+<tr><td>unpkg</td><td>Chargement de la bibliothèque de carte</td></tr>
+<tr><td>Waze</td><td>Seulement si tu touches le bouton « Waze »</td></tr>
+</table>
+
+<h2>6. Ce qu'Ambumaps ne fait pas</h2>
+<ul>
+<li>Pas de publicité, pas de cookies publicitaires, pas d'outil de mesure d'audience ;</li>
+<li>pas de vente ni de location de données ;</li>
+<li>pas de données de santé envoyées hors du téléphone.</li>
+</ul>
+
+<h2>7. Sécurité</h2>
+<p>Toutes les communications passent par des connexions chiffrées (HTTPS). Les données de l'équipe ne sont accessibles qu'aux membres connectés de cette équipe.</p>
+
+<h2 id="suppression">8. Supprimer ton compte et tes données</h2>
+<p>Pour supprimer ton compte, écris à l'adresse e-mail de contact indiquée sur la fiche Google Play d'Ambumaps, depuis l'adresse de ton compte, avec pour objet « Suppression de compte Ambumaps ». L'administrateur de ton équipe peut aussi te retirer de l'équipe à tout moment ; pour effacer en plus ton identifiant de connexion, fais la demande par e-mail.</p>
+<p>La suppression est faite sous 30 jours au plus. Elle efface ton identifiant de connexion, ton adresse e-mail, ton nom et ton rôle. Tes signalements expirent d'eux-mêmes. Les zones et établissements que tu as ajoutés restent utiles à l'équipe : ils sont conservés, mais sans ton adresse e-mail. Les données gardées sur ton téléphone s'effacent en désinstallant l'application.</p>
+
+<h2>9. Tes droits</h2>
+<p>Conformément au RGPD, tu peux demander l'accès à tes données, leur correction ou leur suppression en écrivant à l'adresse de contact. Tu peux aussi déposer une réclamation auprès de la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+<h2>10. Public</h2>
+<p>Ambumaps est destinée aux professionnels du transport sanitaire. Elle ne s'adresse pas aux enfants.</p>
+
+<h2>11. Modifications</h2>
+<p>Cette politique peut évoluer avec l'application. La date de mise à jour en haut de la page indique la dernière version.</p>
+</main>
+</body>
+</html>
