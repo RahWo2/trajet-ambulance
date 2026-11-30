@@ -369,9 +369,16 @@ function paintPanel(force){
 
 /* ---------- voix ---------- */
 var voiceFr=null;
-function pickVoice(){try{var v=speechSynthesis.getVoices();voiceFr=v.filter(function(x){return/^fr(-|_)FR/i.test(x.lang);})[0]||v.filter(function(x){return/^fr/i.test(x.lang);})[0]||null;}catch(e){}}
-if(window.speechSynthesis){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
-function say(t,prio){if(!G||G.mute||!t||!window.speechSynthesis)return;try{if(prio)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang="fr-FR";if(voiceFr)u.voice=voiceFr;u.rate=1;speechSynthesis.speak(u);}catch(e){}}
+var VOIXKEY="ambumaps-voix",voiceKey=null;
+function voixPref(){try{return localStorage.getItem(VOIXKEY)||"";}catch(e){return "";}}
+var VX_IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function voixRang(x){var u=String(x.voiceURI||x.name||"").toLowerCase();return/premium/.test(u)?0:/enhanced/.test(u)?1:/eloquence/.test(u)?4:/speech\.synthesis\.voice/.test(u)?5:2;}
+function voixMeilleure(L){var b=null;for(var i=0;i<L.length;i++)if(!b||voixRang(L[i])<voixRang(b))b=L[i];return b;}
+/* voix choisie dans les Paramètres ; sinon sur iPhone on laisse iOS prendre sa voix française, ailleurs la meilleure voix fr-FR */
+function pickVoice(){try{var v=speechSynthesis.getVoices()||[],k=voixPref(),fr=v.filter(function(x){return/^fr([-_]|$)/i.test(x.lang||"");});voiceKey=k;
+ voiceFr=(k&&fr.filter(function(x){return(x.voiceURI||x.name)===k;})[0])||(VX_IOS?null:voixMeilleure(fr.filter(function(x){return/^fr[-_]FR/i.test(x.lang||"");}))||voixMeilleure(fr))||null;}catch(e){}}
+if(window.speechSynthesis){pickVoice();try{if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",pickVoice);else speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
+function say(t,prio){if(!G||G.mute||!t||!window.speechSynthesis)return;try{if(voixPref()!==voiceKey||(!voiceFr&&(voiceKey||!VX_IOS)))pickVoice();if(prio)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t));u.lang=voiceFr&&voiceFr.lang?String(voiceFr.lang).replace("_","-"):"fr-FR";if(voiceFr)u.voice=voiceFr;u.rate=1;speechSynthesis.speak(u);}catch(e){}}
 function voice(){
  var R=G.R;if(!R||G.arrived||G.rerouting||G.quiet)return;var v=Math.max(G.speed||0,30)/3.6;
  var k=G.next,m=R.man[k];
