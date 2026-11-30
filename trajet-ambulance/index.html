@@ -71,6 +71,8 @@ button.tag{border:0;font-family:inherit;cursor:pointer;margin:1px 0}
 .item .x{white-space:pre-wrap;font-size:14.5px;margin-top:8px;color:#d6dae2}
 .item .row{margin-top:10px}
 .form{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:6px 14px 14px;margin-bottom:14px}
+.dellink{background:none;border:0;padding:8px 0 0;font:inherit;font-size:14px;color:#ff8a8d;text-decoration:underline;cursor:pointer}
+html[data-theme=light] .dellink{color:#c4262c}
 .confirm{margin-top:10px;padding:10px;border-radius:10px;background:#2b1416;border:1px solid #5a2427;font-size:15px}
 .foot{margin-top:18px;font-size:13px;color:var(--mut);line-height:1.5}
 .reset{margin-top:12px;width:100%}
@@ -2574,7 +2576,9 @@ var KN={p1:["Prise en charge","pin","#45d08f","#163a28"],p2:["Transport programm
    À chaque mise à jour : ajouter une entrée EN TÊTE de NEWS et changer APP_V.
    2.x = depuis l'arrivée du GPS ; nouvelle fonction -> 2e chiffre +1 ; petite correction -> 3e chiffre (2.7.1).
    Retouches mineures de l'interface (taille, place, icône, texte, transition) : ni entrée ni changement de version. */
-var APP_V="2.20",NEWSKEY="ambumaps-vu",NEWS=[
+var APP_V="2.21",NEWSKEY="ambumaps-vu",NEWS=[
+ {v:"2.21",d:"30 nov. 2026",t:"Supprimer son compte",l:["Tu peux supprimer ton compte toi-même : menu → Équipe → « Supprimer mon compte »."],
+  x:["Ton identifiant, ton e-mail, ton nom et tes signalements sont effacés tout de suite.","Les zones et établissements que tu as ajoutés restent pour l'équipe, sans ton nom.","Si tu es le seul responsable de l'équipe, passe d'abord un collègue responsable."]},
  {v:"2.20",d:"28 nov. 2026",t:"La carte interactive dans le GPS",l:["Le GPS affiche ce que l'équipe a mis sur la carte interactive : travaux, routes fermées ou impraticables, dos-d'âne."],
   x:["Travaux en orange avec un cône : touche-le pour voir le détail (et s'il ne touche qu'un sens).","Si le trajet doit quand même passer par des travaux, le GPS l'annonce.","Les travaux marqués dans un seul sens sont de nouveau évités."]},
  {v:"2.19",d:"28 nov. 2026",t:"Voies de bus et « pourquoi » des trajets",l:["En urgence vitale et en trauma rachis, le GPS peut passer par les voies de bus (couloir Fébus…) et te les annonce."],
@@ -2723,7 +2727,10 @@ function vEquipe(){
  var me=cloud.me,adm=isAdmin(),h="",np=(state.pending||[]).length;
  h+='<h2>Mon compte</h2><div class="item"><div class="t">'+esc((me&&me.nom)||sess.email)+(me?' <span class="tag blue">'+(adm?"Responsable":"Membre")+'</span>':'')+'</div><div class="m">'+esc(sess.email)+'</div>'+
   '<div class="m">'+(cloud.last?"Dernière synchro à "+new Date(cloud.last).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"Pas encore synchronisé")+(np?" · "+np+" modification(s) en attente":"")+'</div>'+
-  '<div class="row"><button class="btn small" data-a="sync">'+ico("sync")+'<span>Synchroniser</span></button><button class="btn small danger" data-a="logout">Se déconnecter</button></div></div>';
+  '<div class="row"><button class="btn small" data-a="sync">'+ico("sync")+'<span>Synchroniser</span></button><button class="btn small danger" data-a="logout">Se déconnecter</button></div>'+
+  (ui.confirm==="moncompte"?'<div class="confirm"><b>Supprimer ton compte ?</b><br>Ton identifiant, ton e-mail, ton nom et tes signalements en cours sont effacés tout de suite. Les zones et établissements que tu as ajoutés restent pour l\'équipe, sans ton nom. C\'est définitif : pour revenir, il faudra une nouvelle invitation.'+(ui.delErr?'<div class="warnbox" style="margin:8px 0 0">'+esc(ui.delErr)+'</div>':'')+
+   '<div class="row"><button class="btn small danger" data-a="delAccount"'+(ui.delBusy?' disabled':'')+'>'+(ui.delBusy?'Suppression…':'Oui, supprimer mon compte')+'</button><button class="btn small" data-a="noDel"'+(ui.delBusy?' disabled':'')+'>Annuler</button></div></div>'
+   :'<button class="dellink" data-a="askDel" data-id="moncompte">Supprimer mon compte</button>')+'</div>';
  h+='<h2>Équipe ('+cloud.members.length+')</h2>';
  if(adm){
   if(ui.invite)h+='<form class="form" data-f="invite"><label>E-mail du collègue</label><input name="email" type="email" required placeholder="prenom.nom@exemple.fr" autocomplete="off"><label>Nom (facultatif : « Anonymous » si vide)</label><input name="nom" placeholder="Prénom N." autocomplete="off"><label>Rôle</label><select name="role"><option value="membre">Membre</option><option value="admin">Responsable (peut inviter)</option></select>'+
@@ -3066,7 +3073,11 @@ document.addEventListener("click",function(ev){
  else if(a==="tagTog"){b.classList.toggle("on");syncTags(b.form);}
  else if(a==="tagAdd"){addTagFromInput(b.form);var tn=b.form&&b.form.querySelector("#tagNew");if(tn)tn.focus();}
  else if(a==="tagFilter"){ui.etabQ=b.getAttribute("data-t")||"";var eq=document.getElementById("etabQ");if(eq)eq.value=ui.etabQ;filterEtabs();window.scrollTo({top:0,behavior:"smooth"});}
- else if(a==="askDel"){ui.confirm=id;render();}
+ else if(a==="askDel"){ui.confirm=id;ui.delErr="";render();}
+ else if(a==="delAccount"){if(ui.delBusy)return;ui.delBusy=true;ui.delErr="";render();
+  /* suppression côté serveur (identifiant, membre, signalements ; zones et établissements gardés sans le nom), puis déconnexion */
+  api("POST","rpc/supprimer_mon_compte",{}).then(function(){ui.delBusy=false;ui.confirm=null;doLogout();if(ui.auth)ui.auth.msg="Ton compte a été supprimé.";render();},
+   function(e){ui.delBusy=false;var m=String(e&&e.message||"");ui.delErr=netErr(e)?"Pas de connexion internet : réessaie plus tard.":/dernier_responsable/.test(m)?"Tu es le seul responsable de l'équipe : passe d'abord un collègue responsable, puis supprime ton compte.":/non_connecte|JWT|401/.test(m)?"Ta connexion a expiré : déconnecte-toi, reconnecte-toi, puis recommence.":"La suppression n'a pas pu se faire. Réessaie plus tard.";render();});}
  else if(a==="noDel"){ui.confirm=null;render();}
  else if(a==="delEtab"){state.etabs=state.etabs.filter(function(x){return x.id!==id;});state.zones.forEach(function(z){if(z.etab===id)z.etab="";});if(ui.destId===id)ui.destId=null;ui.confirm=null;save();enqueue({t:"delE",id:id});render();}
  else if(a==="up"||a==="down"){var k=-1;state.etabs.forEach(function(x,i){if(x.id===id)k=i;});var j=a==="up"?k-1:k+1;if(k>=0&&j>=0&&j<state.etabs.length){var t=state.etabs[k];state.etabs[k]=state.etabs[j];state.etabs[j]=t;state.etabs.forEach(function(x,ix){x.ordre=ix;});save();enqueue({t:"putE",rows:state.etabs.map(etabRow)});render();}}
