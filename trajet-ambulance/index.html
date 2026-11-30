@@ -505,6 +505,31 @@ html[data-theme=light] .kpi,html[data-theme=light] .item,html[data-theme=light] 
 .pmks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pmk{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:7px 7px 9px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--txt);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .25s ease,box-shadow .25s ease}
 .pmk.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.vxs{display:flex;flex-direction:column;gap:8px}
+.vx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px 11px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);color:var(--txt);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .25s ease,box-shadow .25s ease}
+.vx.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.vx .rd{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);position:relative;box-sizing:border-box}
+.vx.on .rd{border-color:var(--acc)}
+.vx.on .rd:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc)}
+.vx .k{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.vx .k b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vx .k small{font-size:13px;color:var(--mut)}
+.vx .sp{flex:0 0 auto;display:flex;color:var(--mut);opacity:.7}
+.vx.play .sp{color:var(--acc);opacity:1;animation:vxp .9s ease-in-out infinite}
+@keyframes vxp{50%{opacity:.3}}
+.vxmore{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;border-radius:12px;background:none;border:1px dashed var(--line);color:var(--mut);font:inherit;font-size:14px;cursor:pointer}
+.vxmore .i{width:16px;height:16px}
+.vxhd{position:relative;display:flow-root}
+h2.vxh2{display:flex;align-items:center;gap:8px}
+.ib{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;margin:-6px 0;padding:0;background:none;border:0;color:var(--mut);font:inherit;text-transform:none;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s,border-color .2s}
+.ib .i{width:20px;height:20px}
+.ib:before{content:"";position:absolute;inset:-11px}
+.ib.on{color:var(--acc)}
+.vxbul{position:absolute;z-index:30;left:0;right:0;top:100%;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--acc);font-size:14px;line-height:1.45;color:var(--txt);cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3)}
+html[data-theme=light] .vxbul{box-shadow:0 14px 34px rgba(20,30,50,.18),0 2px 8px rgba(20,30,50,.1)}
+.vxbul:before{content:"";position:absolute;top:-7px;left:var(--ax,112px);width:12px;height:12px;margin-left:-6px;background:var(--card);border-left:1px solid var(--acc);border-top:1px solid var(--acc);transform:rotate(45deg);border-top-left-radius:2px}
+.vxbul p{margin:0}.vxbul p+p{margin-top:8px}
+.vxbul{animation:vxin .18s ease-out}@keyframes vxin{from{opacity:0;transform:translateY(-4px)}}
 .pmk .pv{position:relative;height:78px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#1c1f25}
 .pmk .pv i{position:absolute;left:50%;top:-4px;bottom:-4px;width:26px;margin-left:-13px;background:#3a404b;box-shadow:0 0 0 2px #101216}
 .pmk .pv u{position:absolute;left:50%;top:-4px;bottom:calc(50% + 3px);width:10px;margin-left:-5px;border-radius:5px;background:#4c8dff;box-shadow:0 0 0 2px #0c2f73}
@@ -572,7 +597,7 @@ var ICP={
  flag:'<path d="M5.5 21V4"/><path d="M5.5 4.5h11.5l-2.4 4 2.4 4H5.5"/>',
  locate:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
  map:'<path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',
- play:'<path d="M7.5 4.8v14.4L19.5 12z" fill="currentColor"/>',
+ play:'<path d="M7.5 4.8v14.4L19.5 12z" fill="currentColor"/>',info:'<circle cx="12" cy="12" r="9.3"/><path d="M12 11.2v5.3"/><path d="M12 7.7h.01" stroke-width="2.9"/>',vol:'<path d="M11 5 6.5 9H3.5v6h3l4.5 4z"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4"/><path d="M18.4 6a8.5 8.5 0 0 1 0 12"/>',
  share:'<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',copy:'<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
  sync:'<path d="M19.5 12a7.5 7.5 0 0 1-13.3 4.8"/><path d="M4.5 12A7.5 7.5 0 0 1 17.8 7.2"/><path d="M18.3 3v4.4h-4.4M5.7 21v-4.4h4.4"/>',
  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
@@ -2576,7 +2601,9 @@ var KN={p1:["Prise en charge","pin","#45d08f","#163a28"],p2:["Transport programm
    À chaque mise à jour : ajouter une entrée EN TÊTE de NEWS et changer APP_V.
    2.x = depuis l'arrivée du GPS ; nouvelle fonction -> 2e chiffre +1 ; petite correction -> 3e chiffre (2.7.1).
    Retouches mineures de l'interface (taille, place, icône, texte, transition) : ni entrée ni changement de version. */
-var APP_V="2.21",NEWSKEY="ambumaps-vu",NEWS=[
+var APP_V="2.22",NEWSKEY="ambumaps-vu",NEWS=[
+ {v:"2.22",d:"1 déc. 2026",t:"Choisis la voix du GPS",l:["Paramètres → Voix du GPS : touche une voix pour l'écouter et la choisir."],
+  x:["Le choix est gardé sur le téléphone, et le GPS parle avec cette voix.","Touche le « i » à côté du titre pour savoir comment avoir d'autres voix sur ton téléphone (Android ou iPhone).","Sur iPhone, « Automatique » laisse l'iPhone prendre sa voix française."]},
  {v:"2.21",d:"30 nov. 2026",t:"Supprimer son compte",l:["Tu peux supprimer ton compte toi-même : menu → Équipe → « Supprimer mon compte »."],
   x:["Ton identifiant, ton e-mail, ton nom et tes signalements sont effacés tout de suite.","Les zones et établissements que tu as ajoutés restent pour l'équipe, sans ton nom.","Si tu es le seul responsable de l'équipe, passe d'abord un collègue responsable."]},
  {v:"2.20",d:"28 nov. 2026",t:"La carte interactive dans le GPS",l:["Le GPS affiche ce que l'équipe a mis sur la carte interactive : travaux, routes fermées ou impraticables, dos-d'âne."],
@@ -2708,7 +2735,65 @@ function vParams(){
  h+='<h2 data-k="ppos">Ta position sur le GPS</h2><div class="pmks" data-k="pmks" role="radiogroup" aria-label="Ta position sur le GPS">'+POSL.map(function(o){var on=pp===o[0];
   return '<button class="pmk'+(on?" on":"")+'" data-a="posMk" data-id="'+o[0]+'" role="radio" aria-checked="'+on+'"><span class="pv"><i></i><u></u>'+posSvg(o[0],50)+'</span><span>'+o[1]+'</span></button>';}).join("")+'</div>'+
   '<div class="hint" data-k="pmh">« Mon véhicule » montre une voiture en VSL / Taxi et une ambulance sinon.</div>';
+ h+=vVoix();
  return h;}
+var VOIXKEY="ambumaps-voix",VOIX_TEST="Dans 300 mètres, tournez à droite.",VXREG={FR:"France",BE:"Belgique",CA:"Canada",CH:"Suisse",LU:"Luxembourg"},
+ VX_IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),VXEN={Grandma:"Grand-mère",Grandpa:"Grand-père"};
+function voixAll(){try{return window.speechSynthesis?speechSynthesis.getVoices()||[]:[];}catch(e){return[];}}
+function voixId(x){return String(x.voiceURI||x.name||"");}
+function voixFR(x){return/^fr[-_]FR/i.test(x.lang||"")||/^fr$/i.test(x.lang||"");}
+/* qualité : voix premium / améliorée d'abord, voix « Eloquence » (Grand-mère, Rocko…) et voix fantaisie à la fin */
+function voixRang(x){var u=voixId(x).toLowerCase();return/premium/.test(u)?0:/enhanced/.test(u)?1:/eloquence/.test(u)?4:/speech\.synthesis\.voice/.test(u)?5:2;}
+function voixFr(){var seen={},L=voixAll().filter(function(x){var k=voixId(x);if(!/^fr([-_]|$)/i.test(x.lang||"")||seen[k])return false;seen[k]=1;return true;});
+ return L.map(function(x,i){return[x,i];}).sort(function(a,b){var fa=voixFR(a[0])?0:1,fb=voixFR(b[0])?0:1;if(fa!==fb)return fa-fb;var ra=voixRang(a[0]),rb=voixRang(b[0]);if(ra!==rb)return ra-rb;
+  if(!a[0].localService!==!b[0].localService)return a[0].localService?-1:1;return a[1]-b[1];}).map(function(p){return p[0];});}
+function voixPref(){try{return localStorage.getItem(VOIXKEY)||"";}catch(e){return "";}}
+/* « Automatique » : sur iPhone on laisse iOS choisir sa voix française ; ailleurs la meilleure voix fr-FR */
+function voixAuto(){if(VX_IOS)return null;var L=voixFr();return L.filter(voixFR)[0]||L[0]||null;}
+function voixNom(x){var reg=VXREG[String(x.lang||"").slice(3,5).toUpperCase()]||"";
+ var n=String(x.name||"").replace(/^(Microsoft|Google|Apple)\s+/i,"").replace(/\s*[-–(]\s*(French|Fran[cç]ais)\b.*$/i,"").replace(/\bOnline\s*\(Natural\)/i,"naturelle").replace(/\((Enhanced|amélioré|améliorée)\)/i,"(améliorée)").replace(/[_]+/g," ").replace(/\s+/g," ").trim();
+ if(!n||/^(fr|french|fran[cç]ais)([\s-]|$)/i.test(n))return{n:reg?"Français ("+reg+")":"Voix française",reg:""};
+ n=VXEN[n]||n;return{n:n.charAt(0).toUpperCase()+n.slice(1),reg:reg};}
+function voixInfo(){var andr=/Android/i.test(navigator.userAgent||"");
+ var t=andr?["Sur Android, le navigateur ne propose qu'une voix par pays (France, Canada…), pas toutes les voix du téléphone.",
+   "Pour une voix d'homme ou de femme : Paramètres du téléphone → cherche « Synthèse vocale » → moteur Google → Installer les données vocales → Français (France), puis choisis la voix. « Automatique » la suivra.",
+   "Les voix marquées « demande internet » ne parlent pas sans réseau."]
+  :VX_IOS?["Sur iPhone et iPad, Safari ne montre que les voix de base : les voix téléchargées dans les Réglages n'apparaissent pas ici.",
+   "« Automatique » laisse l'iPhone prendre sa voix française (Réglages → Accessibilité → Contenu énoncé → Voix).",
+   "Si tu n'entends rien, vérifie que le téléphone n'est pas en mode silencieux."]
+  :["Les voix proposées sont celles installées sur cet appareil.","Le choix ne vaut que pour cet appareil : sur ton téléphone, refais-le dans les Paramètres d'Ambumaps."];
+ return t.map(function(x){return"<p>"+esc(x)+"</p>";}).join("");}
+function voixBul(){var b=document.querySelector(".ib"),u=document.querySelector(".vxbul");if(!b||!u)return;
+ /* offsetLeft ne bouge pas pendant l'animation d'entrée (contrairement à getBoundingClientRect) */
+ var x=b.offsetParent&&b.offsetParent===u.offsetParent?b.offsetLeft+b.offsetWidth/2-u.offsetLeft:b.getBoundingClientRect().left+b.offsetWidth/2-u.getBoundingClientRect().left;
+ u.style.setProperty("--ax",Math.round(x-u.clientLeft)+"px");}
+function vVoix(){
+ if(!window.speechSynthesis)return '<h2 data-k="pvx">Voix du GPS</h2><div class="hint" data-k="vxn">Ce navigateur ne sait pas lire à voix haute : le GPS restera muet.</div>';
+ var h='<div class="vxhd" data-k="pvx"><h2 class="vxh2">Voix du GPS<button class="ib'+(ui.vxInfo?" on":"")+'" data-a="vxInfo" aria-label="Infos sur les voix" aria-expanded="'+(!!ui.vxInfo)+'">'+ico("info")+'</button></h2>'+
+  (ui.vxInfo?'<div class="vxbul" data-a="vxInfo" role="note">'+voixInfo()+'</div>':'')+'</div>';
+ if(ui.vxInfo)setTimeout(voixBul,0);
+ var L=voixFr(),p=voixPref(),cur=L.some(function(x){return voixId(x)===p;})?p:"",cnt={},main=L.filter(voixFR),other=L.filter(function(x){return!voixFR(x);});
+ if(!main.length){main=L;other=[];}
+ var show=ui.vxMore||other.some(function(x){return voixId(x)===cur;});
+ var row=function(x,reg){var o=voixNom(x),k=o.n+"|"+o.reg;cnt[k]=(cnt[k]||0)+1;return{id:voixId(x),n:o.n+(cnt[k]>1?" ("+cnt[k]+")":""),s:[reg?o.reg:"",x.localService===false?"demande internet":""].filter(Boolean).join(" · ")};};
+ var rows=[{id:"",n:"Automatique",s:VX_IOS?"La voix française réglée dans l'iPhone":"La voix française du téléphone"}].concat(main.map(function(x){return row(x,false);})),nMain=rows.length;
+ rows=rows.concat(other.map(function(x){return row(x,true);}));
+ ui.vxIds=rows.map(function(r){return r.id;});
+ var btn=function(r,i){var on=r.id===cur;return '<button class="vx'+(on?" on":"")+(ui.vxPlay===r.id?" play":"")+'" data-a="voix" data-id="'+i+'" role="radio" aria-checked="'+on+'"><span class="rd"></span><span class="k"><b>'+esc(r.n)+'</b>'+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span><span class="sp">'+ico("vol")+'</span></button>';};
+ var regs=[];other.forEach(function(x){var r=VXREG[String(x.lang||"").slice(3,5).toUpperCase()]||voixNom(x).n;if(regs.indexOf(r)<0)regs.push(r);});
+ h+='<div class="vxs" data-k="vxs" role="radiogroup" aria-label="Voix du GPS">'+rows.slice(0,nMain).map(btn).join("")+
+  (other.length?(show?rows.slice(nMain).map(function(r,j){return btn(r,nMain+j);}).join(""):'<button class="vxmore" data-a="voixPlus">'+ico("down")+'Autres accents ('+esc(regs.slice(0,3).join(", ")+(regs.length>3?"…":""))+')</button>'):'')+'</div>';
+ h+='<div class="hint" data-k="vxh">'+(L.length?'Touche une voix pour l\'écouter et la choisir.':'Aucune voix française trouvée sur ce téléphone pour l\'instant.')+'</div>';
+ if(!L.length&&!ui.vxPoll){ui.vxPoll=1;var tries=0;(function chk(){if(ui.tab!=="parametres"){ui.vxPoll=0;return;}if(voixFr().length){ui.vxPoll=0;render();return;}if(++tries<15)setTimeout(chk,300);else ui.vxPoll=0;})();}
+ return h;}
+function voixTest(id){try{var s=window.speechSynthesis;if(!s)return;var v=id?voixFr().filter(function(x){return voixId(x)===id;})[0]:voixAuto();
+ var u=new SpeechSynthesisUtterance(VOIX_TEST);u.lang=v&&v.lang?String(v.lang).replace("_","-"):"fr-FR";if(v)u.voice=v;u.rate=1;
+ var end=function(){if(ui.vxPlay!==id)return;ui.vxPlay=null;var b=document.querySelector(".vx.play");if(b)b.classList.remove("play");};u.onend=end;u.onerror=end;
+ ui.vxPlay=id;
+ /* Safari perd parfois une phrase lancée juste après cancel() : on attend un peu, seulement si une voix parlait déjà */
+ if(s.speaking||s.pending){s.cancel();setTimeout(function(){s.speak(u);},120);}else s.speak(u);
+ setTimeout(end,8000);}catch(e){}}
+if(window.speechSynthesis){try{if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){if(ui.tab==="parametres"&&!ui.vxPlay)render();});}catch(e){}}
 function setDepot(x){saveDepot(x);ui.depotEdit=false;ui.depotQ="";ui.depotMsg="";acHide();
  if(ui.depotThen==="go"){ui.depotThen=null;if(location.hash!=="#trajet"){location.hash="#trajet";}else render();startDepotGps();return;}
  render();}
@@ -2933,7 +3018,7 @@ function clearDest(){ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=fals
 function clearEtat(){ui.etat=null;ui.route=null;}
 function resetMission(){ui.mid=null;ui.edit=null;ui.editFrom=null;ui.etat=ui.mode==="programme"?"programme":null;ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=false;ui.filtre="";ui.pecFiltre="";ui.pec={q:"",etab:""};ui.leg=1;ui.dep=null;ui.depEdit=false;ui.route=null;keepUi();}
 /* ===== GPS intégré (module gps.js chargé à la demande) ===== */
-var GPS_V="46",gpsP=null;
+var GPS_V="47",gpsP=null;
 function loadGps(){if(window.AmbuGPS)return Promise.resolve();if(gpsP)return gpsP;
  gpsP=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="gps.js?v="+GPS_V;
   sc.onload=function(){if(window.AmbuGPS)res();else{gpsP=null;rej(new Error("GPS indisponible."));}};
@@ -2970,6 +3055,7 @@ window.AMB={get state(){return state;},zSens:zSens,zoneDir:zoneDir,vehH:vehH,pos
  onEnd:function(kind){if(kind==="abord"){ui.leg=2;ui.navDir=1;ui.edit=null;ui.editFrom=null;keepUi();}if(kind==="nouvelle"||kind==="termine"){resetMission();ui.mode=null;ui.etat=null;keepUi();if(location.hash!=="#trajet"&&location.hash!==""){location.hash="#trajet";return;}}render();window.scrollTo(0,0);}
 };
 document.addEventListener("click",function(ev){
+ if(ui.vxInfo&&!ev.target.closest(".ib,.vxbul")){ui.vxInfo=false;render();return;}
  var b=ev.target.closest("[data-a]");if(!b)return;
  var a=b.getAttribute("data-a"),id=b.getAttribute("data-id");
  if(a==="menu"){openMenu();return;}
@@ -2981,6 +3067,9 @@ document.addEventListener("click",function(ev){
  if(a==="menuClose"){closeMenu();return;}
  if(a==="menuGo"){closeMenu();return;}
  if(a==="back"){goBack();return;}
+ if(a==="vxInfo"){ui.vxInfo=!ui.vxInfo;render();return;}
+ if(a==="voixPlus"){ui.vxMore=true;render();return;}
+ if(a==="voix"){var vid=(ui.vxIds||[])[+id];if(vid===undefined)return;try{if(vid)localStorage.setItem(VOIXKEY,vid);else localStorage.removeItem(VOIXKEY);}catch(e){}ui.vxPlay=null;render();voixTest(vid);var vb=document.querySelector('.vx[data-id="'+id+'"]');if(vb)vb.classList.add("play");return;}
  if(a==="posMk"){if(id===posPref())return;try{localStorage.setItem(POSKEY,id);}catch(e){}render();return;}
  if(a==="theme"){if(id===themePref())return;try{localStorage.setItem(THEMEK,id);}catch(e){}var go=function(){applyTheme();render();};if(document.startViewTransition&&canAnim())document.startViewTransition(go);else go();return;}
  if(a==="newsTog"){ui.newsOpen=ui.newsOpen||{};var nop=ui.newsOpen[id]=!ui.newsOpen[id];render();
@@ -3131,7 +3220,7 @@ document.addEventListener("submit",function(ev){
  if(chZ)enqueue({t:"putZ",rows:[zoneRow(chZ)]});
  render();
 });
-window.addEventListener("hashchange",function(){ui.form=null;ui.confirm=null;if(ui.search&&ui.search.step==="adding")return;render();window.scrollTo(0,0);});
+window.addEventListener("hashchange",function(){ui.vxInfo=false;ui.form=null;ui.confirm=null;if(ui.search&&ui.search.step==="adding")return;render();window.scrollTo(0,0);});
 if(state.team&&state.team.members)cloud.members=state.team.members;
 if(sess)cloud.members.forEach(function(m){if(m.email===sess.email)cloud.me=m;});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&isCloud())sync();});
