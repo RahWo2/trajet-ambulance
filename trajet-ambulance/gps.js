@@ -487,7 +487,7 @@ function addLayers(){
  m.addLayer({id:"gCfBL",type:"symbol",source:"gCfB",layout:{"icon-image":"dot-bump","icon-anchor":"center","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-pitch-alignment":"viewport","icon-rotation-alignment":"viewport","icon-size":["interpolate",["linear"],["zoom"],11,0.55,14,0.8,16,1]}});
  m.on("click","gDotsHit",function(e){var f=e.features&&e.features[0],x=f&&G.pinData&&G.pinData[f.properties.id];if(x)infoCard(x);});
  m.addSource("gFeux",{type:"geojson",data:fc()});
- m.addLayer({id:"gFeuxL",type:"symbol",source:"gFeux",layout:{"icon-image":"feu","icon-anchor":"bottom","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-pitch-alignment":"viewport","icon-rotation-alignment":"viewport","icon-size":["interpolate",["linear"],["zoom"],13,0.7,16,1.1,18,1.35]}});
+ m.addLayer({id:"gFeuxL",type:"symbol",source:"gFeux",layout:{"icon-image":"feu","icon-anchor":"bottom","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-pitch-alignment":"viewport","icon-rotation-alignment":"viewport","icon-size":["interpolate",["linear"],["zoom"],13,0.55,16,0.85,18,1]}});
 }
 function src(id,data){if(!G.map||!G.mapReady)return;var s=G.map.getSource(id);if(s)s.setData(data);}
 function cutAt(){var R=G.R,c=G.dispAlong!=null?G.dispAlong:G.along;return Math.max(0,Math.min(R?R.total:0,c||0));}
@@ -788,9 +788,10 @@ function computeBus(R){if(!G||G.R!==R||!R.edges||!G.busM)return;var S=[],bm=G.bu
 function onBusB(a){return G._busR===G.R&&(G._busB||[]).some(function(x){return a>=x[0]-5&&a<=x[1]+5;});}
 function computeFeux(){
  var R=G.R;G._feux=[];G._feuxN=-1;if(!R||!G.feux||!G.feux.length)return;var L=[];
- G.feux.forEach(function(q){var pr=project(R,q,null);if(pr&&pr.off<=15)L.push(pr.along);});
+ /* seulement les feux de notre sens (ceux de l'autre sens ou des rues qui croisent ont un autre cap) */
+ G.feux.forEach(function(q){var pr=project(R,q,null);if(!pr||pr.off>15)return;if(q[2]>=0&&[pr.along,Math.max(0,pr.along-10)].every(function(d){return Math.abs(((bearingAt(R,d)-q[2])%360+540)%360-180)>50;}))return;L.push(pr.along);});
  L.sort(function(a,b){return a-b;});var C=[];L.forEach(function(a){var l=C[C.length-1];if(l!=null&&a-l<30)return;C.push(a);});
- G._feux=C.map(function(a){var p=pointAt(R,a),b=bearingAt(R,a)*Math.PI/180,P=mkProj(p[0]),xy=P.xy(p);return{along:a,p:P.ll(xy[0]+13*Math.cos(b),xy[1]-13*Math.sin(b))};});}
+ G._feux=C.map(function(a){var p=pointAt(R,a),b=bearingAt(R,a)*Math.PI/180,P=mkProj(p[0]),xy=P.xy(p);return{along:a,p:P.ll(xy[0]+6*Math.cos(b),xy[1]-6*Math.sin(b))};});}
 function paintFeux(c,force){
  if(!G.mapReady)return;var L=(G._feux||[]).filter(function(f){return f.along>c-5;});if(!force&&L.length===G._feuxN)return;G._feuxN=L.length;
  src("gFeux",fc(L.map(function(f){return{type:"Feature",properties:{},geometry:{type:"Point",coordinates:[f.p[1],f.p[0]]}};})));}
