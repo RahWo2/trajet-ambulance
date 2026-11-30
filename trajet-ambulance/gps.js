@@ -863,7 +863,8 @@ function alertAct(al,act){
 }
 function checkConfirm(){
  if(G.card||G.rec||!G.haz)return;var me=A.me();
- for(var i=0;i<G.haz.length;i++){var h=G.haz[i];if(!h.al||h.al.asked||h.al.par===me)continue;var d=h.along-G.along;if(d<=70&&d>=-10){h.al.asked=1;confirmCard(h.al,d);return;}}
+ /* ses propres signalements aussi, quand on y repasse plus tard (pas dans les 5 minutes qui suivent) */
+ for(var i=0;i<G.haz.length;i++){var h=G.haz[i];if(!h.al||h.al.asked||(h.al.par===me&&now()-h.al.cree<300e3))continue;var d=h.along-G.along;if(d<=70&&d>=-10){h.al.asked=1;confirmCard(h.al,d);return;}}
 }
 
 /* ---------- fenêtres ---------- */
