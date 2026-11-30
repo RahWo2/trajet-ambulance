@@ -34,7 +34,8 @@ jobs:
           npx cap add android
           npm run patch
       - name: Icônes
-        run: npx @capacitor/assets generate --android --iconBackgroundColor "#101317" --splashBackgroundColor "#101317" || echo "icônes : on garde celles par défaut"
+        run: |
+          npx @capacitor/assets generate --android --iconBackgroundColor "#101317" --splashBackgroundColor "#101317" || echo "Icones par defaut conservees"
       - name: Synchronisation
         run: npx cap sync android
       - name: Construction de l'APK de test
