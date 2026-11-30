@@ -3128,7 +3128,8 @@ window.addEventListener("online",function(){if(isCloud())sync();});
 render();
 if(isCloud())sync();
 /* Mises à jour : on vérifie à chaque ouverture et on recharge tout seul (jamais pendant le guidage ni pendant une saisie) */
-if("serviceWorker" in navigator&&location.protocol==="https:"){try{
+/* dans l'appli Android (Capacitor), les fichiers sont déjà embarqués : pas de service worker */
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){try{
  var hadSW=!!navigator.serviceWorker.controller,swReg=null,swReload=false;
  var tryReload=function(){if(swReload&&!(window.AmbuGPS&&window.AmbuGPS.active())&&!ui.form&&!ui.invite){swReload=false;location.reload();}};
  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){swReg=r;try{r.update();}catch(e){}}).catch(function(){});
