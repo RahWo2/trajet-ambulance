@@ -13,9 +13,13 @@ for (const p of perms) {
 }
 writeFileSync(mf, m);
 
-// 2. Version d'Android visée : Google Play demande l'API 36 pour les nouvelles applis.
+// 2. Version d'Android visée : Google Play demande au moins l'API 36 pour les nouvelles applis
+//    (on ne descend jamais sous ce que le modèle Capacitor prévoit déjà).
 const vf = join(root, "variables.gradle");
 let v = readFileSync(vf, "utf8");
-v = v.replace(/compileSdkVersion\s*=\s*\d+/, "compileSdkVersion = 36").replace(/targetSdkVersion\s*=\s*\d+/, "targetSdkVersion = 36");
+const atLeast = (key, min) => { v = v.replace(new RegExp(key + "\\s*=\\s*(\\d+)"), (all, n) => key + " = " + Math.max(+n, min)); };
+atLeast("compileSdkVersion", 36);
+atLeast("targetSdkVersion", 36);
 writeFileSync(vf, v);
+console.log((v.match(/(compileSdkVersion|targetSdkVersion)\s*=\s*\d+/g) || []).join(", "));
 console.log("projet Android ajusté");
