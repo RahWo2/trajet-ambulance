@@ -217,9 +217,34 @@ var CSS='#gps{position:fixed;inset:0;z-index:3000;background:#1c1f25;color:#f1f3
 '@keyframes gtoast{from{opacity:0;transform:translate(-50%,10px) scale(.95)}to{opacity:1;transform:translate(-50%,0)}}'+
 '@keyframes gdrop{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}'+
 '@media (prefers-reduced-motion:reduce){#gps *,#gps{animation:none!important;transition:none!important}}'+
+/* cartes flottantes arrondies (portrait comme paysage) : un peu d'espace autour, la carte reste visible tout autour */
+'#gps{--gm:10px}'+
+'#gps .gtop,#gps .gbot,#gps .galt,#gps .gcard{left:calc(var(--gm) + env(safe-area-inset-left));right:calc(var(--gm) + env(safe-area-inset-right))}'+
+'#gps .gtop{top:max(var(--gm),env(safe-area-inset-top))}#gps .gbot,#gps .galt,#gps .gcard{bottom:max(var(--gm),env(safe-area-inset-bottom))}'+
+'#gps .gban{border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.4)}#gps .gb1{padding-top:12px}'+
+'#gps .gpan{border:1px solid #2c313c;border-radius:20px;padding-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}'+
+'#gps .grow{padding:0 0 12px}#gps .grnd{right:0}'+
+'#gps .galt,#gps .gcard{border:1px solid #2c313c;border-radius:22px;padding-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}#gps .galt{max-height:calc(64% - var(--gm))}#gps .gcard{padding-bottom:16px}'+
+'#gps .gsheet{margin:0 calc(var(--gm) + env(safe-area-inset-right)) max(var(--gm),env(safe-area-inset-bottom)) calc(var(--gm) + env(safe-area-inset-left));border:1px solid #2c313c;border-radius:22px;padding-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}'+
+'#gps.light .gpan,#gps.light .galt,#gps.light .gsheet,#gps.light .gcard{border-color:#dde2e9}#gps.light .gpan{box-shadow:0 8px 24px rgba(20,30,50,.16)}#gps.light .gban{box-shadow:0 8px 24px rgba(20,30,50,.2)}#gps.light .galt,#gps.light .gsheet,#gps.light .gcard{box-shadow:0 10px 30px rgba(20,30,50,.2)}'+
+/* les feuilles partent un peu plus bas que leur hauteur, pour ne pas laisser dépasser un bout au-dessus de la marge */
+'#gps .galt,#gps .gscrim .gsheet{animation-name:gupf}#gps .galt.gout,#gps .gscrim.gout .gsheet{animation-name:gdownf}'+
+'@keyframes gupf{from{transform:translateY(calc(100% + 60px))}to{transform:none}}@keyframes gdownf{from{transform:translateY(var(--gdy,0px))}to{transform:translateY(calc(100% + 60px))}}'+
+/* téléphone couché : les cartes flottent dans une colonne à gauche, la carte occupe le reste */
+'@media (orientation:landscape) and (max-height:560px){html #gps{--gside:min(400px,46vw)}'+
+ 'html #gps .gtop,html #gps .gbot,html #gps .galt,html #gps .gcard{right:auto;width:calc(var(--gside) - var(--gm))}'+
+ 'html #gps .gb1{min-height:0;padding:10px 14px;gap:12px}html #gps .gb1 .d{font-size:30px}html #gps .gb1 .l{font-size:15px}html #gps .gb1 .s{font-size:16px}html #gps .gfh{padding-top:12px}'+
+ 'html #gps .gpan{padding:12px;gap:9px}'+
+ 'html #gps .grow{position:absolute;left:calc(100% + 14px);bottom:0;display:flex;align-items:center;gap:12px;padding:0;width:max-content;max-width:calc(100vw - var(--gside) - 110px)}html #gps .grow>div:last-child{display:none}html #gps .gpill{max-width:260px}'+
+ 'html #gps .gspd{width:64px;height:64px}html #gps .gspd b{font-size:28px}'+
+ 'html #gps .grnd{right:auto;bottom:0;left:calc(100vw - var(--gside) - 78px - env(safe-area-inset-left) - env(safe-area-inset-right))}'+
+ 'html #gps .gattrL{left:calc(var(--gside) + 4px + env(safe-area-inset-left))}'+
+ 'html #gps .gtoast{left:calc(var(--gside) + (100vw - var(--gside)) / 2);max-width:calc((100vw - var(--gside)) * .9)}'+
+ 'html #gps .galt,html #gps .gcard{max-height:calc(100% - 2 * var(--gm));overflow:auto}'+
+ 'html #gps .gscrim{align-items:center;justify-content:center}html #gps .gsheet{width:min(600px,94vw);max-height:96%}}'+
 '#gps .gvfix{position:absolute;z-index:4;width:64px;height:64px;line-height:0;pointer-events:none;display:flex;align-items:center;justify-content:center}#gps .gvfix svg{transform-origin:50% 50%}#gps .gyroA{animation:gGyro 1s ease-in-out infinite}#gps .gyroB{animation:gGyro 1s ease-in-out -.5s infinite}@keyframes gGyro{0%,100%{opacity:1}50%{opacity:.35}}#gps .gfA{animation:gFlare 1s ease-in-out infinite}#gps .gfB{animation:gFlare 1s ease-in-out -.5s infinite}@keyframes gFlare{0%,100%{opacity:1}50%{opacity:0}}@media (prefers-reduced-motion:reduce){#gps .gyroA,#gps .gyroB,#gps .gfA,#gps .gfB{animation:none}}#gps .gvfix[hidden]{display:none}#gps .gveh{line-height:0;pointer-events:none}#gps .maplibregl-ctrl-bottom-left,#gps .maplibregl-ctrl-bottom-right{display:none}'+
  /* crédits de la carte : à la verticale contre le bord gauche, lisibles sans prendre de place en bas */
- '#gps .gattrL{position:absolute;left:3px;top:50%;z-index:4;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-size:10px;line-height:1;letter-spacing:.2px;color:rgba(235,240,248,.62);text-shadow:0 0 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.6);pointer-events:none}'+
+ '#gps .gattrL{position:absolute;left:calc(3px + env(safe-area-inset-left));top:50%;z-index:4;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-size:10px;line-height:1;letter-spacing:.2px;color:rgba(235,240,248,.62);text-shadow:0 0 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.6);pointer-events:none}'+
  '#gps.light .gattrL{color:rgba(38,46,58,.7);text-shadow:0 0 2px #fff,0 0 5px rgba(255,255,255,.85)}';
 
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
@@ -235,7 +260,7 @@ function buildUi(){
   '<div class="gpan" id="gPan"></div></div>'+
   '<div class="gload" id="gLoad"><i></i><span id="gLoadT">Ouverture du GPS…</span></div></div>');
  document.body.appendChild(r);G.root=r;paintMute();paintRec();
- r.addEventListener("click",onClick);
+ r.addEventListener("click",onClick);sheetDrag(r);
  r.addEventListener("input",function(ev){if(ev.target&&ev.target.id==="gDestQ")destSearch(ev.target.value);});
 }
 function setLoad(t){var l=$("#gLoad");if(t===null){if(l)l.remove();return;}if(!l){l=el('<div class="gload" id="gLoad"><i></i><span id="gLoadT"></span></div>');G.root.appendChild(l);}var s=$("#gLoadT");if(s)s.textContent=t;}
@@ -262,8 +287,8 @@ function paintView(){var v=$("#gView");if(!v)return;var k=G.view||"3d";if(v._k==
 function setView(k){if(!G||G.alt)return;G.view=k;if(k!=="nord")try{localStorage.setItem("ambumaps-gps-vue",k);}catch(e){}
  if(k==="nord"){G._rc=null;G.follow=true;paintRec();fitNord();}else recenter(true);
  paintView();toast(k==="3d"?"Vue 3D":(k==="2d"?"Vue du dessus (2D)":"Trajet entier, nord en haut"),1600);}
-function nordPad(){var H=G.root.clientHeight||innerHeight,W=G.root.clientWidth||innerWidth,tp=$(".gtop"),gb=$(".gbot"),
- pad={top:Math.round((tp?tp.offsetHeight:90)+34),bottom:Math.round((gb?gb.offsetHeight:200)+28),left:34,right:78};
+function nordPad(){var H=G.root.clientHeight||innerHeight,W=G.root.clientWidth||innerWidth,tp=$(".gtop"),gb=$(".gbot"),sw=sideW(),
+ pad=sw?{top:34,bottom:28,left:sw+34,right:78}:{top:Math.round((tp?tp.offsetTop+tp.offsetHeight:90)+34),bottom:Math.round((gb?H-gb.offsetTop:200)+28),left:34,right:78};
  if(H-pad.top-pad.bottom<160)pad.top=Math.max(24,H-pad.bottom-160);return{pad:pad,W:W,H:H};}
 function fitNord(){
  if(!G||!G.map||!G.map.easeTo||G.alt)return;G._nf=now();var b=[90,180,-90,-180];
@@ -563,9 +588,11 @@ function setRecData(){src("gRecD",fc(G.rec&&G.rec.pts.length>1?[line(G.rec.pts)]
 
 /* ---------- caméra et position ---------- */
 function zoomFor(kmh){kmh=kmh||0;return kmh<30?17.6:(kmh<60?17:(kmh<90?16.2:15.5));}
-function setPad(){if(!G||!G.map)return;var h=G.root.clientHeight||window.innerHeight,gb=G.root.querySelector(".gbot"),bh=gb?gb.offsetHeight:230,target=Math.max(h*0.45,h-bh-60),top=Math.max(0,Math.round(2*target-h));
- var w=G.root.clientWidth||window.innerWidth,fx=$("#gVeh");if(fx){fx.style.left=Math.round(w/2-32)+"px";fx.style.top=Math.round(target-32)+"px";}
- if(top===G._padTop)return;G._padTop=top;if(G.alt||G._rc||G.view==="nord")return;try{G.map.setPadding({top:top,bottom:0,left:0,right:0});}catch(e){}}
+/* téléphone couché : colonne de gauche (consignes + panneau), la carte à droite */
+function sideW(){try{if(!matchMedia("(orientation: landscape) and (max-height: 560px)").matches)return 0;var gb=G&&G.root&&G.root.querySelector(".gbot");return gb?gb.offsetLeft+gb.offsetWidth:0;}catch(e){return 0;}}
+function setPad(){if(!G||!G.map)return;var h=G.root.clientHeight||window.innerHeight,gb=G.root.querySelector(".gbot"),bh=gb?h-gb.offsetTop:230,sw=sideW(),target=sw?h*0.62:Math.max(h*0.45,h-bh-60),top=Math.max(0,Math.round(2*target-h));
+ var w=G.root.clientWidth||window.innerWidth,fx=$("#gVeh");if(fx){fx.style.left=Math.round(sw+(w-sw)/2-32)+"px";fx.style.top=Math.round(target-32)+"px";}
+ if(top===G._padTop&&sw===G._padLeft)return;G._padTop=top;G._padLeft=sw;if(G.alt||G._rc||G.view==="nord")return;try{G.map.setPadding({top:top,bottom:0,left:sw,right:0});}catch(e){}}
 function animateTo(p,h,al){var t=now(),cur=G.disp||p,ch=G.dispH==null?h:G.dispH,onPrev=!!(G.anim&&G.anim.at!=null)||!!G._onRt;
  /* sur l'itinéraire : on avance le long du tracé (pas en ligne droite) ; au retour sur le tracé, une transition en ligne droite d'abord */
  var alEnd=null;if(al!=null&&!(onPrev&&G.dispAlong!=null)){G._onRt=true;alEnd=al;al=null;}else if(al==null)G._onRt=false;
@@ -597,8 +624,8 @@ function frame(){
  if(G.follow&&!G._hold&&G.map&&vw!=="nord"){try{var tpi=vw==="2d"?0:50,tz=G.zoom-(vw==="2d"?1.1:0),cam={center:[p[1],p[0]],bearing:h,zoom:tz,pitch:tpi},rc=G._rc;
   /* retour en douceur vers la vue de guidage (après un déplacement, une rotation à deux doigts ou la vue des itinéraires) */
   if(rc){var k2=Math.min(1,(tn-rc.t0)/RC_DUR),e2=1-Math.pow(1-k2,4),pt=G._padTop||0;
-   if(k2<1){more=true;cam={center:[rc.c[1]+(p[1]-rc.c[1])*e2,rc.c[0]+(p[0]-rc.c[0])*e2],bearing:(rc.b+angDiff(rc.b,h)*e2+360)%360,zoom:rc.z+(tz-rc.z)*e2,pitch:rc.p+(tpi-rc.p)*e2,padding:{top:rc.pd.top+(pt-rc.pd.top)*e2,bottom:rc.pd.bottom*(1-e2),left:rc.pd.left*(1-e2),right:rc.pd.right*(1-e2)}};}
-   else{cam.padding={top:pt,bottom:0,left:0,right:0};G._rc=null;}}
+   if(k2<1){more=true;cam={center:[rc.c[1]+(p[1]-rc.c[1])*e2,rc.c[0]+(p[0]-rc.c[0])*e2],bearing:(rc.b+angDiff(rc.b,h)*e2+360)%360,zoom:rc.z+(tz-rc.z)*e2,pitch:rc.p+(tpi-rc.p)*e2,padding:{top:rc.pd.top+(pt-rc.pd.top)*e2,bottom:rc.pd.bottom*(1-e2),left:rc.pd.left+((G._padLeft||0)-rc.pd.left)*e2,right:rc.pd.right*(1-e2)}};}
+   else{cam.padding={top:pt,bottom:0,left:G._padLeft||0,right:0};G._rc=null;}}
   G.map.jumpTo(cam);vehTilt();if(rc&&G.veh){G.veh.setLngLat([p[1],p[0]]);G.veh.setRotation(h);}if(rc&&!G._rc)vehMode();
   /* distance au sol entre le centre de la flèche et sa pointe (20 px plus haut à l'écran) */
   if(G.map.project&&G.map.unproject&&now()-(G._tipT||0)>400){G._tipT=now();var sp=G.map.project([p[1],p[0]]),u=G.map.unproject([sp.x,sp.y-TIP_PX]),tm=A.distM(p,[u.lat,u.lng]);if(tm>0.3&&tm<150)G._tipM=tm;}}catch(e){}}
@@ -609,9 +636,9 @@ var RC_DUR=750;
 function autoBack(){clearTimeout(G._autoT);if(G.follow||!G._userCam)return;G._autoT=setTimeout(function(){if(!G||G.follow||G._hold||G.alt||!G._userCam)return;G._userCam=false;recenter(true);},5000);}
 function recenter(force){G._rc=null;G._userCam=false;clearTimeout(G._autoT);
  if(G.view==="nord"){G.follow=true;paintRec();fitNord();if(!G.raf&&G.anim)G.raf=requestAnimationFrame(frame);return;}
- if(G.map&&G.map.getCenter&&(force||!G.follow)&&G.anim){try{var c=G.map.getCenter(),pd=G.map.getPadding?G.map.getPadding():null;pd=pd||{top:G._padTop||0,bottom:0,left:0,right:0};
+ if(G.map&&G.map.getCenter&&(force||!G.follow)&&G.anim){try{var c=G.map.getCenter(),pd=G.map.getPadding?G.map.getPadding():null;pd=pd||{top:G._padTop||0,bottom:0,left:G._padLeft||0,right:0};
   if(!rm())G._rc={t0:now(),c:[c.lat,c.lng],b:G.map.getBearing(),z:G.map.getZoom(),p:G.map.getPitch(),pd:{top:pd.top||0,bottom:pd.bottom||0,left:pd.left||0,right:pd.right||0}};
-  else G.map.setPadding({top:G._padTop||0,bottom:0,left:0,right:0});}catch(e){G._rc=null;}}
+  else G.map.setPadding({top:G._padTop||0,bottom:0,left:G._padLeft||0,right:0});}catch(e){G._rc=null;}}
  G.follow=true;paintRec();if(G.anim)G.anim.t0=now()-G.anim.dur;if(!G.raf)G.raf=requestAnimationFrame(frame);}
 
 function onFix(c){
@@ -878,6 +905,45 @@ function checkConfirm(){
 }
 
 /* ---------- fenêtres ---------- */
+/* « Itinéraires », « Signaler », « Arrêter le guidage » : on ferme en glissant la feuille vers le bas.
+   La feuille suit le doigt ; lâchée assez bas (ou lancée vers le bas), elle se ferme, sinon elle remonte. */
+function sheetDrag(r){
+ var d=null;
+ function pt(e){var t=e.touches?(e.touches[0]||e.changedTouches[0]):e;return t?[t.clientX,t.clientY]:null;}
+ function start(e){
+  if(d||!G||(e.type==="mousedown"&&e.button!==0))return;
+  var t=e.target,sh=t&&t.closest&&t.closest(".galt,.gscrim .gsheet");if(!sh||sh.closest(".gout"))return;
+  var alt=sh.classList.contains("galt");if(alt&&(!G.alt||G.alt.cf))return; /* trajets confort : un choix est attendu, pas de fermeture */
+  var sc=alt?null:sh.parentNode;if(sc&&sc.getAttribute("data-g")!=="scrim")return;
+  var p=pt(e);if(!p)return;
+  d={sh:sh,sc:sc,x:p[0],y:p[1],on:false,dy:0,v:0,ly:p[1],lt:now(),h:sh.offsetHeight||300,lst:t.closest(".galtl"),ms:e.type==="mousedown"};
+  if(d.ms){window.addEventListener("mousemove",move);window.addEventListener("mouseup",end);}}
+ function move(e){
+  if(!d)return;var p=pt(e);if(!p)return;var dx=p[0]-d.x,dy=p[1]-d.y;
+  if(!d.on){
+   if(Math.abs(dy)<6&&Math.abs(dx)<6)return;
+   /* vers le haut, de côté, ou liste déjà défilée : on laisse défiler normalement */
+   if(dy<=0||Math.abs(dx)>Math.abs(dy)||d.sh.scrollTop>0||(d.lst&&d.lst.scrollTop>0)||(e.cancelable===false)){d=null;return;}
+   d.on=true;d.y=p[1];dy=0;d.sh.style.transition="none";if(d.sc)d.sc.style.transition="none";}
+  if(e.cancelable)e.preventDefault();
+  var tn=now();if(tn>d.lt)d.v=(p[1]-d.ly)/(tn-d.lt);d.ly=p[1];d.lt=tn;
+  d.dy=Math.max(0,dy);d.sh.style.transform="translateY("+d.dy+"px)";
+  if(d.sc)d.sc.style.backgroundColor="rgba(5,6,8,"+(0.62*Math.max(0,1-d.dy/d.h)).toFixed(3)+")";}
+ function end(){
+  if(!d)return;var o=d;d=null;if(o.ms){window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",end);}
+  if(!o.on||!G)return;G._dragT=now();
+  if(o.dy>Math.min(140,o.h*0.3)||(o.v>0.5&&o.dy>24)){
+   o.sh.style.setProperty("--gdy",o.dy+"px");o.sh.style.transform="";o.sh.style.transition="";
+   if(o.sc)closeScrim();else closeAlt();}
+  else{
+   o.sh.style.transition="transform .38s "+SPR;o.sh.style.transform="";
+   if(o.sc){o.sc.style.transition="background-color .38s ease";o.sc.style.backgroundColor="";}
+   setTimeout(function(){o.sh.style.transition="";if(o.sc)o.sc.style.transition="";},400);}}
+ r.addEventListener("touchstart",start,{passive:true});r.addEventListener("touchmove",move,{passive:false});
+ r.addEventListener("touchend",end);r.addEventListener("touchcancel",end);
+ r.addEventListener("mousedown",start);
+ /* le clic qui suit un glissement à la souris ne doit rien choisir */
+ r.addEventListener("click",function(e){if(G&&G._dragT&&now()-G._dragT<400){e.stopPropagation();e.preventDefault();}},true);}
 function fadeOut(e){if(!e)return;e.classList.add("gout");setTimeout(function(){if(e.parentNode)e.remove();},350);}
 /* contenu qui change (nouvelle manœuvre, arrivée…) : il remonte doucement en fondu */
 var SPR="cubic-bezier(.32,.72,0,1)";
@@ -1063,7 +1129,7 @@ function fitAlt(){
  var a=G.alt;if(!a||!G.map||!G.map.easeTo)return;var b=[90,180,-90,-180];
  function add(p){if(p[0]<b[0])b[0]=p[0];if(p[0]>b[2])b[2]=p[0];if(p[1]<b[1])b[1]=p[1];if(p[1]>b[3])b[3]=p[1];}
  a.list.forEach(function(x){altPts(x).forEach(add);});if(G.disp||G.pos)add(G.disp||G.pos);if(a.cf){if(a.o)add(a.o);add([G.dest.lat,G.dest.lon]);}
- var H=G.root.clientHeight||innerHeight,W=G.root.clientWidth||innerWidth,tp=$(".gtop"),sh=$(".galt"),pad={top:Math.round((tp?tp.offsetHeight:90)+50),bottom:Math.round((sh?sh.offsetHeight:300)+18),left:38,right:38};
+ var H=G.root.clientHeight||innerHeight,W=G.root.clientWidth||innerWidth,tp=$(".gtop"),sh=$(".galt"),sw=sideW(),pad=sw?{top:40,bottom:30,left:sw+38,right:38}:{top:Math.round((tp?tp.offsetTop+tp.offsetHeight:90)+50),bottom:Math.round((sh?H-sh.offsetTop:300)+40),left:38,right:38};
  if(H-pad.top-pad.bottom<160)pad.top=Math.max(24,H-pad.bottom-160);
  var cam=camFit(b,pad,W,H);
  try{G.map.easeTo({center:cam.center,zoom:cam.zoom,bearing:0,pitch:0,padding:pad,duration:rm()?0:900,easing:function(t){return 1-Math.pow(1-t,4);}});}catch(e){}}
@@ -1071,7 +1137,7 @@ function closeAlt(){
  var a=G.alt;if(!a)return;G.alt=null;
  a.mk.forEach(function(m){var e=m.getElement&&m.getElement();if(e&&e.firstChild&&e.animate&&!rm()){try{e.firstChild.animate([{opacity:1},{opacity:0,transform:"scale(.85)"}],{duration:220,easing:"ease-out",fill:"forwards"});}catch(x){}setTimeout(function(){try{m.remove();}catch(x){}},220);}else try{m.remove();}catch(x){}});
  fadeOut($(".galt:not(.gout)"));G.root.classList.remove("galton");
- src("gAlt",fc());if(a.cf){a.dead=true;src("gCfB",fc());}showMainRoute(true);if(!G.anim&&G.map&&G.map.setPadding)try{G.map.setPadding({top:G._padTop||0,bottom:0,left:0,right:0});}catch(e){}recenter();}
+ src("gAlt",fc());if(a.cf){a.dead=true;src("gCfB",fc());}showMainRoute(true);if(!G.anim&&G.map&&G.map.setPadding)try{G.map.setPadding({top:G._padTop||0,bottom:0,left:G._padLeft||0,right:0});}catch(e){}recenter();}
 function altGo(){
  var a=G.alt;if(!a)return;if(a.cf){cfGo();return;}var x=a.list[a.sel];
  if(!x||x.cur){closeAlt();return;}
