@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ambumaps</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e1014"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><style id="css">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>/* iPhone, appli sur l'écran d'accueil, thème sombre : l'appli monte sous la barre d'état (heure, batterie) */(function(){try{var n=navigator,ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);if(!ios||n.standalone!==true)return;var t=localStorage.getItem("ambumaps-theme");if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches))return;document.write('<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">');var v=document.querySelector('meta[name="viewport"]');if(v)v.setAttribute("content","width=device-width, initial-scale=1, viewport-fit=cover");document.documentElement.classList.add("iosb");}catch(e){}})();</script><title>Ambumaps</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e1014"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><style id="css">
 html{color-scheme:dark}
 :root{--bg:#0e1014;--card:#181b22;--card2:#20242d;--line:#2c313c;--txt:#f1f3f6;--mut:#9aa3b2;--acc:#4f8cff;--ok:#2fbf71;--warn:#f5a524;--red:#e5484d}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 header{position:sticky;top:0;z-index:5;background:rgba(14,16,20,.96);padding:10px 14px 0}
+html.iosb header{padding-top:calc(10px + env(safe-area-inset-top))}
+html.iosb header.fh{padding-top:calc(12px + env(safe-area-inset-top))}
+html.iosb body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+html.iosb #app{padding-bottom:env(safe-area-inset-bottom)}
+html.iosb .fullmap{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+html.iosb #gps:before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 12px);background:linear-gradient(rgba(14,16,20,.72),rgba(14,16,20,0));z-index:4;pointer-events:none}
+html.iosb[data-theme=light] #gps:before{background:linear-gradient(#0e1014 0 env(safe-area-inset-top),rgba(14,16,20,0))}
+/* thème clair choisi en cours de route : bande sombre sous l'heure et la batterie (écrites en blanc) jusqu'au prochain lancement */
+html.iosb[data-theme=light] header:not(.fh),html.iosb[data-theme=light] .fmbar{background:linear-gradient(#0e1014 0 env(safe-area-inset-top),rgba(242,244,247,.96) env(safe-area-inset-top))}
+html.iosb[data-theme=light] header.fh{background:linear-gradient(#0e1014 0 env(safe-area-inset-top),var(--fbg) env(safe-area-inset-top))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 h1{font-size:19px;margin:0;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
 h1 .logo{height:28px;width:auto;flex:none}
@@ -280,6 +290,27 @@ h1.sr+.vehs{margin-top:45.5px}
 .bigmode:active{transform:scale(.98)}
 .btn.depotb{margin-top:18px;min-height:60px;font-size:18px;border-radius:18px}
 .depotb svg.i{color:var(--mut)}
+/* téléphone couché (paysage) : tout l'accueil tient sur l'écran, les deux grands boutons côte à côte */
+@media (orientation:landscape) and (max-height:560px){
+ main{max-width:900px;padding-top:8px}
+ header .top:has(h1.hlogo){min-height:54px}
+ h1.hlogo .logo{height:44px}
+ h1.sr+.vehs{margin-top:4px}
+ .vehs{gap:8px;margin-bottom:10px}
+ .veh{min-height:52px;flex-direction:row;gap:10px}
+ .veh .vic svg.i{width:26px;height:26px}
+ .vhint{margin:-4px 0 10px}
+ .bigmodes{grid-template-columns:1fr 1fr;gap:12px}
+ .bigmode{min-height:96px;gap:14px;padding:0 18px;border-radius:20px}
+ .bigmode .bic{width:54px;height:54px}
+ .bigmode .bic svg.i{width:28px;height:28px}
+ .bigmode b{font-size:22px}
+ .depotb{margin-top:12px;min-height:50px;font-size:17px}
+ header.fh{padding-bottom:10px}
+ .fmleg{flex-wrap:nowrap;overflow-x:auto;padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom));scrollbar-width:none}
+ .fmleg::-webkit-scrollbar{display:none}
+ .fmleg>*{flex:0 0 auto}
+}
 /* pages entières : question, recherche, lieux */
 main.flow{--fl:#45d08f}
 main.flow.urg{--fl:#ff8a8e}
@@ -646,7 +677,22 @@ var THEMEK="ambumaps-theme";
 function themePref(){try{var t=localStorage.getItem(THEMEK);return t==="light"||t==="auto"?t:"dark";}catch(e){return "dark";}}
 function themeNow(){var p=themePref();if(p!=="auto")return p;try{return matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}catch(e){return "dark";}}
 function isLight(){return document.documentElement.getAttribute("data-theme")==="light";}
-function applyTheme(){var t=themeNow();document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f2f4f7":"#0e1014");}
+function applyTheme(){var t=themeNow();document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#f2f4f7":"#0e1014");syncBar();}
+/* barre du téléphone (heure, batterie) de la couleur du haut de l'écran : bandeau bleu du GPS, rouge Urgence, vert Transport programmé… */
+function rgbOf(c){var m=/rgba?\(([^)]+)\)/.exec(c||"");if(!m)return null;var p=m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);return p.length>=3?{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}:null;}
+function hexOn(c,under){var x=rgbOf(c);if(!x||x.a===0)return null;var u=under||[14,16,20];return "#"+[x.r,x.g,x.b].map(function(v,i){var n=Math.round(v*x.a+u[i]*(1-x.a));return("0"+Math.max(0,Math.min(255,n)).toString(16)).slice(-2);}).join("");}
+function barColor(){var lt=themeNow()==="light",g=document.getElementById("gps");
+ if(g){var gl=g.classList.contains("light");if(g.querySelector(".gload"))return gl?"#e5e8ec":"#1c1f25";
+  var mb=gl?[229,232,236]:[28,31,37],mc=gl?"#e5e8ec":"#1c1f25",b=g.querySelector(".gfull .gfh"),sc=g.querySelector(".gscrim:not(.gout)");
+  if(b)return hexOn(getComputedStyle(b).backgroundColor,mb)||mc;
+  /* les cartes flottent : en haut de l'écran, c'est la carte (assombrie quand un menu « Signaler »… est ouvert) */
+  return(sc&&hexOn(getComputedStyle(sc).backgroundColor,mb))||mc;}
+ var u=lt?[242,244,247]:[14,16,20],f=document.querySelector(".fullmap .fmbar");if(f)return hexOn(getComputedStyle(f).backgroundColor,u);
+ var h=document.querySelector("#app header");return(h&&hexOn(getComputedStyle(h).backgroundColor,u))||(lt?"#f2f4f7":"#0e1014");}
+function syncBar(){try{var m=document.querySelector('meta[name="theme-color"]'),c=barColor();if(m&&c&&m.getAttribute("content")!==c)m.setAttribute("content",c);}catch(e){}}
+/* le GPS s'ajoute directement dans la page : on suit son ouverture, puis son bandeau (chargement, recherche…) tant qu'il est là */
+(function(){var iv=null;function chk(){syncBar();var on=!!document.getElementById("gps");if(on&&!iv)iv=setInterval(syncBar,1000);else if(!on&&iv){clearInterval(iv);iv=null;}}
+ try{new MutationObserver(chk).observe(document.body||document.documentElement,{childList:true});}catch(e){}})();
 function hx2hsl(c){c=c.replace("#","");if(c.length===3)c=c.replace(/./g,"$&$&");var r=parseInt(c.slice(0,2),16)/255,g=parseInt(c.slice(2,4),16)/255,b=parseInt(c.slice(4,6),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s2=0,d=mx-mn;
  if(d){s2=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}return[h,s2,l];}
 function hsl2hx(h,s2,l){var f=function(n){var k=(n+h*12)%12,a=s2*Math.min(l,1-l),v=l-a*Math.max(-1,Math.min(k-3,9-k,1));return("0"+Math.round(v*255).toString(16)).slice(-2);};return "#"+f(0)+f(8)+f(4);}
@@ -2509,6 +2555,7 @@ function pageSlide(oh,ohr,om,omr,dir){
  var end=function(){if(g.parentNode)g.remove();};a.onfinish=a.oncancel=end;setTimeout(end,DUR+600);
 }
 function render(){
+ try{requestAnimationFrame(syncBar);clearTimeout(ui.barT);ui.barT=setTimeout(syncBar,480);}catch(e){}
  var app=document.getElementById("app"),first=RTAB===null,oldTab=ui.tab,anim=!first&&canAnim(),dir=ui.navDir||0,MO=ui.morph,MB=ui.morphBack,OB=null;ui.navDir=0;ui.morph=null;ui.morphBack=false;
  var before={},oldMain=null,oldMainR=null,indR=null,oldPK=RPAGE,oldHd=null,oldHdR=null,wasFull=!!app.querySelector(".fullmap");
  if(anim){
@@ -2684,7 +2731,9 @@ var KN={p1:["Prise en charge","pin","#45d08f","#163a28"],p2:["Transport programm
    À chaque mise à jour : ajouter une entrée EN TÊTE de NEWS et changer APP_V.
    2.x = depuis l'arrivée du GPS ; nouvelle fonction -> 2e chiffre +1 ; petite correction -> 3e chiffre (2.7.1).
    Retouches mineures de l'interface (taille, place, icône, texte, transition) : ni entrée ni changement de version. */
-var APP_V="2.23",NEWSKEY="ambumaps-vu",NEWS=[
+var APP_V="2.24",NEWSKEY="ambumaps-vu",NEWS=[
+ {v:"2.24",d:"1 déc. 2026",t:"Un GPS plus aéré, la barre du téléphone assortie",l:["Le bandeau de direction et le panneau du bas flottent au-dessus de la carte, avec des coins arrondis.","Glisse « Itinéraires » ou « Signaler » vers le bas pour les fermer."],
+  x:["Sur Android, la barre du haut (heure, batterie) prend la couleur de l'écran.","Sur iPhone, avec l'appli sur l'écran d'accueil et le thème sombre, l'appli passe sous l'heure et la batterie."]},
  {v:"2.23",d:"1 déc. 2026",t:"Signaler toute une route d'un coup",l:["Sur la carte interactive, touche une route puis « Sélectionner plusieurs portions » : ajoute les portions suivantes et choisis le signalement une seule fois."],
   x:["Touche une portion en bleu pour la retirer de la sélection.","Les portions qui se suivent forment un seul signalement, et les petits bouts entre deux carrefours rapprochés sont ajoutés tout seuls."]},
  {v:"2.22",d:"1 déc. 2026",t:"Choisis la voix du GPS",l:["Paramètres → Voix du GPS : touche une voix pour l'écouter et la choisir."],
@@ -3103,7 +3152,7 @@ function clearDest(){ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=fals
 function clearEtat(){ui.etat=null;ui.route=null;}
 function resetMission(){ui.mid=null;ui.edit=null;ui.editFrom=null;ui.etat=ui.mode==="programme"?"programme":null;ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=false;ui.filtre="";ui.pecFiltre="";ui.pec={q:"",etab:""};ui.leg=1;ui.dep=null;ui.depEdit=false;ui.route=null;keepUi();}
 /* ===== GPS intégré (module gps.js chargé à la demande) ===== */
-var GPS_V="48",gpsP=null;
+var GPS_V="49",gpsP=null;
 function loadGps(){if(window.AmbuGPS)return Promise.resolve();if(gpsP)return gpsP;
  gpsP=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="gps.js?v="+GPS_V;
   sc.onload=function(){if(window.AmbuGPS)res();else{gpsP=null;rej(new Error("GPS indisponible."));}};
