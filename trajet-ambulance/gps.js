@@ -217,7 +217,10 @@ var CSS='#gps{position:fixed;inset:0;z-index:3000;background:#1c1f25;color:#f1f3
 '@keyframes gtoast{from{opacity:0;transform:translate(-50%,10px) scale(.95)}to{opacity:1;transform:translate(-50%,0)}}'+
 '@keyframes gdrop{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}'+
 '@media (prefers-reduced-motion:reduce){#gps *,#gps{animation:none!important;transition:none!important}}'+
-'#gps .gvfix{position:absolute;z-index:4;width:64px;height:64px;line-height:0;pointer-events:none;display:flex;align-items:center;justify-content:center}#gps .gvfix svg{transform-origin:50% 50%}#gps .gyroA{animation:gGyro 1s ease-in-out infinite}#gps .gyroB{animation:gGyro 1s ease-in-out -.5s infinite}@keyframes gGyro{0%,100%{opacity:1}50%{opacity:.35}}#gps .gfA{animation:gFlare 1s ease-in-out infinite}#gps .gfB{animation:gFlare 1s ease-in-out -.5s infinite}@keyframes gFlare{0%,100%{opacity:1}50%{opacity:0}}@media (prefers-reduced-motion:reduce){#gps .gyroA,#gps .gyroB,#gps .gfA,#gps .gfB{animation:none}}#gps .gvfix[hidden]{display:none}#gps .gveh{line-height:0;pointer-events:none}#gps .maplibregl-ctrl-bottom-left,#gps .maplibregl-ctrl-bottom-right{display:none}';
+'#gps .gvfix{position:absolute;z-index:4;width:64px;height:64px;line-height:0;pointer-events:none;display:flex;align-items:center;justify-content:center}#gps .gvfix svg{transform-origin:50% 50%}#gps .gyroA{animation:gGyro 1s ease-in-out infinite}#gps .gyroB{animation:gGyro 1s ease-in-out -.5s infinite}@keyframes gGyro{0%,100%{opacity:1}50%{opacity:.35}}#gps .gfA{animation:gFlare 1s ease-in-out infinite}#gps .gfB{animation:gFlare 1s ease-in-out -.5s infinite}@keyframes gFlare{0%,100%{opacity:1}50%{opacity:0}}@media (prefers-reduced-motion:reduce){#gps .gyroA,#gps .gyroB,#gps .gfA,#gps .gfB{animation:none}}#gps .gvfix[hidden]{display:none}#gps .gveh{line-height:0;pointer-events:none}#gps .maplibregl-ctrl-bottom-left,#gps .maplibregl-ctrl-bottom-right{display:none}'+
+ /* crédits de la carte : à la verticale contre le bord gauche, lisibles sans prendre de place en bas */
+ '#gps .gattrL{position:absolute;left:3px;top:50%;z-index:4;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-size:10px;line-height:1;letter-spacing:.2px;color:rgba(235,240,248,.62);text-shadow:0 0 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.6);pointer-events:none}'+
+ '#gps.light .gattrL{color:rgba(38,46,58,.7);text-shadow:0 0 2px #fff,0 0 5px rgba(255,255,255,.85)}';
 
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
 function toast(t,ms){var o=$(".gtoast");if(o)o.remove();var d=el('<div class="gtoast" role="status">'+esc(t)+'</div>');G.root.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},ms||2800);}
@@ -225,7 +228,7 @@ function toast(t,ms){var o=$(".gtoast");if(o)o.remove();var d=el('<div class="gt
 function buildUi(){
  if(!document.getElementById("gpsCss")){var s=document.createElement("style");s.id="gpsCss";s.textContent=CSS+CSSL;document.head.appendChild(s);}
  var r=el('<div id="gps"'+(LT()?' class="light"':'')+' role="application" aria-label="Guidage GPS">'+
-  '<div class="gmap" id="gmap"></div><div class="gvfix" id="gVeh" hidden>'+posMark()+'</div>'+
+  '<div class="gmap" id="gmap"></div><div class="gattrL">© OpenStreetMap · OpenFreeMap · Valhalla</div><div class="gvfix" id="gVeh" hidden>'+posMark()+'</div>'+
   '<div class="gtop"><div class="gban" id="gBan"></div><div id="gWz"></div><div id="gChip"></div></div>'+
   '<div class="gbot"><div class="grow"><div class="grnd"><button type="button" data-g="mute" aria-label="Couper ou remettre la voix" id="gMute"></button><button type="button" data-g="recenter" aria-label="Recentrer sur ma position" id="gRec" hidden>'+svgI(IC.target,22,"currentColor")+'</button><button type="button" data-g="view" id="gView" aria-label="Changer de vue"></button></div>'+
   '<div class="gspd" id="gSpd"><b>--</b><small>km/h</small><span class="glim">--</span></div><button type="button" class="gpill" data-g="addr" id="gPill"><b>…</b></button><div></div></div>'+
@@ -356,7 +359,7 @@ function paintPanel(force){
  var p=$("#gPan");if(!p)return;var mode=G.rec?"rec":(G.arrived?(G.opts.pickup?"arrP":"arr"):"nav"),h;
  var rt=G.R?remTime():0,rd=G.R?Math.max(0,G.R.total-G.along):0,t1=G.R?hhmm(now()+rt*1000):"--:--",t2=G.R?Math.max(1,Math.round(rt/60))+" min · "+fmtDist(rd):"Calcul…";
  if(mode===G.panMode&&!force){var a=$("#gEtaT"),b=$("#gEtaM"),c=$("#gDestN");if(a&&a.textContent!==t1)a.textContent=t1;if(b&&b.textContent!==t2)b.textContent=t2;if(c&&c.textContent!==(G.dest.nom||"Destination"))c.textContent=G.dest.nom||"Destination";return;}
- G.panMode=mode;var attr='<div class="gattr">© OpenStreetMap · OpenFreeMap · Valhalla</div>';
+ G.panMode=mode;
  var sig='<div class="gbtns"><button type="button" class="gsig" data-g="sig">'+glyph("danger",22,"#17130a","#f5a524")+'<span>Signaler</span></button><button type="button" class="gstop" data-g="stop">Arrêter</button></div>';
  var sig3=sig.replace('class="gbtns"','class="gbtns g3"').replace('<button type="button" class="gstop"','<button type="button" class="galtbtn" data-g="alt" aria-label="Itinéraires alternatifs">'+svgI(IC.alt,21,C("#9cc0ff","#2353b5"),2.3)+'<span>Itinéraires</span></button><button type="button" class="gstop"');
  if(mode==="rec")h='<div style="font-size:14.5px;color:'+C("#9aa3b2","#5d6777")+';text-align:center">Touche quand la route redevient correcte.</div><button type="button" class="gbig" style="background:#f2c200;color:#2b2300" data-g="recEnd">'+svgI(IC.stop,22,"#2b2300",2.6)+'<span>Fin de la route dégradée</span></button><button type="button" class="gsec" data-g="recCancel">Annuler le signalement</button>';
@@ -364,7 +367,7 @@ function paintPanel(force){
  else if(mode==="arrP")h='<div class="geta"><div><div class="t">Arrivé</div><div class="m">'+(G.opts.urg?"Chez le patient":"Prise en charge")+'</div></div><button type="button" class="gabord" id="gAbord" data-g="abord"><i>'+svgI("M5 12.5l4.5 4.5L19 7.5",18,"#fff",3)+'</i><span>Patient à bord</span></button></div>'+sig;
  else h='<div class="geta"><div><div class="t" id="gEtaT">'+t1+'</div><div class="m" id="gEtaM">'+esc(t2)+'</div></div><div class="gdest"><b id="gDestN">'+esc(G.dest.nom||"Destination")+'</b>'+(G.opts.label?'<span class="gprof"><i></i><span>'+esc(G.opts.label)+'</span></span>':'')+'</div></div>'+sig3;
  var chg=p._pm!=null&&p._pm!==mode;p._pm=mode;
- p.innerHTML=h+attr;if(chg)popIn(p.firstElementChild,14);
+ p.innerHTML=h;if(chg)popIn(p.firstElementChild,14);
 }
 
 /* ---------- voix ---------- */
