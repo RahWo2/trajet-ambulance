@@ -290,6 +290,10 @@ h1.sr+.vehs{margin-top:45.5px}
 .bigmode:active{transform:scale(.98)}
 .btn.depotb{margin-top:18px;min-height:60px;font-size:18px;border-radius:18px}
 .depotb svg.i{color:var(--mut)}
+#gpsBar{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 14px 8px 10px;border-radius:20px;border:1px solid #2f4b7a;background:#0e2a5c;color:#fff;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:gbIn .45s cubic-bezier(.32,.72,0,1)}
+#gpsBar .gbi{flex:none;width:46px;height:46px;border-radius:14px;background:#1d4aa0;display:flex;align-items:center;justify-content:center}#gpsBar .gbt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+#gpsBar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gpsBar small{font-size:13px;color:#b9cdf5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gpsBar .gbr svg.i{color:#b9cdf5}
+html.gpsb main{padding-bottom:96px}@keyframes gbIn{from{transform:translateY(120%)}}
 /* téléphone couché (paysage) : tout l'accueil tient sur l'écran, les deux grands boutons côte à côte */
 @media (orientation:landscape) and (max-height:560px){
  main{max-width:900px;padding-top:8px}
@@ -2740,7 +2744,9 @@ var KN={p1:["Prise en charge","pin","#45d08f","#163a28"],p2:["Transport programm
    À chaque mise à jour : ajouter une entrée EN TÊTE de NEWS et changer APP_V.
    2.x = depuis l'arrivée du GPS ; nouvelle fonction -> 2e chiffre +1 ; petite correction -> 3e chiffre (2.7.1).
    Retouches mineures de l'interface (taille, place, icône, texte, transition) : ni entrée ni changement de version. */
-var APP_V="2.24",NEWSKEY="ambumaps-vu",NEWS=[
+var APP_V="2.25",NEWSKEY="ambumaps-vu",NEWS=[
+ {v:"2.25",d:"11 déc. 2026",t:"Le menu de la mission dans le GPS",l:["Pendant le guidage, glisse le panneau du bas vers le haut : résumé de la mission, signalements sur le trajet, et « Itinéraires » ou « Arrêter le guidage » tout en bas.","« Menu principal » te ramène à l'appli sans couper le guidage : touche le bandeau bleu en bas pour revenir au GPS."],
+  x:["Le bouton orange « + » sous le bouton 3D sert à signaler un danger.","L'heure d'arrivée, le temps et la distance restants sont plus grands, et la vitesse limite ne cache plus ta vitesse."]},
  {v:"2.24",d:"1 déc. 2026",t:"Un GPS plus aéré, la barre du téléphone assortie",l:["Le bandeau de direction et le panneau du bas flottent au-dessus de la carte, avec des coins arrondis.","Glisse « Itinéraires » ou « Signaler » vers le bas pour les fermer."],
   x:["Sur Android, la barre du haut (heure, batterie) prend la couleur de l'écran.","Sur iPhone, avec l'appli sur l'écran d'accueil et le thème sombre, l'appli passe sous l'heure et la batterie."]},
  {v:"2.23",d:"1 déc. 2026",t:"Signaler toute une route d'un coup",l:["Sur la carte interactive, touche une route puis « Sélectionner plusieurs portions » : ajoute les portions suivantes et choisis le signalement une seule fois."],
@@ -3161,7 +3167,7 @@ function clearDest(){ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=fals
 function clearEtat(){ui.etat=null;ui.route=null;}
 function resetMission(){ui.mid=null;ui.edit=null;ui.editFrom=null;ui.etat=ui.mode==="programme"?"programme":null;ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=false;ui.filtre="";ui.pecFiltre="";ui.pec={q:"",etab:""};ui.leg=1;ui.dep=null;ui.depEdit=false;ui.route=null;keepUi();}
 /* ===== GPS intégré (module gps.js chargé à la demande) ===== */
-var GPS_V="51",gpsP=null;
+var GPS_V="52",gpsP=null;
 function loadGps(){if(window.AmbuGPS)return Promise.resolve();if(gpsP)return gpsP;
  gpsP=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="gps.js?v="+GPS_V;
   sc.onload=function(){if(window.AmbuGPS)res();else{gpsP=null;rej(new Error("GPS indisponible."));}};
@@ -3169,6 +3175,11 @@ function loadGps(){if(window.AmbuGPS)return Promise.resolve();if(gpsP)return gps
  return gpsP;}
 /* trajets confort : calculés par le GPS au démarrage, depuis la position du moment */
 function cfFn(e,t){return function(dep,step){return computeRoute(e,{id:t.id||"",lat:t.lat,lon:t.lon,nom:t.nom},dep,step);};}
+/* résumé de la mission pour le menu du GPS (rien n'est envoyé ailleurs) */
+function missionInfo(ug,pickup,t){var v=vehOf(vehId),d=ui.destId?etab(ui.destId):null,dn=d?{nom:d.nom,addr:d.adresse,infos:d.infos||""}:(ui.libre.trim()?{nom:(ui.libreGeo&&ui.libreGeo.label)||ui.libre.trim(),addr:ui.libre.trim()}:null);
+ var pk=ug?{nom:t.nom,addr:t.addr}:(pickup?{nom:t.nom,addr:t.addr,infos:(pecInfo().infos||"")}:null);
+ if(!pickup&&!ug){var pi=pecInfo();if(pi.addr&&!pi.skip)pk={nom:pi.label||pi.addr,addr:pi.addr,infos:pi.infos||""};dn={nom:t.nom,addr:t.addr,infos:d?(d.infos||""):""};}
+ var ce=curEtat();return{urg:ui.mode==="urgence",type:ui.mode==="urgence"?(ce&&!ug?ce.label:"Urgence"):"Transport programmé",veh:v?v.l:"",dep:ui.dep&&ui.dep.mode==="addr"?(ui.dep.label||ui.dep.q||""):"",pec:pk,dest:ug?null:dn};}
 function startGps(leg){
  try{if(window.speechSynthesis){var su=new SpeechSynthesisUtterance(" ");su.volume=0;speechSynthesis.speak(su);}}catch(e){}
  var ug=u1()&&leg===1,e=ug?null:curEtat();if(!e&&!ug)return;var prog=ui.etat==="programme",pickup=ug||(prog&&leg===1);
@@ -3181,9 +3192,19 @@ function startGps(leg){
  Promise.all([target,loadGps()]).then(function(r){var t=r[0];
   if(btn){btn.disabled=false;paintFeuille();}
   window.AmbuGPS.start({dest:t,confort:cf?cfFn(e,t):null,start:ui.lastPos||null,zoneTypes:p.zones,destEtab:t.id,pickup:pickup,urg:ug,vitale:!ug&&!pickup&&e.id==="vitale",bus:!ug&&!pickup&&busOk(e),
-   label:(ug?"Urgence · aller au patient":pickup?"Prise en charge":({vitale:"Urgence vitale",rachis:"Trauma immobilisé",enceinte:"Femme enceinte",fragile:"Patient fragile",peu:"Peu urgent",programme:"Transport programmé"}[e.id]||e.label)),links:links(t.addr,"",t.lat,t.lon),sim:/[?&]sim\b/.test(location.search),stat:{k:sk,m:ui.mid,e:t.id||"",cf:false}});
+   label:(ug?"Urgence · aller au patient":pickup?"Prise en charge":({vitale:"Urgence vitale",rachis:"Trauma immobilisé",enceinte:"Femme enceinte",fragile:"Patient fragile",peu:"Peu urgent",programme:"Transport programmé"}[e.id]||e.label)),links:links(t.addr,"",t.lat,t.lon),mission:missionInfo(ug,pickup,t),sim:/[?&]sim\b/.test(location.search),stat:{k:sk,m:ui.mid,e:t.id||"",cf:false}});
  },function(err){if(btn){btn.disabled=false;btn.innerHTML=ico("play")+"<span>Démarrer le guidage</span>";}if(msg)msg.textContent=netErr(err)?"Pas de connexion internet : utilise Waze ou Google Maps en secours.":err.message;});
 }
+/* bandeau « Guidage en cours » sur l'appli quand le GPS est réduit : un toucher y retourne */
+function gpsBar(off){var b=document.getElementById("gpsBar"),G=window.AmbuGPS,on=!off&&G&&G.active()&&G.minimized&&G.minimized();
+ clearInterval(gpsBar.t);if(!on){if(b)b.remove();document.documentElement.classList.remove("gpsb");return;}
+ if(!b){b=document.createElement("button");b.type="button";b.id="gpsBar";b.setAttribute("aria-label","Revenir au guidage");document.body.appendChild(b);
+  b.addEventListener("click",function(){if(ui.gpsMode!=null){ui.mode=ui.gpsMode;ui.gpsMode=null;keepUi();}gpsBar(true);window.AmbuGPS.resume();render();});}
+ document.documentElement.classList.add("gpsb");
+ function paint(){var x=G.peek&&G.peek();if(!x||!G.minimized()){gpsBar(true);return;}
+  var h='<span class="gbi">'+x.ico+'</span><span class="gbt"><b>'+(x.dist?esc(x.dist)+" · ":"")+esc(x.lab)+'</b><small>'+(x.eta?"Arrivée "+esc(x.eta)+" · "+esc(x.rem)+" · ":"")+esc(x.dest)+'</small></span><span class="gbr">'+ico("chev")+'</span>';
+  if(b._h!==h){b.innerHTML=h;b._h=h;}}
+ paint();gpsBar.t=setInterval(paint,1000);}
 window.AMB={get state(){return state;},zSens:zSens,zoneDir:zoneDir,vehH:vehH,posSvg:function(v){return posSvg(null,null,v);},posKind:function(){return posKind();},ui:ui,api:api,isCloud:isCloud,netErr:netErr,valhalla:valhalla,decode6:decode6,distM:distM,linePolys:linePolys,circlePoly:circlePoly,fitPolys:fitPolys,polyNearFirst:polyNearFirst,zoneEx:zoneEx,lineEx:lineEx,midChemins:midChemins,edgeMid:edgeMid,
  statTrip:statTrip,statSig:statSig,getFeux:getFeux,etaFac:etaFac,etaLearned:etaLearned,etaLearn:etaLearn,zGeom:zGeom,zoneRow:zoneRow,enqueue:enqueue,save:save,uid:uid,esc:esc,nameOf:nameOf,me:function(){return sess?sess.email:"";},getBumps:getBumps,getObst:getObst,getBus:getBus,busVias:busVias,busMap:busMap,traceAttrs:traceAttrs,acFetch:acFetch,computeRoute:computeRoute,simRoute:simRoute,
  matchEtabs:matchEtabs,isFav:isFav,etab:etab,geocode:geocode,GEO:GEO,cleanPts:cleanPts,ZHARD:ZHARD,blockPolys:blockPolys,
@@ -3194,8 +3215,9 @@ window.AMB={get state(){return state;},zSens:zSens,zoneDir:zoneDir,vehH:vehH,pos
   ui.route=null;keepUi();},
  nextLeg:function(){ui.leg=2;keepUi();var d=ui.destId?etab(ui.destId):null,addr=d?d.adresse:ui.libre.trim();
   if(!addr)return Promise.reject(new Error("aucun lieu de rendez-vous."));
-  return resolveDest(d,addr).then(function(x){var e=curEtat(),t={lat:x.lat,lon:x.lon,nom:x.nom||addr,addr:addr,id:x.id||"",label:"Transport programmé",links:links(addr,"",x.lat,x.lon)};if(e&&e.p!=="rapide"&&e.id!=="peu")t.confort=cfFn(e,t);t.bus=busOk(e);return t;});},
- onEnd:function(kind){if(kind==="abord"){ui.leg=2;ui.navDir=1;ui.edit=null;ui.editFrom=null;keepUi();}if(kind==="nouvelle"||kind==="termine"){resetMission();ui.mode=null;ui.etat=null;keepUi();if(location.hash!=="#trajet"&&location.hash!==""){location.hash="#trajet";return;}}render();window.scrollTo(0,0);}
+  return resolveDest(d,addr).then(function(x){var e=curEtat(),t={lat:x.lat,lon:x.lon,nom:x.nom||addr,addr:addr,id:x.id||"",label:"Transport programmé",links:links(addr,"",x.lat,x.lon)};if(e&&e.p!=="rapide"&&e.id!=="peu")t.confort=cfFn(e,t);t.bus=busOk(e);t.mission=missionInfo(false,false,t);return t;});},
+ onMin:function(){ui.gpsMode=ui.mode;ui.mode=null;acHide();if(location.hash!=="#trajet"&&location.hash!==""){location.hash="#trajet";}else render();window.scrollTo(0,0);gpsBar();},
+ onEnd:function(kind){gpsBar(true);if(kind==="abord"){ui.leg=2;ui.navDir=1;ui.edit=null;ui.editFrom=null;keepUi();}if(kind==="nouvelle"||kind==="termine"){resetMission();ui.mode=null;ui.etat=null;keepUi();if(location.hash!=="#trajet"&&location.hash!==""){location.hash="#trajet";return;}}render();window.scrollTo(0,0);}
 };
 document.addEventListener("click",function(ev){
  if(ui.vxInfo&&!ev.target.closest(".ib,.vxbul")){ui.vxInfo=false;render();return;}
