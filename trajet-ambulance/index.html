@@ -131,6 +131,7 @@ body:has(.fullmap) #app>header{visibility:hidden}
 .pkic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:7px;background:#1c7ed6;color:#fff;font-weight:900;font-size:17px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font-family:system-ui,sans-serif}
 .dotic{display:inline-block;width:20px;height:20px;flex:none;border-radius:50%;border:2px solid #fff}
 .fmsheet{position:absolute;left:0;right:0;bottom:0;z-index:1002;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.45);padding:12px 14px 14px}
+.fmsheet{scrollbar-width:none}.fmsheet::-webkit-scrollbar{display:none}
 .fmsheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:-4px auto 9px}
 .fmsh{display:flex;align-items:flex-start;gap:10px}
 .fmsh div{flex:1;min-width:0}
@@ -2371,9 +2372,7 @@ function placeList(k){
  var favs=state.etabs.filter(function(x){return isFav(x.id)||x.id===cur;});
  h+='<h3 class="lh">Favoris</h3>';
  if(favs.length)h+='<div class="plist">'+favs.map(function(x){return placeRow(x,k);}).join("")+'</div>';
- else h+='<div class="sub">'+(k==="pec"?"Aucun favori : cherche un lieu enregistré dans la barre et touche son étoile pour le garder ici.":"Aucun favori : touche l'étoile d'un lieu pour le garder en haut.")+'</div>';
- if(k==="dest"){var rest=state.etabs.filter(function(x){return !isFav(x.id)&&x.id!==cur;}).sort(function(a,b){return String(a.nom).localeCompare(String(b.nom),"fr");});
-  if(rest.length)h+='<h3 class="lh">Tous les lieux</h3><div class="plist">'+rest.map(function(x){return placeRow(x,k);}).join("")+'</div>';}
+ else h+='<div class="sub">Aucun favori : cherche un lieu enregistré dans la barre et touche son étoile pour le garder ici.</div>';
  return h;}
 function destList(){return placeList("dest");}
 function paintDest(){var el=document.getElementById("destList");if(el)el.innerHTML=placeList("dest");var el2=document.getElementById("pecList");if(el2)el2.innerHTML=placeList("pec");}
@@ -3404,7 +3403,7 @@ function clearDest(){ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=fals
 function clearEtat(){ui.etat=null;ui.route=null;}
 function resetMission(){ui.mid=null;ui.edit=null;ui.editFrom=null;ui.etat=ui.mode==="programme"?"programme":null;ui.destId=null;ui.libre="";ui.libreGeo=null;ui.libreOk=false;ui.filtre="";ui.pecFiltre="";ui.pec={q:"",etab:""};ui.leg=1;ui.dep=null;ui.depEdit=false;ui.route=null;keepUi();}
 /* ===== GPS intégré (module gps.js chargé à la demande) ===== */
-var GPS_V="55",gpsP=null;
+var GPS_V="56",gpsP=null;
 function loadGps(){if(window.AmbuGPS)return Promise.resolve();if(gpsP)return gpsP;
  gpsP=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="gps.js?v="+GPS_V;
   sc.onload=function(){if(window.AmbuGPS)res();else{gpsP=null;rej(new Error("GPS indisponible."));}};
