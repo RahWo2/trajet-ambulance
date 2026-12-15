@@ -137,7 +137,7 @@ function prepStyle(s){
 /* ---------- interface ---------- */
 var CSSL='#gps.light{background:#e5e8ec;color:#1b2330}#gps.light .gban,#gps.light .gfh{color:#fff}#gps.light .gwz{background:rgba(255,255,255,.82);border-color:rgba(11,132,198,.45);box-shadow:0 6px 18px rgba(20,30,50,.18)}#gps.light .gwz small{color:#0b7fc0}#gps.light .gchip>div{background:rgba(255,255,255,.76);border-color:rgba(20,30,50,.12);box-shadow:0 6px 18px rgba(20,30,50,.18)}#gps.light .gchip small{color:#5d6777}#gps.light .gspd,#gps.light .gpill,#gps.light .grnd button{background:rgba(255,255,255,.76);border-color:#dde2e9;box-shadow:0 4px 14px rgba(20,30,50,.18)}#gps.light .gspd small,#gps.light .gpill small{color:#5d6777}#gps.light .gspd.dim b{color:#a3abb8}#gps.light .gspd.over{background:#fde8e8;border-color:#e5484d}#gps.light .gspd.over b{color:#e0262c}#gps.light .grnd button.on{border-color:#4f8cff;background:#e7efff}#gps.light .gv3{color:#1b2330}#gps.light .gpan{background:rgba(255,255,255,.76);border-top-color:#dde2e9;box-shadow:0 -6px 18px rgba(20,30,50,.08)}#gps.light .geta .m{color:#5d6777}#gps.light .gprof{background:#e4f6ec;color:#11633a;border-color:#bfe6cf}#gps.light .galtbtn{background:#e7efff;border-color:#b9cff7;color:#1d4bb0}#gps.light .gstop{background:#fdeeee;border-color:#f2c4c6;color:#c4262c}#gps.light .galt,#gps.light .gsheet{background:#fff;border-top-color:#dde2e9;box-shadow:0 -12px 34px rgba(20,30,50,.18)}#gps.light .galtx{background:#eef1f5}#gps.light .galtc{border-color:#dde2e9;background:#f6f7f9;color:#1b2330}#gps.light .galtc.sel{border-color:#4c8dff;background:#e7efff}#gps.light .galtc .ln{background:#b9c1ce}#gps.light .galtc.sel .ln{background:#4c8dff}#gps.light .galtc .via{color:#5d6777}#gps.light .gtag.fast{background:#e4f6ec;color:#11633a}#gps.light .gtag.slow{background:#fff0d4;color:#8f5400}#gps.light .gtag.same{background:#eef1f5;color:#4a5363}#gps.light .gtag.cur{background:#e7efff;color:#1d4bb0}#gps.light .gtag.conf{background:#e3ecff;color:#1d4bb0}#gps.light .galth .sub{color:#5d6777}#gps.light .galtc .cfd{color:#4a5363}#gps.light .galtc .cfd .w{color:#8f5400}#gps.light .galtc .km{color:#5d6777}#gps.light .galtc .cfw span{color:#3a4352;background:#e9edf2}#gps.light .galtc .cfw span.ok{color:#11643a;background:#dcf3e6}#gps.light .galtc .cfw span.w{color:#8f5400;background:#fbeed6}#gps.light .galtsec{background:#eef1f5;border-color:#dde2e9;color:#1b2330}#gps.light .galtw,#gps.light .galtn,#gps.light .gsheet p,#gps.light .gtile small,#gps.light .gcard .hd small,#gps.light .gfl h4,#gps.light .growd small,#gps.light .gwait,#gps.light .gerr p{color:#5d6777}#gps.light .galtw i,#gps.light .gload i{border-color:#dde2e9;border-top-color:#4f8cff}#gps.light .galtgo.keep,#gps.light .gsec{background:#eef1f5;border-color:#dde2e9;color:#1b2330}#gps.light .galtb{background:#fff;box-shadow:0 3px 12px rgba(20,30,50,.3)}#gps.light .galtb:after{border-top-color:#fff}#gps.light .galtb.sel{background:#2f6fe4}#gps.light .galtb.sel:after{border-top-color:#2f6fe4}#gps.light .gattr{color:#7b8493}#gps.light .gscrim{background:rgba(20,28,40,.38)}#gps.light .ghandle{background:#cfd5de}#gps.light .gtile,#gps.light .gopt{background:#f3f5f8;border-color:#dde2e9}#gps.light .gopt.pri{background:#00387B;border-color:#00387B}#gps.light .gopt.ok{background:#1f9d5a;border-color:#1f9d5a}#gps.light .gcard{background:rgba(255,255,255,.98);border-top-color:#dde2e9;box-shadow:0 -12px 34px rgba(20,30,50,.18)}#gps.light .gbar{background:#e3e7ec}#gps.light .gbar i{background:#8a93a3}#gps.light .gtoast{background:rgba(255,255,255,.92);border-color:#dde2e9;color:#1b2330;box-shadow:0 8px 24px rgba(20,30,50,.2)}#gps.light .gfull,#gps.light .gerr{background:#f2f4f7}#gps.light .growd{border-bottom-color:#e6e9ee}#gps.light .growd .pi{background:#eef1f5}#gps.light .gerr a,#gps.light .gerr button{background:#fff;border-color:#dde2e9;color:#1b2330}#gps.light .gerr .pri{background:#00387B;border-color:#00387B;color:#fff}#gps.light .gload{background:#e5e8ec;color:#5d6777}';
 /* ---------- conduite libre (le GPS sert d'écran d'accueil) ---------- */
-var CSSF='#gps.gfree .glim:empty{display:none}#gps .gload.sm{inset:auto;top:max(var(--gm),env(safe-area-inset-top));left:50%;transform:translateX(-50%);flex-direction:row;gap:12px;padding:12px 18px;border-radius:16px;background:rgba(20,23,29,.9);border:1px solid #2c313c;box-shadow:0 8px 24px rgba(0,0,0,.4);color:#c9d3e3;font-weight:700;white-space:nowrap;animation:gldIn .35s cubic-bezier(.32,.72,0,1)}#gps .gload.sm i{width:20px;height:20px;border-width:3px}@keyframes gldIn{from{opacity:0;transform:translate(-50%,-12px)}}#gps.light .gload.sm{background:rgba(255,255,255,.9);border-color:#dde2e9;color:#3a4352}#gps .gmn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#gps .gmn button{position:relative;min-height:74px;border-radius:14px;border:1px solid #262b35;background:#151920;color:#e6e9ee;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 4px;text-align:center;line-height:1.15}#gps .gmn button svg{width:23px;height:23px;color:#8fb2f2}#gps .gmn button i{position:absolute;top:8px;right:10px;width:9px;height:9px;border-radius:50%;background:#ef4444}#gps.light .gmn button{background:rgba(243,245,248,.8);border-color:#dde2e9;color:#1b2330}#gps.light .gmn button svg{color:#2f6fe0}'+
+var CSSF='#gps .gdbot{grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(rgba(20,23,29,0),rgba(20,23,29,.9) 12px)}#gps.light .gdbot{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.9) 12px)}#gps .gdbot .galtbtn,#gps .gdbot .gstop{min-width:0;font-size:15px;padding:0 6px}#gps .gabd,#gps .gchd{min-width:0;min-height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:800;padding:4px 8px;white-space:normal;text-align:left;color:#fff;line-height:1.15}#gps .gabd svg,#gps .gchd svg{flex:none}#gps .gchd.w{white-space:nowrap}#gps .gabd span,#gps .gchd span{min-width:0}#gps .gabd{background:#1f9d5a;border:1px solid #2fbf71}#gps .gchd{background:#2f6fe0;border:1px solid #4f8cff}#gps .gchd.w{grid-column:1 / -1}#gps .gdv{display:flex;flex-direction:column;gap:12px;padding-bottom:6px}#gps .gdvh{display:flex;align-items:center;gap:10px}#gps .gdback{width:40px;height:40px;flex:none;border-radius:12px;border:1px solid #2c313c;background:rgba(36,41,51,.8);color:#f1f3f6;display:flex;align-items:center;justify-content:center;padding:0}#gps .gdvh .t{min-width:0}#gps .gdvh b{display:block;font-size:19px;font-weight:900}#gps .gdvh small{display:block;font-size:13px;color:#9aa3b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gps .gdq{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 6px 0 14px;border-radius:14px;border:1.5px solid #3a404c;background:rgba(30,34,43,.74)}#gps .gdq:focus-within{border-color:#4f8cff}#gps .gdq input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16.5px;color:inherit;padding:0;-webkit-user-select:text;user-select:text}#gps .gdq input::placeholder{color:#7d8696}#gps .gdq .smic{position:static;flex:none;width:42px;height:40px;border-radius:11px;border:1px solid #3a404c;background:rgba(40,45,56,.8);color:#dfe5ee;display:flex;align-items:center;justify-content:center;padding:0}#gps .gdl{display:flex;flex-direction:column;gap:6px}#gps .gdl h4{margin:6px 2px 1px;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8a93a3}#gps .gdl .growd{min-height:54px;padding:7px 10px;border-radius:14px;border:1px solid #262b35;background:rgba(21,25,32,.8)}#gps .gdl .growd .pi{width:34px;height:34px;background:rgba(47,111,224,.18)}#gps .gdl .growd .pi svg{width:19px;height:19px}#gps .gdl .growd b{font-size:15px}#gps .gdl .growd small{font-size:12.5px}#gps .gdl .growd.cur{opacity:.6}#gps .gdl .gwait{padding:14px 4px;color:#8a93a3;font-size:14px}#gps.light .gdback,#gps.light .gdq .smic{background:rgba(238,241,245,.85);border-color:#d3d9e1;color:#1b2330}#gps.light .gdq{background:rgba(255,255,255,.74);border-color:#c9d0da}#gps.light .gdl .growd{background:rgba(243,245,248,.8);border-color:#dde2e9}#gps.light .gdvh small,#gps.light .gdl h4{color:#5d6777}#gps.gfree .glim:empty{display:none}#gps .gload.sm{inset:auto;top:max(var(--gm),env(safe-area-inset-top));left:50%;transform:translateX(-50%);flex-direction:row;gap:12px;padding:12px 18px;border-radius:16px;background:rgba(20,23,29,.9);border:1px solid #2c313c;box-shadow:0 8px 24px rgba(0,0,0,.4);color:#c9d3e3;font-weight:700;white-space:nowrap;animation:gldIn .35s cubic-bezier(.32,.72,0,1)}#gps .gload.sm i{width:20px;height:20px;border-width:3px}@keyframes gldIn{from{opacity:0;transform:translate(-50%,-12px)}}#gps.light .gload.sm{background:rgba(255,255,255,.9);border-color:#dde2e9;color:#3a4352}#gps .gmn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#gps .gmn button{position:relative;min-height:74px;border-radius:14px;border:1px solid #262b35;background:#151920;color:#e6e9ee;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 4px;text-align:center;line-height:1.15}#gps .gmn button svg{width:23px;height:23px;color:#8fb2f2}#gps .gmn button i{position:absolute;top:8px;right:10px;width:9px;height:9px;border-radius:50%;background:#ef4444}#gps.light .gmn button{background:rgba(243,245,248,.8);border-color:#dde2e9;color:#1b2330}#gps.light .gmn button svg{color:#2f6fe0}'+
  '#gps.gfree .gtop,#gps.gfree #gPanH,#gps.gfree #gDrw,#gps.gfree #gMute{display:none}'+
  '#gps .gslot,#gps .gfx{display:none}#gps.gfree .gslot{display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:0 -16px -14px;padding:0 16px 14px;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text}'+
  '#gps.gfree .gpan{gap:8px}#gps.gfree .ggrip{margin-bottom:-2px}'+
@@ -430,7 +430,7 @@ function paintPanel(force){
 function fmtKm(m){return m<950?Math.round(m/10)*10+" m":(m/1000).toFixed(m<9950?1:0).replace(".",",")+" km";}
 function dur(ms){var m=Math.max(0,Math.round(ms/60000));return m<60?m+" min":Math.floor(m/60)+" h "+(m%60<10?"0":"")+(m%60);}
 function paintDrawer(){
- var d=$("#gDrw");if(!d||!G.drw)return;var M=G.opts.mission||{},R=G.R,rt=R?remTime():0,rd=R?Math.max(0,R.total-G.along):0,eta=R?hhmm(now()+rt*1000):"",pk=!!G.opts.pickup,arr=!!G.arrived;
+ var d=$("#gDrw");if(!d||!G.drw)return;if(G.dview==="dest"){paintDestView(d);return;}var M=G.opts.mission||{},R=G.R,rt=R?remTime():0,rd=R?Math.max(0,R.total-G.along):0,eta=R?hhmm(now()+rt*1000):"",pk=!!G.opts.pickup,arr=!!G.arrived;
  var steps=[{t:"Départ",n:M.dep||"Ma position",r:"à "+hhmm(G.t0||now()),s:"done"}];
  if(M.pec)steps.push({t:M.urg?"Chez le patient":"Prise en charge",n:M.pec.nom,a:M.pec.addr,s:pk?(arr?"here":"cur"):"done",r:pk?(arr?"Arrivé":(eta?"Arrivée prévue à "+eta:"Calcul…")):(G.abordT?"Patient à bord à "+hhmm(G.abordT):"Fait")});
  var dn=pk?(M.dest&&M.dest.nom):(G.dest&&G.dest.nom),da=pk?(M.dest&&M.dest.addr):(G.dest&&G.dest.addr);
@@ -445,33 +445,100 @@ function paintDrawer(){
   return'<div><span class="ci" style="background:'+COL[gk][0]+'">'+glyph(gk,19)+'<em>'+x.n+'</em></span><span class="k"><b>'+esc(x.t==="arret"?"À l'arrêt":(NOM[x.t]||"Signalement"))+'</b><small>'+(x.d<=0?"en cours":(x.n>1?"1er dans ":"dans ")+fmtDist(x.d))+'</small></span></div>';}).join("")+'</div>':'<div class="gnone">Rien de signalé jusqu\'à l\'arrivée.</div>')+'</div>';
  var inf=pk?(M.pec&&M.pec.infos):(M.dest&&M.dest.infos);
  if(inf)h+='<div class="gds"><div class="gdt">À l\'arrivée</div><div class="ginf">'+esc(inf)+'</div></div>';
- h+='<div class="gds"><div class="gacts">'+
-  (A.menuItems?'':'<button type="button" data-g="home">'+svgI(IC.home,22,"currentColor",2.2)+'<span>Menu principal<small>le guidage continue</small></span></button>')+
-  '<button type="button" data-g="changeDest">'+svgI(IC.pin,22,"currentColor",2.2)+'<span>Changer de destination</span></button>'+
-  (pk&&!G.opts.urg&&!arr?'<button type="button" data-g="abord">'+svgI("M5 12.5l4.5 4.5L19 7.5",22,"currentColor",2.6)+'<span>Patient à bord<small>passer au rendez-vous</small></span></button>':'')+
-  '<button type="button" data-g="mute">'+svgI(G.mute?IC.mute:IC.vol,22,"currentColor",2.2)+'<span>'+(G.mute?"Remettre la voix":"Couper la voix")+'</span></button></div></div>'+
-  '<div class="gdbot"><button type="button" class="galtbtn" data-g="alt">'+svgI(IC.alt,21,C("#9cc0ff","#2353b5"),2.3)+'<span>Itinéraires</span></button><button type="button" class="gstop" data-g="stop">Arrêter le guidage</button></div>';
+ var pkB=!!G.opts.pickup;
+ if(!A.menuItems)h+='<div class="gds"><div class="gacts"><button type="button" data-g="home">'+svgI(IC.home,22,"currentColor",2.2)+'<span>Menu principal<small>le guidage continue</small></span></button></div></div>';
+ h+='<div class="gdbot"><button type="button" class="galtbtn" data-g="alt">'+svgI(IC.alt,21,C("#9cc0ff","#2353b5"),2.3)+'<span>Itinéraires</span></button><button type="button" class="gstop" data-g="stop">Arrêter le guidage</button>'+
+  (pkB?'<button type="button" class="gabd" data-g="abord">'+svgI("M5 12.5l4.5 4.5L19 7.5",21,"#fff",2.8)+'<span>Patient à bord</span></button>':'')+
+  '<button type="button" class="gchd'+(pkB?'':' w')+'" data-g="changeDest">'+svgI(IC.pin,21,"#fff",2.3)+'<span>Changer de destination</span></button></div>';
  var MI=A.menuItems?A.menuItems():null;
  if(MI&&MI.length){var gd=h.lastIndexOf('<div class="gdbot">');h=h.slice(0,gd)+'<div class="gds"><div class="gdt">Menu · le guidage continue</div><div class="gmn">'+MI.map(function(x){return'<button type="button" data-g="tab" data-t="'+esc(x.k)+'">'+x.ic+'<span>'+esc(x.l)+'</span>'+(x.dot?'<i></i>':'')+'</button>';}).join("")+'</div></div>'+h.slice(gd);}
  if(d._h!==h){var sc=d.scrollTop;d.innerHTML=h;d.scrollTop=sc;d._h=h;}}
+/* « Changer de destination » s'ouvre dans le tiroir, au même style que le reste du menu */
+function paintDestView(d){
+ var mic=A.canDictate&&A.canDictate()?'<button type="button" class="smic" data-g="mic" aria-label="Dicter la destination" title="Dicter la destination">'+svgI("M9 2.5h6v12H9z M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.5V21",21,"currentColor",2.1).replace('<path d="M9 2.5h6v12H9z','<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="')+'</button>':'';
+ var h='<div class="gdv"><div class="gdvh"><button type="button" class="gdback" data-g="destBack" aria-label="Retour au menu de la mission">'+svgI(IC.back,22,"currentColor",2.6)+'</button><div class="t"><b>Changer de destination</b><small>Actuelle : '+esc((G.dest&&G.dest.nom)||"")+'</small></div></div>'+
+  '<div class="gdq">'+svgI(IC.search,20,C("#8a93a3","#6b7484"),2.4)+'<input id="gDestQ" type="text" placeholder="Lieu ou adresse" autocomplete="off" enterkeyhint="search" aria-label="Nouvelle destination">'+mic+'</div><div class="gdl" id="gDestL"></div></div>';
+ if(d._h!==h){d.innerHTML=h;d._h=h;d.scrollTop=0;destSearch("");}}
+function openDestView(){if(!G)return;G.dview="dest";if(!G.drw){setMenu(true);return;}var d=$("#gDrw");if(!d)return;d._h=null;var p=$("#gPan"),h0=p?p.offsetHeight:0;paintDrawer();d.style.maxHeight="";fitDrawer();
+ var gv=d.querySelector(".gdv");if(gv&&gv.animate&&!rm())try{gv.animate([{opacity:0,transform:"translateX(28px)"},{opacity:1,transform:"none"}],{duration:380,easing:SPR});}catch(e){}
+ if(p&&h0&&p.animate&&!rm()){var h1=p.offsetHeight;if(Math.abs(h1-h0)>2)try{p.animate([{height:h0+"px"},{height:h1+"px"}],{duration:420,easing:SPR});}catch(e){}}}
+function closeDestView(){if(!G)return;G.dview=null;var d=$("#gDrw");if(!d)return;d._h=null;var p=$("#gPan"),h0=p?p.offsetHeight:0;paintDrawer();d.style.maxHeight="";fitDrawer();
+ var gs=d.firstElementChild;if(gs&&gs.animate&&!rm())try{d.animate([{opacity:0,transform:"translateX(-28px)"},{opacity:1,transform:"none"}],{duration:380,easing:SPR});}catch(e){}
+ if(p&&h0&&p.animate&&!rm()){var h1=p.offsetHeight;if(Math.abs(h1-h0)>2)try{p.animate([{height:h0+"px"},{height:h1+"px"}],{duration:420,easing:SPR});}catch(e){}}}
 function fitDrawer(){var p=$("#gPan"),d=$("#gDrw"),tp=$(".gtop");if(!p||!d)return;var pr=p.getBoundingClientRect(),lim=sideW()?10:(tp?tp.offsetTop+tp.offsetHeight+10:10);
  var other=p.offsetHeight-d.offsetHeight;d.style.maxHeight=Math.max(160,pr.bottom-lim-other)+"px";}
-function setMenu(open){if(!G)return;open=!!open;if(!!G.drw===open)return;var p=$("#gPan"),d=$("#gDrw"),bt=$(".gbot");if(!p||!d)return;G.drw=open;
- var gr=$(".ggrip");if(gr)gr.setAttribute("aria-expanded",open?"true":"false");clearInterval(G.drwT);G.root.classList.toggle("gdrwo",open);
- if(open){p.classList.add("open");if(bt)bt.classList.add("drw");paintDrawer();d.style.maxHeight="";fitDrawer();var h=d.offsetHeight;
-  if(d.animate&&!rm())try{d.animate([{height:"0px",opacity:0},{height:h+"px",opacity:1}],{duration:420,easing:SPR});}catch(e){}
-  G.drwT=setInterval(function(){if(G&&G.drw)paintDrawer();},1000);}
- else{var fin=function(){if(G&&!G.drw){p.classList.remove("open");if(bt)bt.classList.remove("drw");}};var h2=d.offsetHeight;
-  if(d.animate&&!rm()){try{var an=d.animate([{height:h2+"px",opacity:1},{height:"0px",opacity:0}],{duration:300,easing:"cubic-bezier(.4,0,.9,.6)"});an.onfinish=fin;}catch(e){fin();}}else fin();}}
-/* glisser le panneau vers le haut ouvre le menu, vers le bas le ferme */
+/* menu de la mission : ouvert / fermé (état), sans animation */
+function drwOn(){var p=$("#gPan"),d=$("#gDrw"),bt=$(".gbot");G.drw=true;var gr=$(".ggrip");if(gr)gr.setAttribute("aria-expanded","true");clearInterval(G.drwT);G.root.classList.add("gdrwo");
+ p.classList.add("open");if(bt)bt.classList.add("drw");paintDrawer();d.style.maxHeight="";fitDrawer();
+ G.drwT=setInterval(function(){if(G&&G.drw)paintDrawer();},1000);}
+function drwOff(){G.drw=false;var gr=$(".ggrip");if(gr)gr.setAttribute("aria-expanded","false");clearInterval(G.drwT);G.root.classList.remove("gdrwo");}
+function drwGone(){var p=$("#gPan"),d=$("#gDrw"),bt=$(".gbot");if(!G||G.drw||!p||!d)return;p.classList.remove("open");if(bt&&!G.free)bt.classList.remove("drw");if(G.dview){G.dview=null;d._h=null;}}
+function setMenu(open){if(!G)return;open=!!open;if(!!G.drw===open)return;var d=$("#gDrw");if(!$("#gPan")||!d)return;
+ if(open){drwOn();var h=d.offsetHeight;pdAnim(d,[{height:"0px",opacity:0},{height:h+"px",opacity:1}],420,SPR,null);}
+ else{drwOff();var h2=d.offsetHeight;pdAnim(d,[{height:h2+"px",opacity:1},{height:"0px",opacity:0}],300,"cubic-bezier(.4,0,.9,.6)",drwGone);}}
+/* animation d'un tiroir : l'état final est tenu jusqu'à la fin (pas d'image intermédiaire), puis rendu au style normal */
+function pdAnim(el,kf,dur,ease,fin){var a=null,done=false;function f(){if(done)return;done=true;if(G&&G._pdA===a)G._pdA=null;if(fin)fin();if(a)try{a.cancel();}catch(e){}}
+ if(!el||!el.animate||rm()){f();return null;}
+ try{a=el.animate(kf,{duration:dur,easing:ease||SPR,fill:"forwards"});if(G)G._pdA=a;a.onfinish=f;a.oncancel=f;}catch(e){f();}return a;}
+function pdFreeze(p,h){p.style.boxSizing="border-box";p.style.overflow="hidden";p.style.height=Math.round(h)+"px";}
+function pdThaw(p){p.style.height="";p.style.overflow="";p.style.boxSizing="";}
+/* hauteur perdue quand le panneau de l'accueil se referme : le menu, ou la page réduite à son titre */
+function pdShrink(sl,st){var r=0;
+ if(st.page){var mn=sl.querySelector("#app>main"),hd=sl.querySelector("#app>header");r=mn?mn.offsetHeight:0;if(hd)r=Math.min(r,sl.offsetHeight-hd.offsetHeight);}
+ else{var hm=sl.querySelector(".hmore");if(hm){var pv=hm.previousElementSibling,b0=pv?pv.getBoundingClientRect().bottom:hm.getBoundingClientRect().top;r=Math.min(hm.getBoundingClientRect().bottom,sl.getBoundingClientRect().bottom)-b0;}}
+ return Math.max(0,r);}
+/* les tiroirs du panneau du bas (menu de la mission, menu de l'accueil, pages Urgence et Programmé) suivent le doigt,
+   comme la fenêtre « Signaler » : lâchés assez loin, ou lancés, ils s'ouvrent ou se ferment ; sinon ils reviennent en place */
 function panDrag(r){var d=null;
- r.addEventListener("touchstart",function(e){var t=e.target;if(!G||!t.closest||!t.closest("#gPan"))return;
-  if(G.free){if(t.closest("input,textarea,select,.ac"))return;var sl=$("#gSlot");d={y:e.touches[0].clientY,x:e.touches[0].clientX,dr:true,top:sl?sl.scrollTop:0,fr:true,sh:sl&&sl.scrollHeight>sl.clientHeight+2};return;}
-  if(t.closest(".gdbot,.gacts button,.gsig,.gabord,.gbig,.gsec,.gmn button"))return;var dr=t.closest("#gDrw");
-  d={y:e.touches[0].clientY,x:e.touches[0].clientX,dr:!!dr,top:dr?dr.scrollTop:0};},{passive:true});
- r.addEventListener("touchend",function(e){if(!d||!G)return;var c=e.changedTouches[0],dy=c.clientY-d.y,dx=c.clientX-d.x,o=d;d=null;
-  if(Math.abs(dy)<36||Math.abs(dx)>Math.abs(dy))return;
-  if(o.fr){if(!G.free||!A.onSheet)return;var sl=$("#gSlot");if(dy<0&&(!o.sh||!sl||sl.scrollTop+sl.clientHeight>=sl.scrollHeight-2||o.top>=sl.scrollHeight-sl.clientHeight-2)){A.onSheet(1);G._tapIgn=now();}else if(dy>0&&o.top<=0){A.onSheet(-1);G._tapIgn=now();}return;}if(dy<0&&!G.drw&&!o.dr){setMenu(true);G._tapIgn=now();}else if(dy>0&&G.drw&&(!o.dr||o.top<=0)){setMenu(false);G._tapIgn=now();}},{passive:true});}
+ function pt(e){var t=e.touches?(e.touches[0]||e.changedTouches[0]):e;return t?[t.clientX,t.clientY]:null;}
+ function start(e){
+  if(d||!G||G._pdA||(e.type==="mousedown"&&e.button!==0))return;var t=e.target;
+  if(!t||!t.closest||!t.closest("#gPan")||t.closest("input,textarea,select,.ac"))return;
+  var q=pt(e);if(!q)return;
+  d={x:q[0],y:q[1],ly:q[1],lt:now(),v:0,dy:0,m:null,inD:!!t.closest("#gDrw"),ms:e.type==="mousedown",tg:t};
+  /* le contenu peut être redessiné pendant le geste (menu qui s'ouvre, heure d'arrivée) : on écoute le doigt sur l'élément touché lui-même */
+  if(d.ms){window.addEventListener("mousemove",move);window.addEventListener("mouseup",end);}
+  else{t.addEventListener("touchmove",move,{passive:false});t.addEventListener("touchend",end);t.addEventListener("touchcancel",end);}}
+ /* ce que fait le geste, d'après son sens ; rien : on laisse défiler */
+ function begin(dy){var p=$("#gPan"),dw=$("#gDrw"),sl=$("#gSlot");if(!p)return null;
+  if(!G.free){if(!dw)return null;
+   if(dy>0&&G.drw&&(!d.inD||dw.scrollTop<=0))return{k:"dclose",el:dw,H:dw.offsetHeight};
+   if(dy<0&&!G.drw){var gr=$(".ggrip");if(!gr||gr.hidden)return null;drwOn();var H=dw.offsetHeight;dw.style.overflow="hidden";dw.style.height="0px";dw.style.opacity="0";return{k:"dopen",el:dw,H:H};}
+   return null;}
+  var st=A.sheetState?A.sheetState():null;if(!st||!sl)return null;
+  var H0=p.offsetHeight,top0=sl.scrollTop<=0,bot=sl.scrollHeight<=sl.clientHeight+2||sl.scrollTop+sl.clientHeight>=sl.scrollHeight-2;
+  if(dy>0&&top0){if(!st.open)return{k:"frub",el:p,H:H0};return{k:"fclose",el:p,H:H0,Hc:Math.max(56,Math.min(H0-16,H0-pdShrink(sl,st)))};}
+  if(dy<0&&!st.open&&bot){pdFreeze(p,H0);A.onSheet(1);p.style.height="";var Hf=p.offsetHeight;pdFreeze(p,H0);return{k:"fopen",el:p,H:H0,Hf:Math.max(H0+1,Hf)};}
+  return null;}
+ function paint(m,dy){var h,raw;
+  if(m.k==="dclose"||m.k==="dopen"){raw=m.k==="dclose"?m.H-dy:-dy;h=raw>m.H?m.H+(raw-m.H)*0.25:Math.max(0,raw);m.h=h;
+   m.el.style.overflow="hidden";m.el.style.height=h+"px";m.o=Math.min(1,h/Math.max(1,m.H)*1.6);m.el.style.opacity=String(m.o);return;}
+  if(m.k==="frub"){h=m.H-Math.max(-24,Math.min(44,dy*0.22));}
+  else if(m.k==="fclose"){raw=m.H-dy;h=raw>m.H?m.H+(raw-m.H)*0.25:raw<m.Hc?m.Hc-(m.Hc-raw)*0.3:raw;}
+  else{raw=m.H-dy;h=raw>m.Hf?m.Hf+(raw-m.Hf)*0.3:raw<m.H?m.H-(m.H-raw)*0.3:raw;}
+  m.h=Math.max(40,h);pdFreeze(m.el,m.h);}
+ function move(e){if(!d)return;var q=pt(e);if(!q)return;var dx=q[0]-d.x,dy=q[1]-d.y;
+  if(!d.m){if(Math.abs(dy)<6&&Math.abs(dx)<6)return;
+   if(Math.abs(dx)>Math.abs(dy)||e.cancelable===false){quit();return;}
+   var m=begin(dy);if(!m){quit();return;}d.m=m;d.y=q[1];dy=0;}
+  if(e.cancelable)e.preventDefault();
+  flV(d,q[1]);d.dy=dy;paint(d.m,dy);}
+ function quit(){if(d){if(d.ms){window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",end);}
+  else{d.tg.removeEventListener("touchmove",move,{passive:false});d.tg.removeEventListener("touchend",end);d.tg.removeEventListener("touchcancel",end);}}d=null;}
+ function end(){if(!d)return;var o=d;quit();var m=o.m;if(!m||!G)return;G._dragT=now();G._tapIgn=now();
+  var dy=o.dy,v=flGet(o),dn=dy>0&&(v>0.45&&dy>24),up=dy<0&&(v<-0.45&&dy<-24),h=m.h==null?(m.k==="dopen"?0:m.H):m.h,el=m.el;
+  if(m.k==="dclose"||m.k==="dopen"){var o0=m.o==null?(m.k==="dopen"?0:1):m.o;el.style.height="";el.style.opacity="";el.style.overflow="";
+   var shut=m.k==="dclose"?(dy>Math.min(140,m.H*0.3)||dn):!(-dy>Math.min(72,m.H*0.22)||up);
+   if(shut){if(G.drw)drwOff();pdAnim(el,[{height:h+"px",opacity:o0,overflow:"hidden"},{height:"0px",opacity:0,overflow:"hidden"}],Math.max(200,Math.min(380,h*1.4)),SPR,drwGone);}
+   else{if(!G.drw)drwOn();pdAnim(el,[{height:h+"px",opacity:o0,overflow:"hidden"},{height:m.H+"px",opacity:1,overflow:"hidden"}],380,SPR,null);}
+   return;}
+  if(m.k==="fclose"&&(dy>Math.min(120,(m.H-m.Hc)*0.35)||dn)){G._panFrom={h:h,t:now()};pdThaw(el);A.onSheet(-1);G._panFrom=null;return;}
+  if(m.k==="fopen"){
+   if(-dy>Math.min(72,(m.Hf-m.H)*0.3)||up){pdAnim(el,[{height:h+"px"},{height:m.Hf+"px"}],400,SPR,function(){pdThaw(el);if(G&&G.free){fitSlot();padGlide();}});return;}
+   pdAnim(el,[{height:h+"px"},{height:m.H+"px"}],340,SPR,function(){pdFreeze(el,m.H);A.onSheet(-1);pdThaw(el);});return;}
+  /* pas assez loin : retour en place */
+  pdAnim(el,[{height:h+"px"},{height:m.H+"px"}],380,SPR,function(){pdThaw(el);});}
+ r.addEventListener("touchstart",start,{passive:true});r.addEventListener("mousedown",start);}
 /* ---------- retour au menu principal pendant le guidage ---------- */
 function minimize(tab){if(!G||G.min)return;setMenu(false);closeScrim();G.min=true;G.root.classList.add("gmin");document.body.style.overflow="";
  try{if(history.state&&history.state.gps){if(tab)history.replaceState(null,"",location.pathname+location.search+"#"+tab);else history.back();}}catch(e){}try{if(A.onMin)A.onMin(tab);}catch(e){}}
@@ -804,7 +871,7 @@ function patientAbord(){
  if(G.opts.urg){stop();A.onEnd("abord");return;}
  if(!G.opts.pickup)return;if(G.alt)closeAlt();
  var b=$("#gAbord");if(b){b.disabled=true;b.querySelector("span").textContent="Calcul du trajet…";}else toast("Calcul du trajet vers le rendez-vous…");
- A.nextLeg().then(function(t){if(!G)return;G.dest={lat:t.lat,lon:t.lon,nom:t.nom,addr:t.addr};G.opts.pickup=false;G.opts.bus=!!t.bus;G.opts.destEtab=t.id;G.opts.label=t.label;G.opts.links=t.links;G.arrived=false;G.panMode=null;
+ A.nextLeg().then(function(t){if(!G)return;G.dest={lat:t.lat,lon:t.lon,nom:t.nom,addr:t.addr};G.opts.pickup=false;G.opts.vide=false;G.fcSeq=(G.fcSeq||0)+1;if(t.zoneTypes)G.opts.zoneTypes=t.zoneTypes;G.opts.bus=!!t.bus;G.opts.destEtab=t.id;G.opts.label=t.label;G.opts.links=t.links;G.arrived=false;G.panMode=null;
   G.abordT=now();if(t.mission)G.opts.mission=t.mission;say("Patient à bord. En route vers "+t.nom+".",true);paintPanel(true);if(G.st){statSave();statOpen("p2",t.id||"");}
   if(t.confort&&G.pos){G.R=null;G.next=-1;src("gRoute",fc());src("gRouteN",fc());cfChoose(t.confort,G.pos).then(function(R){if(!G)return;setRoute(R);say("Guidage démarré.",true);voice();},function(){});return;}
   if(G.rerouting)G._redo=true;else reroute("leg2");},
@@ -873,7 +940,7 @@ function routeFrom(start,ref){
   /* demi-tour seulement s'il n'y a pas le choix : le trajet sans demi-tour rallonge de plus de 10 min et le demi-tour fait gagner plus de 5 min */
   if(o.b.locations[0].heading==null||ref==null||!(o.R.time>ref+Math.max(600,ref*0.5)))return o;
   var nb=noHead(o.b);return A.valhalla("route",nb).then(function(j){var R2=tripToRoute(j);return R2.time+300<o.R.time?{R:R2,b:nb}:o;},function(){return o;});
- }).then(function(o){if(G&&G._hardN&&!o.b.exclude_polygons)toast("Aucun trajet n'évite les routes signalées fermées : passage par l'une d'elles.");
+ }).then(function(o){if(G)G._rb=o.b;if(G&&G._hardN&&!o.b.exclude_polygons)toast("Aucun trajet n'évite les routes signalées fermées : passage par l'une d'elles.");
   var cx=o.b.costing_options&&o.b.costing_options[o.b.costing||"auto"];if(G&&G._vehH&&!(cx&&cx.height))toast("Aucun trajet ne respecte la hauteur du véhicule ("+G._vehH.toFixed(2).replace(".",",")+" m) : attention aux passages bas.");
   return avoidChemins(o.R,o.b,0);});}
 /* même règle pour les chemins (pistes, accès privés, ruelles, allées de parking) : évités au milieu du trajet, sauf s'il n'y a aucun autre choix */
@@ -917,10 +984,28 @@ function setRoute(R){
  G._busSeg=null;G._busB=null;computeHazards();computeFeux();refreshFeatures();setRouteData(true);paintFeux(cutAt(),true);update();vehMode();loadEdges(R);loadBumps(R);loadBus(R);
  if(G.view==="nord"&&G.follow)fitNord();
 }
+/* ambulance vide (trajet vers le patient, retour au dépôt) : le plus rapide en vrai. Les variantes de Valhalla sont comparées
+   avec la simulation de conduite (feux, stops, cédez-le-passage, virages, carrefours) ; ralentisseurs et routes dégradées ne comptent pas.
+   Le calcul se fait pendant que le guidage a déjà démarré : on bascule seulement si l'autre trajet fait vraiment gagner du temps
+   et qu'on est encore sur le début commun des deux. */
+function fastCheck(R0){var b=G&&G._rb;if(!b||!G.opts.vide||!A.fastSim||G.sim)return;var g=G,my=G.fcSeq=(G.fcSeq||0)+1;
+ function stale(){return G!==g||G.fcSeq!==my||G.R!==R0||!G.opts.vide;}
+ A.valhalla("route",Object.assign({},b,{alternates:2})).then(function(j){if(stale())return;
+  var L=[R0];[j.trip].concat((j.alternates||[]).map(function(a){return a.trip;})).forEach(function(t){var R=null;try{R=tripToRoute({trip:t});}catch(e){}
+   if(R&&(G._dirZ||[]).some(function(z){return A.zoneDir(z,R.pts)===A.zSens(z);}))R=null;
+   if(R&&!L.some(function(x){return Math.abs(x.total-R.total)<30&&nearFrac({R:x,a0:0,a1:x.total},{R:R,a0:0,a1:R.total})>0.9;}))L.push(R);});
+  return A.fastSim(L.map(function(R){return{shape:R.shape,pts:R.pts};})).then(function(S){if(stale())return;
+   if(S[0])simTimes(R0,{tc:S[0].tc,tds:S[0].ds});
+   var bi=0;S.forEach(function(x,i){if(x&&!x.chem&&(!S[bi]||x.T<S[bi].T))bi=i;});
+   if(bi>0&&S[0]&&S[bi].T+Math.max(20,S[0].T*0.04)<S[0].T&&!G.alt&&!G.arrived&&!G.rerouting){var Rb=L[bi];
+    if(!G.pos||project(Rb,G.pos,null).off<25){simTimes(Rb,{tc:S[bi].tc,tds:S[bi].ds});var gain=Math.round((S[0].T-S[bi].T)/60);setRoute(Rb);
+     toast("Trajet plus rapide"+(gain>=1?" : "+gain+" min de moins":" trouvé"),3500);say("Trajet plus rapide trouvé.",true);return;}}
+   paintPanel();});
+ }).catch(function(){});}
 function reroute(why){
  if(!G||!G.pos||G.rerouting)return;G.rerouting=true;G.lastReroute=now();paintBanner();manArrow();
  if(why==="off")say("Recalcul de l'itinéraire.",true);
- routeFrom(G.pos,why==="off"&&G.R?remTime(true):null).then(function(R){if(!G)return;G.rerouting=false;if(G._redo){G._redo=false;reroute("leg2");return;}setRoute(R);if(why==="jam")say("Bouchon signalé sur le trajet : nouvel itinéraire.",true);if(why==="dest")say("Nouvelle destination : "+(G.dest.nom||"")+".",true);},
+ routeFrom(G.pos,why==="off"&&G.R?remTime(true):null).then(function(R){if(!G)return;G.rerouting=false;if(G._redo){G._redo=false;reroute("leg2");return;}setRoute(R);if(G.opts.vide)fastCheck(R);if(why==="jam")say("Bouchon signalé sur le trajet : nouvel itinéraire.",true);if(why==="dest")say("Nouvelle destination : "+(G.dest.nom||"")+".",true);},
   function(){if(!G)return;G.rerouting=false;if(G._redo){G._redo=false;reroute("leg2");return;}G.dev=null;paintBanner();toast("Recalcul impossible pour l'instant : réseau ou serveur indisponible.");});
 }
 function loadEdges(R){
@@ -1025,6 +1110,9 @@ function checkConfirm(){
 /* ---------- fenêtres ---------- */
 /* « Itinéraires », « Signaler », « Arrêter le guidage » : on ferme en glissant la feuille vers le bas.
    La feuille suit le doigt ; lâchée assez bas (ou lancée vers le bas), elle se ferme, sinon elle remonte. */
+/* vitesse du doigt (px/ms) sur ses 100 dernières ms : un geste lancé ouvre ou ferme même s'il est court */
+function flV(d,y){var t=now(),S=d.S||(d.S=[]);S.push([t,y]);while(S.length>2&&t-S[1][0]>100)S.shift();}
+function flGet(d){var S=d&&d.S;if(!S||S.length<2)return 0;var a=S[0],b=S[S.length-1];if(now()-b[0]>120)return 0;return(b[1]-a[1])/Math.max(16,b[0]-a[0]);}
 function sheetDrag(r){
  var d=null;
  function pt(e){var t=e.touches?(e.touches[0]||e.changedTouches[0]):e;return t?[t.clientX,t.clientY]:null;}
@@ -1044,13 +1132,13 @@ function sheetDrag(r){
    if(dy<=0||Math.abs(dx)>Math.abs(dy)||d.sh.scrollTop>0||(d.lst&&d.lst.scrollTop>0)||(e.cancelable===false)){d=null;return;}
    d.on=true;d.y=p[1];dy=0;d.sh.style.transition="none";if(d.sc)d.sc.style.transition="none";}
   if(e.cancelable)e.preventDefault();
-  var tn=now();if(tn>d.lt)d.v=(p[1]-d.ly)/(tn-d.lt);d.ly=p[1];d.lt=tn;
+  flV(d,p[1]);
   d.dy=Math.max(0,dy);d.sh.style.transform="translateY("+d.dy+"px)";
   if(d.sc)d.sc.style.backgroundColor="rgba(5,6,8,"+(0.62*Math.max(0,1-d.dy/d.h)).toFixed(3)+")";}
  function end(){
   if(!d)return;var o=d;d=null;if(o.ms){window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",end);}
   if(!o.on||!G)return;G._dragT=now();
-  if(o.dy>Math.min(140,o.h*0.3)||(o.v>0.5&&o.dy>24)){
+  if(o.dy>Math.min(140,o.h*0.3)||(flGet(o)>0.5&&o.dy>24)){
    o.sh.style.setProperty("--gdy",o.dy+"px");o.sh.style.transform="";o.sh.style.transition="";
    if(o.sc)closeScrim();else closeAlt();}
   else{
@@ -1151,7 +1239,7 @@ function pickDest(i){
  var box=document.getElementById("gDestL");if(box)box.innerHTML='<div class="gwait">Recherche de l\'adresse…</div>';
  p.then(function(g){if(!G)return;G.dest={lat:g.lat,lon:g.lon,nom:it.gps?it.label:(it.main||it.label),addr:x?x.adresse:(it.q||it.label)};G.opts.destEtab=it.etab||"";G.arrived=false;if(G.st)G.st.e=it.etab||"";
   try{A.setDest(it.etab?{etab:it.etab}:{label:it.label,q:it.q,lat:g.lat,lon:g.lon},G.opts.pickup);}catch(e){}
-  fadeOut($(".gfull:not(.gout)"));paintPanel();reroute("dest");},
+  fadeOut($(".gfull:not(.gout)"));G.dview=null;setMenu(false);paintPanel();reroute("dest");},
   function(e){if(box)box.innerHTML='<div class="gwait">'+esc(e.message||"Adresse introuvable.")+'</div>';});
 }
 
@@ -1351,15 +1439,17 @@ function onClick(ev){
  if(g==="scrim"){if(ev.target===b&&!b.classList.contains("gout"))closeScrim();return;}
  if(G._tapIgn&&now()-G._tapIgn<350&&(g==="menu"))return;
  if(g==="menu"){if(G.free){if(A.onSheet)A.onSheet(0);return;}setMenu(!G.drw);return;}
- if(G.drw&&/^(sig|stop|alt|changeDest|abord|home|tab)$/.test(g))setMenu(false);
+ if(G.drw&&/^(sig|stop|alt|abord|home|tab)$/.test(g))setMenu(false);
  if(g==="home"){minimize();return;}
  if(g==="tab"){minimize(b.getAttribute("data-t"));return;}
  if(g==="scrimClose")closeScrim();
  else if(g==="sig")openSignal();
  else if(g==="rep")report(b.getAttribute("data-k"));
- else if(g==="stop")openStop();
+ else if(g==="stop"){stop();A.onEnd("fin");}
+ else if(g==="destBack")closeDestView();
+ else if(g==="mic"){var qi=$("#gDestQ");if(qi&&A.dictate)A.dictate(b,qi);}
  else if(g==="newMission"){stop();A.onEnd("nouvelle");}
- else if(g==="changeDest")openDest();
+ else if(g==="changeDest")openDestView();
  else if(g==="destClose")fadeOut($(".gfull:not(.gout)"));
  else if(g==="pickDest")pickDest(+b.getAttribute("data-i"));
  else if(g==="finish"){stop();A.onEnd("termine");}
@@ -1424,7 +1514,7 @@ function slotTop(){var f=$("#gFx"),s=sideW();if(s)return 10;if(!f)return 10;var 
 function fitSlot(){var s=$("#gSlot"),p=$("#gPan");if(!G||!G.free||!s||!p||G.hid)return;s.style.maxHeight="";
  var pr=p.getBoundingClientRect(),other=p.offsetHeight-s.offsetHeight,mx=Math.max(120,pr.bottom-slotTop()-other);s.style.maxHeight=mx+"px";
  var f=$("#gFx"),fb=f&&f.firstElementChild?f.getBoundingClientRect().bottom:0,pr2=p.getBoundingClientRect();G.root.classList.toggle("gfxh",!!fb&&pr2.top<fb+8);}
-function slotWatch(){if(!window.ResizeObserver)return;try{var ro=new ResizeObserver(function(){if(!G||!G.free||G.hid)return;var pp=$("#gPan");if(pp&&pp.style.overflow==="hidden"){padGlide();return;}fitSlot();padGlide();});G._ro=ro;ro.observe($("#gPan"));
+function slotWatch(){if(!window.ResizeObserver)return;try{var ro=new ResizeObserver(function(){if(!G||G._roF)return;G._roF=requestAnimationFrame(function(){if(!G)return;G._roF=0;if(!G.free||G.hid)return;var pp=$("#gPan");if(pp&&pp.style.overflow==="hidden"){padGlide();return;}fitSlot();padGlide();});});G._ro=ro;ro.observe($("#gPan"));
  var mo=new MutationObserver(function(){var s=$("#gSlot");if(!s)return;Array.prototype.forEach.call(s.children,function(x){if(!x._ro){x._ro=1;try{ro.observe(x);}catch(e){}}});});mo.observe($("#gSlot"),{childList:true});G._mo=mo;}catch(e){}}
 function padGlide(){if(!G||!G.map)return;var h=G.root.clientHeight||innerHeight;if(rm()||G._padFx){setPad();return;}var t0=G._padTop,l0=G._padLeft;
  if(t0==null){setPad();return;}G._padFx={t0:now(),top:t0||0,left:l0||0,raf:0};setPad();if(G._padFx&&G._padTop===t0&&G._padLeft===l0){cancelAnimationFrame(G._padFx.raf);G._padFx=null;}}
@@ -1501,7 +1591,7 @@ function simTick(){
 }
 function lockScreen(){try{if(navigator.wakeLock&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(function(l){if(G)G.lock=l;else l.release();}).catch(function(){});}catch(e){}}
 function onVis(){if(!G)return;if(document.visibilityState==="visible"){lockScreen();pollAlerts();}}
-function onPop(){if(!G||G.min)return;try{history.pushState({gps:1},"");}catch(e){}if(G.drw){setMenu(false);return;}if(G.alt&&!G.alt.cf){closeAlt();return;}openStop();}
+function onPop(){if(!G||G.min)return;try{history.pushState({gps:1},"");}catch(e){}if(G.drw){if(G.dview){closeDestView();return;}setMenu(false);return;}if(G.alt&&!G.alt.cf){closeAlt();return;}if($(".gscrim:not(.gout)")){closeScrim();return;}setMenu(true);}
 function onResize(){
  if(G){var w=innerWidth,h=innerHeight,v=G._vp||[w,h];
   if((w>h)!==(v[0]>v[1])&&Math.abs(w-v[0])>40){G._vp=[w,h];rotFx();}else if(Math.abs(w-v[0])<=40)G._vp=[w,h];}
@@ -1518,6 +1608,8 @@ function ensureMap(){if(G.mapP)return G.mapP;var g=G;
   if(!G.map){
    G.map=new ml.Map({container:G.root.querySelector(".gmap"),style:x[1],center:[c[1],c[0]],zoom:17,pitch:G.view==="2d"?0:50,bearing:0,attributionControl:false,dragRotate:false,touchPitch:false,pitchWithRotate:false,maxPitch:60});
    G.ml=ml;try{G.map.touchZoomRotate.enableRotation();}catch(e){}
+   /* toucher la carte referme le menu ouvert, comme toucher à côté de la fenêtre « Signaler » */
+   G.map.on("click",function(){if(!G||G._pdA)return;if(G.drw&&!G.free){setMenu(false);return;}if(G.free&&A.onMapTap)A.onMapTap();});
    /* le doigt posé sur la carte met le suivi en pause tout de suite : le premier glissé déplace la carte
       (sinon le suivi repositionnait la caméra et annulait le geste) ; 5 s après le dernier geste, retour sur l'ambulance */
    var mc=G.root.querySelector(".gmap");
@@ -1539,7 +1631,7 @@ function routeGo(){
   var p=G.opts.confort?waitPos(12000).then(function(pos){return cfChoose(G.opts.confort,pos);}):G.opts.shape?traceRoute(G.opts.shape).catch(function(){return waitPos(12000).then(routeFrom);}):waitPos(12000).then(function(pos){return routeFrom(pos).then(function(R){return busBetter(R,pos);});});
   return p.then(function(R){if(!G)return;setLoad(null);
    if(G.sim&&!G.pos){G.pos=R.pts[0];}
-   G.quiet=true;setRoute(R);G.quiet=false;camOnUser();var m0=R.man.filter(function(m){return m.type<1||m.type>3;})[0];
+   G.quiet=true;setRoute(R);G.quiet=false;camOnUser();if(G.opts.vide)fastCheck(R);var m0=R.man.filter(function(m){return m.type<1||m.type>3;})[0];
    var d0=m0?m0.d-G.along:1e9;if(!G.arrived)say("Guidage démarré."+(d0>=200&&d0<1500?" Dans "+sayDist(d0)+", "+lcFirst(m0.verbal_transition_alert_instruction||m0.instruction):""),true);
    if(m0&&d0<1500)m0._far=1;voice();
    if(G.sim&&!G.simT)G.simT=setInterval(simTick,1000);
@@ -1582,5 +1674,5 @@ function start(opts){
  try{history.pushState({gps:1},"");}catch(e){}window.addEventListener("popstate",onPop);
  if(G.sim)toast("Mode simulation : le trajet défile tout seul.",3500);
 }
-window.AmbuGPS={start:start,stop:stop,cruise:cruise,hide:hide,setTheme:setTheme,isLight:function(){return!!(G&&G.light);},show:show,sheetOpen:sheetOpen,fit:function(){if(G&&G.free){fitSlot();padGlide();}},slot:function(){return G&&G.root?{sheet:$("#gSlot"),top:$("#gFx"),pan:$("#gPan"),root:G.root}:null;},free:function(){return!!(G&&G.free);},hidden:function(){return!!(G&&(G.hid||G.min));},fromH:function(){var h=G&&G._fromH||0;if(G)G._fromH=0;return h;},panFlip:function(fn,d){if(G)panFlip(fn,d);else fn();},active:function(){return!!G&&!G.free;},minimized:function(){return!!(G&&G.min);},resume:resume,peek:peek,_t:{buildRoute:buildRoute,project:project,slice:slice,simplify:simplify,fmtDist:fmtDist,sayDist:sayDist}};
+window.AmbuGPS={start:start,stop:stop,cruise:cruise,hide:hide,setTheme:setTheme,isLight:function(){return!!(G&&G.light);},show:show,sheetOpen:sheetOpen,fit:function(){if(G&&G.free){fitSlot();padGlide();}},slot:function(){return G&&G.root?{sheet:$("#gSlot"),top:$("#gFx"),pan:$("#gPan"),root:G.root}:null;},free:function(){return!!(G&&G.free);},hidden:function(){return!!(G&&(G.hid||G.min));},fromH:function(){var h=G&&G._fromH||0;if(G)G._fromH=0;return h;},dragH:function(){var f=G&&G._panFrom;return f&&now()-f.t<400?f.h:0;},panFlip:function(fn,d){if(G)panFlip(fn,d);else fn();},active:function(){return!!G&&!G.free;},minimized:function(){return!!(G&&G.min);},resume:resume,peek:peek,_t:{buildRoute:buildRoute,project:project,slice:slice,simplify:simplify,fmtDist:fmtDist,sayDist:sayDist}};
 })();
