@@ -13,6 +13,9 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      # la version Play Store n'est construite que si la clé de signature est enregistrée dans les secrets du dépôt
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
     defaults:
       run:
         working-directory: android-app
@@ -48,3 +51,26 @@ jobs:
           name: ambumaps-test-apk
           path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
+      - name: Construction de la version Play Store (signée)
+        if: env.HAS_KEY == 'true'
+        working-directory: android-app/android
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.p12"
+          ./gradlew bundleRelease assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.p12" \
+            -Pandroid.injected.signing.store.password="$KS_PASS" \
+            -Pandroid.injected.signing.key.alias=upload \
+            -Pandroid.injected.signing.key.password="$KS_PASS"
+          rm -f "$RUNNER_TEMP/upload.p12"
+          mkdir -p ../play
+          cp app/build/outputs/bundle/release/app-release.aab ../play/AmbuMaps.aab
+          cp app/build/outputs/apk/release/app-release.apk ../play/AmbuMaps.apk
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          name: ambumaps-play-store
+          path: android-app/play/
+          retention-days: 30
