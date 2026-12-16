@@ -790,6 +790,11 @@ function setPad(){if(!G||!G.map)return;var h=G.root.clientHeight||window.innerHe
  if(fx){fx.style.left=fxL+"px";fx.style.top=fxT+"px";}
  if(top===G._padTop&&sw===G._padLeft)return;G._padTop=top;G._padLeft=sw;if(G.alt||G._rc||G.view==="nord")return;try{G.map.setPadding({top:top,bottom:0,left:sw,right:0});}catch(e){}}
 function animateTo(p,h,al,via){var t=now(),cur=G.disp||p,ch=G.dispH==null?h:G.dispH,onPrev=!!(G.anim&&G.anim.at!=null)||!!G._onRt;
+ /* retour sur le tracé (après un recalcul ou un écart) pas encore terminé quand la position suivante arrive :
+    on repart de l'endroit où la flèche est affichée, pas de l'ancien point du tracé (sinon elle reculait de plusieurs mètres) */
+ if(al!=null&&onPrev&&G.anim&&G.anim.alEnd!=null&&G.R&&G.disp){G.dispAlong=project(G.R,G.disp,null).along;G.anim.alEnd=null;}
+ /* et jamais de petit recul le long du tracé : la flèche attend plutôt que de revenir en arrière */
+ if(al!=null&&onPrev&&G.dispAlong!=null&&G.dispAlong>al&&G.dispAlong-al<15)al=G.dispAlong;
  /* sur l'itinéraire : on avance le long du tracé (pas en ligne droite) ; au retour sur le tracé, une transition en ligne droite d'abord */
  var alEnd=null;if(al!=null&&!(onPrev&&G.dispAlong!=null)){G._onRt=true;alEnd=al;al=null;}else if(al==null)G._onRt=false;
  G.anim={f:cur,t:p,hf:ch,ht:h,af:al==null?null:G.dispAlong,at:al,alEnd:alEnd,t0:t,via:via||null,d1:via?A.distM(cur,via):0,d2:via?A.distM(via,p):0,dur:G.lastAnimT?Math.min(1600,Math.max(500,(t-G.lastAnimT)*1.1)):700};G.lastAnimT=t;if(!G.raf)G.raf=requestAnimationFrame(frame);}
@@ -860,16 +865,20 @@ function onFix(c){
  var tolS=Math.max(35,Math.min(70,30+acc*0.8)),tolH=tolS+45;
  if(pr.off>tolH){var gp=project(R,p,null);if(gp.off<pr.off-30&&(hv==null||Math.abs(angDiff(bearingAt(R,gp.along),hv))<60))pr=gp;}
  G.prj=pr;
- var hdOff=hv!=null&&Math.abs(angDiff(bearingAt(R,pr.along),hv))>45,on=pr.off<=tolS,keep=!on&&pr.off<=tolH&&!hdOff;
+ var hdOff=hv!=null&&Math.abs(angDiff(bearingAt(R,pr.along),hv))>45;
+ /* virage manqué (ou trajet recalculé qui repart derrière nous) : on roule dans une autre direction que le tracé ET on s'en éloigne.
+    La flèche n'est alors plus collée au carrefour ni tournée vers la rue qu'on n'a pas prise : elle suit la vraie position, dans le vrai sens. */
+ var miss=hdOff&&pr.off>Math.max(10,acc*0.6)&&Math.abs(angDiff(brg(pr.q,p),hv))<60;
+ var on=pr.off<=tolS&&!miss,keep=!on&&!miss&&pr.off<=tolH&&!hdOff;
  var a0=G.along;
  if(on||keep){var na=pr.along;if(na<G.along&&G.along-na<15)na=G.along;if((sp==null||sp<0.8)&&Math.abs(na-G.along)<10)na=G.along;G.along=na;}
  etaTrack(a0,on||keep);
  if(on)G.dev=null;
  else{var dv=G.dev||(G.dev={n:0,t0:now(),trav:0,last:p});dv.n++;dv.trav+=Math.min(A.distM(dv.last,p),vs*gap*1.5+3);dv.last=p;var el=now()-dv.t0;
-  var conf=pr.off>tolH?(dv.n>=2&&el>=1500):(hdOff?(dv.n>=3&&el>=3000&&dv.trav>=30):(el>=20000&&dv.trav>=250));
+  var conf=pr.off>tolH?(dv.n>=2&&el>=1500):(miss?(dv.n>=3&&el>=2500&&dv.trav>=25):hdOff?(dv.n>=3&&el>=3000&&dv.trav>=30):(el>=20000&&dv.trav>=250));
   if(conf&&!G.rerouting&&!G.arrived&&now()-(G.lastReroute||0)>12000)reroute("off");}
  var snap=on||keep,gh=(c.heading!=null&&!isNaN(c.heading)&&(sp||0)>3)?c.heading:null,hd;
- if(snap)hd=bearingAt(R,G.along);else if(gh!=null)hd=G.heading==null?gh:(G.heading+angDiff(G.heading,gh)*0.5+360)%360;else hd=G.heading||0;G.heading=hd;
+ if(snap)hd=bearingAt(R,G.along);else if(miss)hd=hv;else if(gh!=null)hd=G.heading==null?gh:(G.heading+angDiff(G.heading,gh)*0.5+360)%360;else hd=G.heading||0;G.heading=hd;
  if(!snap&&(sp==null||sp<0.8)&&G.disp&&A.distM(G.disp,p)<10)p=G.disp;
  animateTo(snap?pointAt(R,G.along):p,hd,snap?G.along:null);
  if(G.rec){var lp=G.rec.pts[G.rec.pts.length-1],q=on?pr.q:p;if(!lp||A.distM(lp,q)>5){G.rec.pts.push(q);setRecData();}}
