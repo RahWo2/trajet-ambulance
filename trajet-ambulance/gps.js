@@ -317,8 +317,10 @@ function nextView(k){var v=VORD[(VORD.indexOf(k)+1)%VORD.length];if(G&&G.free&&v
 function paintView(){var v=$("#gView");if(!v)return;var k=G.view||"3d";if(v._k===k)return;var re=v._k!=null;v._k=k;
  v.innerHTML=k==="nord"?NLOGO:'<b class="gv3">'+(k==="2d"?"2D":"3D")+'</b>';
  v.setAttribute("aria-label","Vue "+VNOM[k]+". Toucher pour passer à la vue "+VNOM[nextView(k)]+".");if(re&&!v.hidden)swapIn(v.firstElementChild);}
-function setView(k){if(!G||G.alt)return;G.view=k;if(k!=="nord")try{localStorage.setItem("ambumaps-gps-vue",k);}catch(e){}
- if(k==="nord"){G._rc=null;G.follow=true;paintRec();fitNord();}else recenter(true);
+function setView(k){if(!G||G.alt)return;var was=G.view||"3d";G.view=k;if(k!=="nord")try{localStorage.setItem("ambumaps-gps-vue",k);}catch(e){}
+ /* passage 2D / 3D en suivant déjà sa position : la flèche reste la même (fixe au centre) et s'incline en douceur avec la carte,
+    au lieu de passer par le repère accroché à la carte puis de revenir (elle tremblait pendant la bascule) */
+ if(k==="nord"){G._rc=null;G.follow=true;paintRec();fitNord();}else recenter(true,was!=="nord"&&G.follow&&!G._userCam);
  paintView();toast(k==="3d"?"Vue 3D":(k==="2d"?"Vue du dessus (2D)":"Trajet entier, nord en haut"),1600);}
 function nordPad(){var H=G.root.clientHeight||innerHeight,W=G.root.clientWidth||innerWidth,tp=$(".gtop"),gb=$(".gbot"),sw=sideW(),
  pad=sw?{top:34,bottom:28,left:sw+34,right:78}:{top:Math.round((tp?tp.offsetTop+tp.offsetHeight:90)+34),bottom:Math.round((gb?H-gb.offsetTop:200)+28),left:34,right:78};
@@ -341,7 +343,7 @@ function camDist(){var d=0;try{d=G.map.transform&&G.map.transform.cameraToCenter
 function vehTilt(){var fx=$("#gVeh"),s=fx&&fx.firstElementChild;if(!s||!G||!G.map)return;var pt=0;try{pt=G.map.getPitch()||0;}catch(e){}if(s._rl==null)s._rl=posRelief();var v=pt>0.5?(s._rl===1?"perspective(300px) rotateX("+pt.toFixed(1)+"deg) scaleY("+(1/Math.cos(pt*Math.PI/180)).toFixed(3)+")":s._rl===2?"perspective("+camDist()+"px) rotateX("+pt.toFixed(1)+"deg)":"perspective(1200px) rotateX("+pt.toFixed(1)+"deg)"):"";if(s._tl!==v){s._tl=v;s.style.transform=v;}}
 /* changement du repère dans les réglages : on le remplace tout de suite sur la carte */
 function refreshMark(){if(!G)return;var mk=(A.posKind?A.posKind():"")+(markV()?"!":"")+(A.posCol?A.posCol():"");if(mk===G._mkK)return;G._mkK=mk;var h=posMark(),fx=$("#gVeh");if(fx)fx.innerHTML=h;try{var e=G.veh&&G.veh.getElement();if(e)e.innerHTML=h;}catch(x){}vehMode();}
-function vehMode(){vehTilt();var fx=$("#gVeh"),on=!!(G.follow&&G.view!=="nord"&&G.mapReady&&(G.R||G.free)&&!G._rc);if(fx)fx.hidden=!on;if(G.veh){if(!on&&G.disp){G.veh.setLngLat([G.disp[1],G.disp[0]]);G.veh.setRotation(G.dispH||0);}var e=G.veh.getElement();if(e)e.style.visibility=on||!G.disp||!(G.R||G.free)?"hidden":"visible";}}
+function vehMode(){vehTilt();var fx=$("#gVeh"),on=!!(G.follow&&G.view!=="nord"&&G.mapReady&&(G.R||G.free)&&(!G._rc||G._rc.fx));if(fx)fx.hidden=!on;if(G.veh){if(!on&&G.disp){G.veh.setLngLat([G.disp[1],G.disp[0]]);G.veh.setRotation(G.dispH||0);}var e=G.veh.getElement();if(e)e.style.visibility=on||!G.disp||!(G.R||G.free)?"hidden":"visible";}}
 
 function paintBanner(){
  var b=$("#gBan");if(b&&!G.R&&G.alt&&G.alt.cf){if(b._bk!=="cf"){b._bk="cf";b.innerHTML='<div class="gb1"><span class="cfi">'+svgI(IC.alt,30,"#fff",2.4)+'</span><div style="min-width:0"><div class="d" style="font-size:26px">Trajet confort</div><div class="s">Vers '+esc(G.dest.nom||"la destination")+'</div></div></div>';}return;}
@@ -841,10 +843,10 @@ function frame(){
 }
 var RC_DUR=750;
 function autoBack(){clearTimeout(G._autoT);if(G.follow||!G._userCam)return;G._autoT=setTimeout(function(){if(!G||G.follow||G._hold||G.alt||!G._userCam)return;G._userCam=false;recenter(true);},5000);}
-function recenter(force){G._rc=null;G._userCam=false;clearTimeout(G._autoT);
+function recenter(force,keepFx){G._rc=null;G._userCam=false;clearTimeout(G._autoT);
  if(G.view==="nord"){G.follow=true;paintRec();fitNord();if(!G.raf&&G.anim)G.raf=requestAnimationFrame(frame);return;}
  if(G.map&&G.map.getCenter&&(force||!G.follow)&&G.anim){try{var c=G.map.getCenter(),pd=G.map.getPadding?G.map.getPadding():null;pd=pd||{top:G._padTop||0,bottom:0,left:G._padLeft||0,right:0};
-  if(!rm())G._rc={t0:now(),c:[c.lat,c.lng],b:G.map.getBearing(),z:G.map.getZoom(),p:G.map.getPitch(),pd:{top:pd.top||0,bottom:pd.bottom||0,left:pd.left||0,right:pd.right||0}};
+  if(!rm())G._rc={t0:now(),c:[c.lat,c.lng],b:G.map.getBearing(),z:G.map.getZoom(),p:G.map.getPitch(),pd:{top:pd.top||0,bottom:pd.bottom||0,left:pd.left||0,right:pd.right||0},fx:!!keepFx};
   else G.map.setPadding({top:G._padTop||0,bottom:0,left:G._padLeft||0,right:0});}catch(e){G._rc=null;}}
  G.follow=true;paintRec();if(G.anim)G.anim.t0=now()-G.anim.dur;if(!G.raf)G.raf=requestAnimationFrame(frame);}
 
