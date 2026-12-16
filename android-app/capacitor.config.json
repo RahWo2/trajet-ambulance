@@ -1,6 +1,6 @@
 {
-  "appId": "io.github.rahwo2.ambumaps",
-  "appName": "Ambumaps",
+  "appId": "fr.ambumaps.app",
+  "appName": "AmbuMaps",
   "webDir": "www",
   "android": {
     "backgroundColor": "#101317"
