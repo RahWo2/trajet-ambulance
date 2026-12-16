@@ -973,7 +973,7 @@ var P3=(function(){
     [[-th/2-0.2,"gfA"],[th/2+0.2,"gfB"]].forEach(function(f){r+=L(fl+'<circle cx="'+f[0]+'" cy="'+(gy+1.8)+'" r="17" fill="url(#p3fl)"></circle><ellipse cx="'+f[0]+'" cy="'+(gy+1.8)+'" rx="24" ry="2" fill="url(#p3st)"></ellipse><ellipse cx="'+f[0]+'" cy="'+(gy+1.8)+'" rx="1.7" ry="10" fill="url(#p3st)" opacity=".75"></ellipse>',TOP+2.2,null,0,0,null,f[1]);});}
    return r;}
  };
- var C={},GS={pastille:82,pulse:110,neon:110,miroir:110,goutte:106,comete:110,chevrons:84,verre:110,orbe:120,losange:112,ambulance:128};
+ var C={},GS={pastille:68,pulse:90,neon:90,miroir:90,goutte:86,comete:90,chevrons:68,verre:90,orbe:98,losange:92,ambulance:104};
  /* taille sur le GPS : assez large pour dépasser des bords de la route (≈ 50 px, l'ambulance ≈ 40 px car elle est longue) */
  return{has:function(k){return !!K[k];},gsize:function(k){return GS[k]||64;},html:function(k,size,v){var s=size||64,ck=k+(v?"!":"")+(posTint(k)?pcol():"")+"@"+s;if(!C[ck]){U=s/64;C[ck]=K[k](!!v);U=1;}
   return '<div class="p3w" style="width:'+s+'px;height:'+s+'px"><div class="p3" style="width:'+s+'px;height:'+s+'px">'+C[ck]+'</div></div>';}};
