@@ -1514,7 +1514,7 @@ function getFeux(so,we,no,ea){return getOsmPts(OSMK.feu,so,we,no,ea);}
 function getObst(so,we,no,ea){return getOsmPts(OSMK.obst,so,we,no,ea);}
 function getBus(so,we,no,ea){return getOsmPts(OSMK.bus,so,we,no,ea);}
 /* voies de bus permises : urgence vitale et trauma rachis (gyrophares), jamais en VSL */
-function busOk(e){return!!e&&(e.id==="vitale"||e.id==="rachis")&&vehId!=="vsl";}
+function busOk(e){return!!e&&(e.id==="vitale"||e.id==="rachis"||!!e.bus)&&vehId!=="vsl";}
 function busMap(L){var m={};(L||[]).forEach(function(w){m[w[0]]=w;});return m;}
 /* météo du moment (Open-Meteo, position arrondie à ~10 km, gardée 20 min) : pluie ou gel rendent pavés, pentes et virages plus pénibles */
 var WXK="ambumaps-meteo";
@@ -1791,8 +1791,9 @@ function routeWaypoints(ch,baseline){
 }
 function curEtat(){var e=null;ETATS.forEach(function(x){if(x.id===ui.etat)e=x;});return e;}
 /* calcul du trajet patient à bord : comme un transport programmé pour toutes les urgences, sauf l'urgence vitale
-   (elle reste au plus rapide, avec les voies de bus) ; l'état du patient garde ses consignes de conduite */
-function routeE(e){if(!e||e.id==="vitale"||e.id==="programme")return e;var r=e;ETATS.forEach(function(x){if(x.id==="programme")r=x;});return r;}
+   (elle reste au plus rapide, avec les voies de bus) ; le trauma rachis garde les voies de bus (gyrophares) ;
+   l'état du patient garde ses consignes de conduite */
+function routeE(e){if(!e||e.id==="vitale"||e.id==="programme")return e;var r=e;ETATS.forEach(function(x){if(x.id==="programme")r=x;});return e.id==="rachis"?Object.assign({},r,{bus:true}):r;}
 function routeKey(){return (ui.etat||"")+"|"+(ui.destId||ui.libre.trim())+"|"+(ui.etat==="programme"?"pec:"+(ui.pec.skip?"@pos":(ui.pec.etab||ui.pec.q.trim())):(ui.dep&&ui.dep.mode==="addr"?ui.dep.q:"pos"));}
 function pecInfo(){
  var pc=ui.pec||{q:""};
